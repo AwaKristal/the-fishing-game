@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Fishing Game BETA</title>
+  <title>The Fishing Game</title>
   <link rel="icon" type="image/png" href="https://i.postimg.cc/rsFhhvFP/icon.png">
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -892,7 +892,7 @@
   <header>
     <div class="header-left">
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div class="version-tag">v.1.0.2.7 BETA</div>
+        <div class="version-tag">v.1.0.2.7</div>
         <button type="button" class="img-btn" onclick="openMouseHole()" title="Mouse Hole" aria-label="Open the mouse hole" style="width:42px;height:42px;">
           <img src="https://i.postimg.cc/DzmLzdzR/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
         </button>
@@ -907,7 +907,7 @@
         <img src="https://i.postimg.cc/pdKZwGwW/adventicon.png" alt="Advent Calendar">
       </button>
     </div>
-    <a href="https://github.com/AwaKristal/the-fishing-game-beta/releases/tag/file" target="_blank" class="download-app-btn">
+    <a href="https://github.com/AwaKristal/the-fishing-game/releases/tag/file" target="_blank" class="download-app-btn">
       <img src="https://i.postimg.cc/tgytXzq8/download.png" alt="Download">
     </a>
   </header>
@@ -4592,9 +4592,9 @@
 
     // Tank catalog: add future tank types here (id, display name, Firestore counter field, image).
     window.TANK_TYPES = [
-      { id: 'mini', name: 'Mini Tank', field: 'miniTanksCount', img: 'https://i.postimg.cc/DZs0wKSx/tanque-mini.png', desc: 'A clear little sanctuary for a single fish, bringing the quiet beauty of your aquarium into focus one carefully chosen resident at a time.' },
-      { id: 'rocky', name: 'Rocky Tank', field: 'rockyTanksCount', img: 'https://i.postimg.cc/CLntQ0cL/Tanque-piedroso.png', desc: 'Carved in spirit by ancient tides, this rugged glass refuge gathers stone-like textures, shadowed corners, and the hush of a hidden cove. A sturdy retreat for one fish with a taste for wilder waters.' },
-      { id: 'festive', name: 'Festive Tank', field: 'festiveTanksCount', img: 'https://i.postimg.cc/ZRJyn4qd/festive-tank.png', desc: 'A little winter world sealed beneath the glass: festive colors glow like lanterns through the water, while every passing ripple feels like snow drifting through a quiet midnight sky. A seasonal home for one fish, made to keep the wonder of Christmas swimming all year.' }
+      { id: 'mini', name: 'Mini Tank', field: 'miniTanksCount', img: 'https://i.postimg.cc/DZs0wKSx/tanque-mini.png', desc: 'A cozy glass home where one fish can make the whole aquarium feel alive.' },
+      { id: 'rocky', name: 'Rocky Tank', field: 'rockyTanksCount', img: 'https://i.postimg.cc/CLntQ0cL/Tanque-piedroso.png', desc: 'A rugged rocky hideaway for one fish, shaped by the feel of a hidden ocean cove.' },
+      { id: 'festive', name: 'Festive Tank', field: 'festiveTanksCount', img: 'https://i.postimg.cc/ZRJyn4qd/festive-tank.png', desc: 'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.' }
     ];
     function getTankType(typeId) {
       const types = window.TANK_TYPES || [];
@@ -7449,18 +7449,18 @@
   // Register future Mini Tank-compatible cosmetics here; placement and the achievement share this catalog.
   const TANK_PLACEABLE_COSMETICS = { Sandcastle: IMG.sandcastle, Verity: IMG.verity, Palm: 'https://i.postimg.cc/wjJ0TV58/palm.png', 'Orange-chinned parakeet': 'https://i.postimg.cc/rF7fkb42/parakeet.png', 'Christmas Tree': 'https://i.postimg.cc/6pyddWwk/christmastree.png', 'Santa Sled': 'https://i.postimg.cc/CxzjjhYX/santatrineo.png' };
   const COSMETIC_DESCRIPTIONS = {
-    Sandcastle: 'A miniature keep rising from the aquarium floor, as if a wave has carried a forgotten seaside kingdom into your fish’s world. Its tiny towers turn an ordinary corner into a shore-side story.',
-    Verity: 'A curious centerpiece with a presence all its own, giving your aquarium a touch of mystery and making the space feel like a place with a story waiting to be discovered.',
-    Palm: 'A slender island palm reaching over the water, bringing the feeling of warm trade winds, distant beaches, and a slow afternoon beneath a tropical sky.',
-    'Orange-chinned parakeet': 'A bright-feathered visitor perched beside the glass, watching the underwater world with unmistakable curiosity. A small splash of life from the world above the waves.',
-    'Christmas Tree': 'A miniature evergreen dressed for the season, bringing a warm holiday glow to the aquarium. Its little branches make the tank feel like a quiet Christmas scene beneath the water.',
-    'Santa Sled': 'A tiny sleigh caught in a moment of winter magic, gliding above the aquarium floor as though Santa took a wrong turn and discovered a whole new world beneath the waves.'
+    Sandcastle: 'A tiny seaside castle that brings a forgotten kingdom to your aquarium floor.',
+    Verity: 'A mysterious centerpiece that gives your aquarium a story of its own.',
+    Palm: 'A tropical palm that brings the warmth of a sunny island to your aquarium.',
+    'Orange-chinned parakeet': 'A colorful parakeet perched by the glass, curious about the world beneath the waves.',
+    'Christmas Tree': 'A festive Christmas tree full of lights, ready to brighten your aquarium on Christmas Day.',
+    'Santa Sled': 'A tiny Santa sleigh bringing a little winter magic to your underwater world.'
   };
   const BAIT_DESCRIPTIONS = {
-    'Worm Bait': 'A lively, natural lure whose movement catches a fish’s attention. A dependable choice for anglers hoping to pass up the ordinary and tempt something rarer from the water.',
-    'Mini Tuna Cube': 'Bob’s carefully packed bite of tuna, cut into a neat little cube and made for a tempting cast. Small enough to carry anywhere, but full of ocean flavor.',
-    'Mini Tung Cube': 'At first glance, it looks like Bob’s familiar tuna cube. Then you notice the strange shape, the odd little details, and the feeling that this bait definitely did not come from the ordinary supply box.',
-    'Candy Cane': 'A peppermint-scented holiday lure wrapped in bright seasonal stripes. Its unmistakable sweetness can draw a Santa Fish to your line, with a 0.08% chance on each eligible catch; ordinary catch chances remain unchanged.'
+    'Worm Bait': 'A lively natural lure that helps catch a fish’s attention.',
+    'Mini Tuna Cube': 'Bob’s bite-sized tuna treat, packed with ocean flavor for a tempting cast.',
+    'Mini Tung Cube': 'A strange twist on Bob’s tuna cube, with details that hint at something unusual.',
+    'Candy Cane': 'A peppermint-sweet holiday lure that gives eligible catches a 0.08% chance to find a Santa Fish.'
   };
   const isTankPlaceableCosmetic = name => Object.prototype.hasOwnProperty.call(TANK_PLACEABLE_COSMETICS, name);
   async function openTanksInventory(){
@@ -7515,9 +7515,9 @@
       const available=Object.entries(inv).filter(([name,count])=>isTankPlaceableCosmetic(name)&&(Number(count)||0)>0);
       let html=available.map(([name,count])=>{
         const img=TANK_PLACEABLE_COSMETICS[name];
-        return `<div class="rebuild-item"><img src="${esc(img)}" alt="${esc(name)}"><strong>${esc(name)}</strong><p>${esc(COSMETIC_DESCRIPTIONS[name])}</p><p>Owned: ${count}</p><button class="rebuild-btn" onclick="selectTankCosmetic('${esc(name)}')">Place</button></div>`;
+        return `<div class="rebuild-item"><img src="${esc(img)}" alt="${esc(name)}"><strong>${esc(name)}</strong><p>Owned: ${count}</p><button class="rebuild-btn" onclick="selectTankCosmetic('${esc(name)}')">Place</button></div>`;
       }).join('');
-      if(placed)html+=`<div class="rebuild-item">${TANK_PLACEABLE_COSMETICS[placed]?`<img src="${esc(TANK_PLACEABLE_COSMETICS[placed])}" alt="${esc(placed)}">`:''}<strong>${esc(placed)}</strong><p>${esc(COSMETIC_DESCRIPTIONS[placed]||'')}</p><p>Currently placed in this tank</p><button class="rebuild-btn red" onclick="removeSelectedTankCosmetic()">Remove</button></div>`;
+      if(placed)html+=`<div class="rebuild-item">${TANK_PLACEABLE_COSMETICS[placed]?`<img src="${esc(TANK_PLACEABLE_COSMETICS[placed])}" alt="${esc(placed)}">`:''}<strong>${esc(placed)}</strong><p>Currently placed in this tank</p><button class="rebuild-btn red" onclick="removeSelectedTankCosmetic()">Remove</button></div>`;
       options.innerHTML=html||'<p>You do not own any cosmetics yet.</p>';
       document.getElementById('modal-tank-cosmetic-picker').style.display='flex';
     }catch(e){showToast('Could not load cosmetics: '+e.message);}
@@ -8748,10 +8748,10 @@
   const CHRISTMAS_START = Date.UTC(2026,10,30,18,0,0);
   const CHRISTMAS_END = Date.UTC(2026,11,31,18,0,0);
   const workshopRecipes=[
-    {name:'Rocky Tank',img:ROCKY_IMG,desc:'Carved in spirit by ancient tides, this rugged glass refuge gathers stone-like textures, shadowed corners, and the hush of a hidden cove. A sturdy retreat for one fish with a taste for wilder waters.',cost:'100 Pearls + 1 Mini Tank',pearls:100,minutes:10},
-    {name:'Candy Cane',img:'https://i.postimg.cc/4N8677Cq/candy-cane.png',desc:'A peppermint-scented holiday lure wrapped in bright seasonal stripes. Its unmistakable sweetness can draw a Santa Fish to your line, with a 0.08% chance on each eligible catch; ordinary catch chances remain unchanged.',cost:'50 Pearls + 1 Worm Bait',pearls:50,minutes:5,seasonal:true},
-    {name:'Christmas Ball',img:'https://i.postimg.cc/wB5cBW9J/christmasball.png',desc:'A sparkling seasonal treat with the cheer of a tiny celebration. One bite restores up to 35% happiness, lifting a fish’s mood like a warm light on a winter evening.',cost:'250 Pearls + 1 unplaced Flag Fish',pearls:250,minutes:5,seasonal:true},
-    {name:'Festive Tank',img:'https://i.postimg.cc/ZRJyn4qd/festive-tank.png',desc:'A little winter world sealed beneath the glass: festive colors glow like lanterns through the water, while every passing ripple feels like snow drifting through a quiet midnight sky. A seasonal home for one fish, made to keep the wonder of Christmas swimming all year.',cost:'250 Pearls + 3 Candy Canes',pearls:250,minutes:5,seasonal:true}
+    {name:'Rocky Tank',img:ROCKY_IMG,desc:'A rugged rocky hideaway for one fish, shaped by the feel of a hidden ocean cove.',cost:'100 Pearls + 1 Mini Tank',pearls:100,minutes:10},
+    {name:'Candy Cane',img:'https://i.postimg.cc/4N8677Cq/candy-cane.png',desc:'A peppermint-sweet holiday lure that gives eligible catches a 0.08% chance to find a Santa Fish.',cost:'50 Pearls + 1 Worm Bait',pearls:50,minutes:5,seasonal:true},
+    {name:'Christmas Ball',img:'https://i.postimg.cc/wB5cBW9J/christmasball.png',desc:'A sparkling Christmas treat that restores up to 35% fish happiness.',cost:'250 Pearls + 1 unplaced Flag Fish',pearls:250,minutes:5,seasonal:true},
+    {name:'Festive Tank',img:'https://i.postimg.cc/ZRJyn4qd/festive-tank.png',desc:'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.',cost:'250 Pearls + 3 Candy Canes',pearls:250,minutes:5,seasonal:true}
   ];
   function isChristmasWorkshopActive(now=Date.now()){return now>=CHRISTMAS_START&&now<CHRISTMAS_END;}
   const $=id=>document.getElementById(id);
@@ -8883,7 +8883,7 @@
       const isCurrent=!!pending&&pending.item===recipe.name;
       const readyAt=isCurrent?Number(pending.readyAt||0):0;
       const remaining=isCurrent?Math.max(0,readyAt-Date.now()):0;
-      return `<div class="clippy-shop-item"><img src="${recipe.img}" alt="${recipe.name}"><div class="details"><strong style="font-size:1.05rem">${recipe.name}</strong><p style="margin:6px 0;color:#64748b">${recipe.desc}</p><p style="margin:6px 0">${recipe.cost}</p>${isCurrent?`<div class="clippy-countdown" id="rocky-craft-status">${remaining>0?'Ready in '+formatWorkshopTime(remaining):'Your '+recipe.name+' is ready!'}</div><button id="clippy-claim-button" onclick="claimClippyItem(${index})" ${remaining>0?disabled:''}>Claim ${recipe.name}</button>`:pending?`<div class="clippy-countdown">Another item is being crafted. Visit its item to claim it.</div><button ${disabled}>Craft ${recipe.name}</button>`:`<button onclick="craftClippyItem(${index})">Craft ${recipe.name} (${recipe.minutes} minutes)</button>`}</div></div>`;
+      return `<div class="clippy-shop-item"><img src="${recipe.img}" alt="${recipe.name}"><div class="details"><strong style="font-size:1.05rem">${recipe.name}</strong><p style="margin:6px 0">${recipe.cost}</p>${isCurrent?`<div class="clippy-countdown" id="rocky-craft-status">${remaining>0?'Ready in '+formatWorkshopTime(remaining):'Your '+recipe.name+' is ready!'}</div><button id="clippy-claim-button" onclick="claimClippyItem(${index})" ${remaining>0?disabled:''}>Claim ${recipe.name}</button>`:pending?`<div class="clippy-countdown">Another item is being crafted. Visit its item to claim it.</div><button ${disabled}>Craft ${recipe.name}</button>`:`<button onclick="craftClippyItem(${index})">Craft ${recipe.name} (${recipe.minutes} minutes)</button>`}</div></div>`;
     }).join('');
     $('clippy-page-label').textContent='Page 1 / 1';
     const pageControls=$('clippy-page-label')?.parentElement;
@@ -9349,7 +9349,7 @@
       feedsPerPurchase: 3,
       usesPerPack: 3,
       happiness: 20,
-      desc: 'A dependable everyday meal, blended to give your fish a satisfying boost and help them feel at home in their aquarium.'
+      desc: 'A simple everyday meal that keeps your fish happy and well-fed.'
     },
     {
       id: 'tiny-cheese',
@@ -9357,7 +9357,7 @@
       img: 'https://i.postimg.cc/Xv2LHYrP/cheese.png',
       usesPerPack: 1,
       happiness: 50,
-      desc: 'A prized little snack from Sir Squeaksalot’s secret stash. Rich, cheesy, and apparently far too tempting for him to keep to himself.'
+      desc: 'A cheesy little treat from Sir Squeaksalot’s very secret stash.'
     },
     {
       id: 'algae',
@@ -9367,7 +9367,7 @@
       feedsPerPurchase: 3,
       usesPerPack: 3,
       happiness: 35,
-      desc: 'Freshly gathered from the aquarium’s greenest corners, this natural bite brings a taste of the underwater garden to hungry fish.'
+      desc: 'A fresh green bite straight from the underwater garden.'
     },
     {
       id: 'christmas-ball',
@@ -9375,7 +9375,7 @@
       img: 'https://i.postimg.cc/wB5cBW9J/christmasball.png',
       usesPerPack: 1,
       happiness: 35,
-      desc: 'A sparkling seasonal treat with the cheer of a tiny celebration. One bite restores up to 35% happiness, lifting a fish’s mood like a warm light on a winter evening.'
+      desc: 'A sparkling Christmas treat that restores up to 35% fish happiness.'
     },
     {
       id: 'well-cooked-turkey',
@@ -9383,7 +9383,7 @@
       img: 'https://i.postimg.cc/7Y1WdwmS/turkey-cooked.png',
       usesPerPack: 1,
       happiness: 50,
-      desc: 'A carefully cooked turkey treat that somehow found its way onto the fish menu. Hearty, unusual, and especially welcome when a fish deserves a proper feast.'
+      desc: 'A hearty cooked turkey feast for a fish with a very big appetite.'
     }
   ];
   window.FISH_FOOD_TYPES = FISH_FOOD_TYPES;
