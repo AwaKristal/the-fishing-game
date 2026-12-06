@@ -2442,6 +2442,7 @@
     let accountSetupInProgress = false;
 
     const ADMIN_UID = "09SjiwOt9fYdFbc1wQp17Ot467F2";
+    let adminSessionUnlocked = false;
 
     let newsList = [];
     let currentNewsIndex = 0;
@@ -2643,6 +2644,7 @@
           return;
         }
         closeAdminPasscode();
+        adminSessionUnlocked = true;
         openModal('modal-admin');
       } catch (err) {
         console.error('Could not verify admin passcode:', err);
@@ -2658,6 +2660,14 @@
       if (modalId === 'modal-admin' && (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID)) {
         showToast('Admin only.');
         return;
+      }
+      if (modalId === 'modal-admin' && !adminSessionUnlocked) {
+        showToast('Enter the Admin Passcode first.');
+        return;
+      }
+      const adminModal = document.getElementById('modal-admin');
+      if (modalId !== 'modal-admin' && adminModal && adminModal.style.display === 'flex') {
+        adminSessionUnlocked = false;
       }
       document.querySelectorAll('.modal-overlay').forEach(el => {
         if (el.id !== 'modal-ban-notice' && el.id !== 'modal-warning-notice') el.style.display = 'none';
@@ -3728,6 +3738,8 @@
 
     function closeAllModals() {
       if (isMandatoryRulesView) return;
+      const adminModal = document.getElementById('modal-admin');
+      if (adminModal && adminModal.style.display === 'flex') adminSessionUnlocked = false;
       stopFishAnimations();
       document.querySelectorAll('.modal-overlay').forEach(el => {
         if (el.id !== 'modal-ban-notice' && el.id !== 'modal-warning-notice') el.style.display = 'none';
@@ -6827,7 +6839,11 @@
 
     listenToNews();
 
+    let lastAdminSessionUid = null;
     auth.onAuthStateChanged(async user => {
+      const nextUid = user ? user.uid : null;
+      if (nextUid !== lastAdminSessionUid) adminSessionUnlocked = false;
+      lastAdminSessionUid = nextUid;
       const adminBtn = document.getElementById('adminBtn');
       const friendsBtn = document.getElementById('btn-friends');
       const backpackInline = document.getElementById('backpack-badge-inline');
@@ -7005,6 +7021,7 @@
 
     async function logout() {
       try {
+        adminSessionUnlocked = false;
         // Clear transient UI immediately; the auth listener repeats this after Firebase confirms sign-out.
         document.querySelectorAll('.modal-overlay, .rebuild-modal, .mouse-overlay').forEach(el => {
           el.style.display = 'none';
