@@ -11,7 +11,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-functions-compat.js"></script>
 
-  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LcK1EMuAAAAAIYwKsz6OegTdCNNueDs6_2H0xRF"></script>
 
   <style>
     :root {
@@ -1298,7 +1297,6 @@
           <input type="password" id="login-password" autocomplete="current-password" required>
         </div>
         <div class="form-group">
-          <div id="recaptcha-login"></div>
         </div>
         <button type="submit" class="modal-action-btn">Sign In</button>
         <p style="font-size:0.85rem; text-align:center; margin-top:10px; cursor:pointer; color:#1e3a8a;" onclick="openModal('modal-forgot')">Forgot password?</p>
@@ -1330,7 +1328,6 @@
           <input type="file" id="reg-avatar" accept="image/*" autocomplete="off">
         </div>
         <div class="form-group">
-          <div id="recaptcha-register"></div>
         </div>
         <button type="submit" class="modal-action-btn">Create Account</button>
       </form>
@@ -2145,9 +2142,6 @@
     })();
     window.playGameSound = name => GameAudio.play(name);
 
-    const RECAPTCHA_SITE_KEY = "6Lex8BMuAAAAAPx6P5c7RwFUNi_9dpZPX0hw_Il9";
-    let recaptchaLoginId = null;
-    let recaptchaRegisterId = null;
     let viewingTargetFishes = [];
     let viewingTargetTanks = [];
     let viewingTargetUsername = "";
@@ -5537,12 +5531,6 @@
 
     async function handleLogin(e) {
       e.preventDefault();
-      const captcha = grecaptcha.getResponse(recaptchaLoginId);
-      if (!captcha) {
-        showToast("Please complete the reCAPTCHA.");
-        return;
-      }
-
       const email = document.getElementById('login-email').value;
       const pass = document.getElementById('login-password').value;
 
@@ -5550,12 +5538,10 @@
         const credential = await auth.signInWithEmailAndPassword(email, pass);
         if (!credential.user.emailVerified) {
           await auth.signOut();
-          grecaptcha.reset(recaptchaLoginId);
-          showToast("Verify your email before entering the game. Use Resend Verification Email.");
+            showToast("Verify your email before entering the game. Use Resend Verification Email.");
           openModal('modal-account');
           return;
         }
-        grecaptcha.reset(recaptchaLoginId);
         closeAllModals();
       } catch (err) {
         showToast("Login error: " + err.message);
@@ -5564,12 +5550,6 @@
 
     async function handleRegister(e) {
       e.preventDefault();
-      const captcha = grecaptcha.getResponse(recaptchaRegisterId);
-      if (!captcha) {
-        showToast("Please complete the reCAPTCHA.");
-        return;
-      }
-
       const username = document.getElementById('reg-username').value.trim();
       
       const validationError = validateUsernameFormat(username);
@@ -5632,7 +5612,6 @@
         await user.sendEmailVerification();
         showToast("Account created! Verification email sent. Verify your address before logging in.");
         closeAllModals();
-        grecaptcha.reset(recaptchaRegisterId);
       } catch (err) {
         showToast("Registration error: " + err.message);
       } finally {
@@ -8549,15 +8528,9 @@
       list.appendChild(card);
     });
   }
-  let recaptchaReady=false;
-  function renderVisibleRecaptcha(){if(!recaptchaReady||!window.grecaptcha||typeof grecaptcha.render!=='function')return;const modal=document.getElementById('modal-account');if(!modal||modal.style.display!=='flex')return;const login=document.getElementById('form-login'),register=document.getElementById('form-register');try{if(login&&login.style.display!=='none'&&recaptchaLoginId===null){const node=document.getElementById('recaptcha-login');if(node&&node.childElementCount===0)recaptchaLoginId=grecaptcha.render(node,{sitekey:RECAPTCHA_SITE_KEY});}if(register&&register.style.display!=='none'&&recaptchaRegisterId===null){const node=document.getElementById('recaptcha-register');if(node&&node.childElementCount===0)recaptchaRegisterId=grecaptcha.render(node,{sitekey:RECAPTCHA_SITE_KEY});}}catch(e){console.error('reCAPTCHA render error:',e);}}
   const origOpenModal = window.openModal;
   window.openModal = function (id) {
     if (origOpenModal) origOpenModal(id);
-
-    if (id === 'modal-account') {
-      setTimeout(renderVisibleRecaptcha, 150);
-    }
 
     if (id === 'modal-achievements') {
       addSpecialAchievements();
@@ -8598,12 +8571,6 @@
       setTimeout(() => window.loadBackpackData && window.loadBackpackData(), 0);
     }
   };
-  const origSwitchAuthTab=window.switchAuthTab;window.switchAuthTab=function(tab){if(origSwitchAuthTab)origSwitchAuthTab(tab);setTimeout(renderVisibleRecaptcha,150);};
-
-  // reCAPTCHA v2: wait until Google's API and target nodes exist; avoid incorrect greCAPTCHA casing.
-  window.onloadCallback=function(){let tries=0;const wait=()=>{if(!window.grecaptcha||typeof grecaptcha.render!=='function'){if(tries++<40)setTimeout(wait,250);return;}recaptchaReady=true;renderVisibleRecaptcha();};wait();};
-  window.onloadCallback();
-
   // Replace the legacy market card button with no individual Market action.
   const marketContainer=document.getElementById('market-my-fishes-container');
   if(marketContainer){const mo=new MutationObserver(()=>{marketContainer.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='Market')b.remove();});});mo.observe(marketContainer,{childList:true,subtree:true});}
