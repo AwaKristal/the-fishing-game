@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>The Fishing Game</title>
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/yWqvZffG/icon.png">
+  <link rel="icon" type="image/png" href="https://i.ibb.co/9kXm4Td4/icon.png">
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -347,7 +347,7 @@
       position: fixed;
       top: 0; left: 0;
       width: 100vw; height: 100vh;
-      background-image: url('https://i.postimg.cc/3N1KpnjJ/map2.png');
+      background-image: url('https://i.ibb.co/xqWgymdh/map2.png');
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
@@ -893,21 +893,21 @@
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
         <div class="version-tag">v.1.0.2.7</div>
         <button type="button" class="img-btn" onclick="openMouseHole()" title="Mouse Hole" aria-label="Open the mouse hole" style="width:42px;height:42px;">
-          <img src="https://i.postimg.cc/DzmLzdzR/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
+          <img src="https://i.ibb.co/QjDv7jtL/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
         </button>
       </div>
       <button class="rules-header-btn" onclick="openRulesModal()" title="Game Rules">
-        <img src="https://i.postimg.cc/CMsgQZbC/rules.png" alt="Rules">
+        <img src="https://i.ibb.co/WpFHzgm5/rules.png" alt="Rules">
       </button>
       <button class="rules-header-btn" onclick="openTutorialModal()" title="How to Play">
-        <img src="https://i.postimg.cc/NjwRPPmr/tutorial.png" alt="Tutorial">
+        <img src="https://i.ibb.co/d0gM2kZT/tutorial.png" alt="Tutorial">
       </button>
       <button type="button" class="rules-header-btn advent-header-btn" onclick="openAdventCalendar()" title="Advent Calendar" aria-label="Open Advent Calendar">
-        <img src="https://i.postimg.cc/pdKZwGwW/adventicon.png" alt="Advent Calendar">
+        <img src="https://i.ibb.co/hRCgKdds/adventicon.png" alt="Advent Calendar">
       </button>
     </div>
     <a href="https://github.com/AwaKristal/the-fishing-game/releases/tag/app" target="_blank" class="download-app-btn">
-      <img src="https://i.postimg.cc/tgytXzq8/download.png" alt="Download">
+      <img src="https://i.ibb.co/Z6d2jsBG/download.png" alt="Download">
     </a>
   </header>
 
@@ -915,7 +915,7 @@
     <div class="mouse-panel">
       <button type="button" class="mouse-close" onclick="closeMouseHole()" aria-label="Close mouse hole">✕</button>
       <h2 id="mouse-hole-title">Sir. Squeaksalot Mouse Hole</h2>
-      <img class="mouse-portrait" src="https://i.postimg.cc/0NtnWyzt/sir-squeaksalot.png" alt="Sir. Squeaksalot">
+      <img class="mouse-portrait" src="https://i.ibb.co/DDkHCRhx/sir-squeaksalot.png" alt="Sir. Squeaksalot">
       <p id="mouse-quest-status" style="color:#64748b;font-size:.9rem;" aria-live="polite"></p>
       <button type="button" class="mouse-action" onclick="talkToSqueaksalot()">Talk</button>
     </div>
@@ -923,7 +923,7 @@
   <div id="mouse-dialog-overlay" class="mouse-overlay" role="dialog" aria-modal="true" aria-labelledby="mouse-dialog-name" tabindex="-1" style="z-index:12001;" onclick="advanceMouseDialog()" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();advanceMouseDialog();}">
     <div class="mouse-panel">
       <div class="mouse-dialog">
-        <img src="https://i.postimg.cc/0NtnWyzt/sir-squeaksalot.png" alt="Sir. Squeaksalot">
+        <img src="https://i.ibb.co/DDkHCRhx/sir-squeaksalot.png" alt="Sir. Squeaksalot">
         <div><h2 id="mouse-dialog-name" style="margin:0 0 8px;color:#5b3aa8;">???</h2><div id="mouse-dialog-text"></div></div>
       </div>
       <div class="dialog-continue-hint">Click anywhere to continue</div>
@@ -933,7 +933,7 @@
   <div class="corner-bottom-left">
     <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:7px;">
       <button id="clippy-workshop-open" class="img-btn" onclick="clippyWorkshopClick()" title="Clippy's Workshop" aria-label="Open Clippy's Workshop" style="display:inline-flex !important;visibility:visible !important;position:relative;z-index:101;width:76px;height:76px;min-width:76px;padding:0;margin:0 0 4px 0;border:0;background:transparent;align-items:center;justify-content:center;">
-        <img src="https://i.postimg.cc/J4Hg28p7/workshop.png" alt="Workshop" style="display:block;width:76px;height:76px;max-width:none;object-fit:contain;">
+        <img src="https://i.ibb.co/PvDysD12/workshop.png" alt="Workshop" style="display:block;width:76px;height:76px;max-width:none;object-fit:contain;">
       </button>
     </div>
     <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;">
@@ -941,12 +941,12 @@
         <img id="user-avatar" src="https://via.placeholder.com/40" alt="Avatar">
         <span id="user-display-name">Username</span>
       </div>
-      <img id="backpack-badge-inline" src="https://i.postimg.cc/bNcMt94Y/backpack.png" alt="Backpack" class="backpack-badge-inline" onclick="openModal('modal-backpack')" title="Open Backpack">
+      <img id="backpack-badge-inline" src="https://i.ibb.co/Y4cZCH0p/backpack.png" alt="Backpack" class="backpack-badge-inline" onclick="openModal('modal-backpack')" title="Open Backpack">
     </div>
     <div style="display: flex; gap: 6px; margin-top: 4px;">
       <div id="account-container">
         <button class="img-btn" onclick="openModal('modal-account')">
-          <img src="https://i.postimg.cc/Kjf35Nc8/account.png" alt="Account">
+          <img src="https://i.ibb.co/Y4g9MCTM/account.png" alt="Account">
         </button>
       </div>
       <button id="btn-friends" class="modal-action-btn" style="display:none; width:auto; padding: 6px 12px; font-size: 0.85rem; background:#8e44ad;" onclick="openFriendsModal()">Friends</button>
@@ -956,30 +956,30 @@
 
   <main class="main-container" id="main-menu-container">
     <div class="title-box">
-      <img src="https://i.postimg.cc/2yGLxwj5/logo.png" alt="The Fishing Game Logo" class="fish-logo-img">
+      <img src="https://i.ibb.co/MDCkTN6h/logo.png" alt="The Fishing Game Logo" class="fish-logo-img">
     </div>
 
     <div class="center-menu">
       <button class="img-btn" onclick="openModal('modal-shop')">
-        <img src="https://i.postimg.cc/2yGLxwj8/shop.png" alt="Shop">
+        <img src="https://i.ibb.co/N2SXCVv4/shop.png" alt="Shop">
       </button>
       <button class="img-btn" onclick="openModal('modal-achievements')">
-        <img src="https://i.postimg.cc/rsjR9JyD/achievements.png" alt="Achievements">
+        <img src="https://i.ibb.co/B2VV6J8T/achievements.png" alt="Achievements">
       </button>
       <button class="img-btn" onclick="startGame()">
-        <img src="https://i.postimg.cc/d36Z9BQ7/play.png" alt="Play">
+        <img src="https://i.ibb.co/G4Jk9L8y/play.png" alt="Play">
       </button>
       <button class="img-btn" onclick="openGrillStation()" title="Cook">
-        <img src="https://i.postimg.cc/2y6St1Nb/cook-button.png" alt="Cook">
+        <img src="https://i.ibb.co/TMrSLjYY/cook-button.png" alt="Cook">
       </button>
       <button class="img-btn" onclick="openLeaderboard()" title="Leaderboard">
-        <img src="https://i.postimg.cc/FsGzcyDK/lb.png" alt="Leaderboard">
+        <img src="https://i.ibb.co/TqR30PVJ/lb.png" alt="Leaderboard">
       </button>
     </div>
   </main>
 
   <div id="game-screen">
-    <img src="https://i.postimg.cc/bNcMt94Y/backpack.png" alt="Backpack" class="backpack-on-map" onclick="openModal('modal-backpack')" title="Open Backpack">
+    <img src="https://i.ibb.co/Y4cZCH0p/backpack.png" alt="Backpack" class="backpack-on-map" onclick="openModal('modal-backpack')" title="Open Backpack">
 
     <div class="game-hud">
       <div class="hud-box" id="hud-coins">💰 0</div>
@@ -1010,30 +1010,30 @@
   <div class="corner-bottom-right">
     <div class="daily-reward-container">
       <button class="img-btn" onclick="claimDailyReward()" title="Daily Reward">
-        <img src="https://i.postimg.cc/fb0Ltxkr/dailyreward.png" alt="Daily Reward" class="btn-daily-img">
+        <img src="https://i.ibb.co/xK1Q326v/dailyreward.png" alt="Daily Reward" class="btn-daily-img">
       </button>
       <div id="daily-timer-display" class="daily-timer-badge">Ready!</div>
     </div>
 
     <button class="img-btn" onclick="openMarketModal()">
-      <img src="https://i.postimg.cc/pXqPJd8Z/market.png" alt="Market" class="btn-market-img">
+      <img src="https://i.ibb.co/kg36F0R9/market.png" alt="Market" class="btn-market-img">
     </button>
     <button class="img-btn" onclick="openIndexModal()">
-      <img src="https://i.postimg.cc/Y9mR2jN6/index.png" alt="Fish Index" class="btn-index-img">
+      <img src="https://i.ibb.co/tpCfFjbb/index.png" alt="Fish Index" class="btn-index-img">
     </button>
     
     <div class="btn-news-container">
       <div id="unread-news-badge" class="unread-news-indicator">
-        <img src="https://i.postimg.cc/CMsgQZbk/check-here.png" alt="Check News!">
+        <img src="https://i.ibb.co/LzxCFJG7/check-here.png" alt="Check News!">
       </div>
       <button class="img-btn" onclick="openNewsModal()">
-        <img src="https://i.postimg.cc/Vvg0FRsd/news.png" alt="News" class="btn-news-img">
+        <img src="https://i.ibb.co/JjHq0Y0X/news.png" alt="News" class="btn-news-img">
       </button>
     </div>
   </div>
 
   <button id="adminBtn" class="admin-trigger-btn" onclick="openAdminPasscode()">
-    <img src="https://i.postimg.cc/L6SrYVZf/admin.png" alt="Admin Panel">
+    <img src="https://i.ibb.co/m5Sb8yBJ/admin.png" alt="Admin Panel">
   </button>
 
   <div class="advent-snow" aria-hidden="true" id="advent-snow"></div>
@@ -1286,8 +1286,10 @@
         <button id="tab-login-btn" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
         <button id="tab-register-btn" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
       </div>
+      <p style="text-align:center;color:#1e3a8a;font-weight:800;margin:8px 0 4px;">You need an account to play.</p>
+      <p style="text-align:center;margin:4px 0 14px;"><a href="https://awakristal.github.io/the-fishing-game-demo/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:800;text-decoration:underline;">Try the DEMO here</a></p>
 
-      <form id="form-login" onsubmit="handleLogin(event)" autocomplete="off">
+      <form id="form-login" onsubmit="event.preventDefault(); return false;" autocomplete="off">
         <div class="form-group">
           <label>Email Address</label>
           <input type="email" id="login-email" autocomplete="email" required>
@@ -1298,7 +1300,7 @@
         </div>
         <div class="form-group">
         </div>
-        <button type="submit" class="modal-action-btn">Sign In</button>
+        <button type="button" class="modal-action-btn" onclick="handleLogin()">Sign In</button>
         <p style="font-size:0.85rem; text-align:center; margin-top:10px; cursor:pointer; color:#1e3a8a;" onclick="openModal('modal-forgot')">Forgot password?</p>
         <p style="font-size:0.9rem; text-align:center; margin-top:10px; cursor:pointer; color:#2ecc71; font-weight:bold;" onclick="openModal('modal-resend-verification')">Resend Verification Email</p>
       </form>
@@ -1377,6 +1379,7 @@
           <p id="profile-joined-date" style="margin:2px 0; font-size:0.75rem; color:#64748b; font-weight:bold;">Joined in: -</p>
           <p id="profile-level-display" style="margin:4px 0;font-size:.85rem;color:#1e3a8a;font-weight:bold;">Level 1 · 0 / 100 XP</p>
           <p id="verification-status" style="margin:3px 0; font-size:0.8rem; color:#e74c3c; display:none;">Email not verified</p>
+          <p style="margin:3px 0 0 0; font-size:0.8rem;"><a href="https://awakristal.github.io/the-fishing-game-demo/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:bold;text-decoration:underline;">Try the DEMO here</a></p>
           <p style="margin:5px 0 0 0; font-size:0.9rem; color:#64748b;">💰 Coins: <span id="profile-coins">0</span> | ⚪ Pearls: <span id="profile-pearls">0</span> | 🐟 Fish: <span id="profile-fish-count">0</span></p>
         </div>
       </div>
@@ -1471,7 +1474,7 @@
         <button class="modal-action-btn" style="width: auto; padding: 4px 10px; font-size: 0.8rem;" onclick="changeAquariumRoom(1)">Next Room ▶</button>
       </div>
 
-      <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 420px; background-image: url('https://i.postimg.cc/3xDP6rVy/aquarium.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; border-radius: 10px; border: 2px solid #cbd5e1; overflow: hidden; margin-bottom: 12px;">
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 420px; background-image: url('https://i.ibb.co/N6wBYsB6/aquarium.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; border-radius: 10px; border: 2px solid #cbd5e1; overflow: hidden; margin-bottom: 12px;">
         
         <div style="position: absolute; top: 3.5%; left: 3%; right: 3%; display: flex; justify-content: space-between; pointer-events: none; height: 42%;">
           <div id="shelf-top-0" style="width: 23%; height: 100%; pointer-events: auto; cursor: pointer; display: flex; justify-content: center; align-items: flex-end; position: relative; overflow: hidden;" onclick="handleShelfClick(0)" title="Click to manage slot 1"></div>
@@ -1597,7 +1600,7 @@
 
       <h2 style="margin-top: 0;">Bob's Fishing Shop</h2>
 
-      <img src="https://i.postimg.cc/NMtYbvzw/shop.png" alt="Bob Shop" style="width: 140px; height: auto; margin: 10px 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));">
+      <img src="https://i.ibb.co/5g0Qq0J5/shopbob.png" alt="Bob Shop" style="width: 140px; height: auto; margin: 10px 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));">
       <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 15px;">"Welcome to my world, My name? Bob."</p>
       <div id="bob-special-trade-shop-card" style="background:#fff7ed;padding:14px;border-radius:12px;margin:0 0 15px;border:2px solid #f59e0b;text-align:left;">
         <h3 style="margin:0 0 6px;color:#9a3412;text-align:center;">Bob's Special Trade</h3>
@@ -1617,7 +1620,7 @@
 
       <div style="background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1;">
         <div style="text-align: left; display: flex; align-items: center; gap: 10px;">
-          <img src="https://i.postimg.cc/DZs0wKSx/tanque-mini.png" alt="Mini Tank" style="width: 40px; height: 40px; object-fit: contain;">
+          <img src="https://i.ibb.co/s9J98fJc/tanque-mini.png" alt="Mini Tank" style="width: 40px; height: 40px; object-fit: contain;">
           <div>
             <strong>Mini Tank</strong><br><span style="font-size: 0.8rem; color: #64748b;">Required to place a fish in an aquarium slot</span>
           </div>
@@ -1627,7 +1630,7 @@
 
       <div style="background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1;">
         <div style="text-align: left; display: flex; align-items: center; gap: 10px;">
-          <img src="https://i.postimg.cc/KYgqH6Sn/worm-bait.png" alt="Worm Bait" style="width: 40px; height: 40px; object-fit: contain;">
+          <img src="https://i.ibb.co/Qv8Y8LQz/worm-bait.png" alt="Worm Bait" style="width: 40px; height: 40px; object-fit: contain;">
           <div>
             <strong>Worm Bait</strong><br><span style="font-size: 0.8rem; color: #64748b;">Lowers common chance & boosts rare+ catches</span>
           </div>
@@ -1637,7 +1640,7 @@
 
       <div style="background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #cbd5e1;">
         <div style="text-align: left; display: flex; align-items: center; gap: 10px;">
-          <img src="https://i.postimg.cc/qMyRXL7Z/add.png" alt="Extra Aquarium Room" style="width: 40px; height: 40px; object-fit: contain;">
+          <img src="https://i.ibb.co/jZGPF1pC/add.png" alt="Extra Aquarium Room" style="width: 40px; height: 40px; object-fit: contain;">
           <div>
             <strong>Extra Aquarium Room</strong><br><span style="font-size: 0.8rem; color: #64748b;">Unlock a brand new aquarium room with 8 slots</span>
           </div>
@@ -2051,12 +2054,12 @@
     // Shared UI, cooking, and item artwork.
     // Catchable creature images are defined once in ALLOWED_FISH_TYPES below.
     const IMG = {
-      grill: 'https://i.postimg.cc/BQSTqp4L/grill.png',
-      grillTop: 'https://i.postimg.cc/sDjYVmsW/grill-up.png',
-      sandcastle: 'https://i.postimg.cc/28kQzGrh/sand-castle.png',
-      verity: 'https://i.postimg.cc/5NZw5zYy/verity.png',
-      miniTungCube: 'https://i.postimg.cc/Xv51c37B/mini-tung-cube.png',
-      tunaCube: 'https://i.postimg.cc/TYdVR0f5/mini-tuna-cube.png'
+      grill: 'https://i.ibb.co/GfpP4fBw/grill.png',
+      grillTop: 'https://i.ibb.co/NdHP1v5W/grill-up.png',
+      sandcastle: 'https://i.ibb.co/B5nFTML3/sand-castle.png',
+      verity: 'https://i.ibb.co/bjtthw6f/verity.png',
+      miniTungCube: 'https://i.ibb.co/WvR2P2hp/mini-tung-cube.png',
+      tunaCube: 'https://i.ibb.co/JwvCWMS5/mini-tuna-cube.png'
     };
     window.IMG = IMG;
     const GAME_TIME_ZONE = 'America/El_Salvador';
@@ -2292,75 +2295,75 @@
     let usedBaitType = ''; 
 
     const ALLOWED_FISH_TYPES = [
-      { name: "Sardine", value:5, rarity: "Common", desc: "A small, silvery fish that moves in large schools.", img: "https://i.postimg.cc/c1BSbKfF/sardine.png" },
-      { name: "Opah", value:9, rarity: "Common", desc: "A large, colorful deep-water fish known for its distinct round body.", img: "https://i.postimg.cc/sxhg04JM/opah.png" },
-      { name: "Clownfish", value:8, rarity: "Common", desc: "A small, vibrant orange fish with white stripes.", img: "https://i.postimg.cc/ry3jHGkf/clownfish.png" },
-      { name: "Guppy", value:4, rarity: "Common", desc: "A tiny, active freshwater fish featuring a colorful tail fin.", img: "https://i.postimg.cc/VkcRfY5g/guppy.png" },
-      { name: "Tilapia", value:9, rarity: "Common", desc: "A sturdy cichlid fish found in warm regions.", img: "https://i.postimg.cc/zXTCP9pD/tilapia.png" },
-      { name: "Goldfish", value:7, rarity: "Common", desc: "A classic golden freshwater companion.", img: "https://i.postimg.cc/VkD2cTRZ/goldfish2.png" },
-      { name: "Cod", value:8, rarity: "Common", desc: "A standard ocean fish found in cold northern waters.", img: "https://i.postimg.cc/rp8x6Fgw/cod.png" },
-      { name: "Flag Fish", value:8, rarity: "Common", desc: "A colorful freshwater fish with stripes that resemble a waving flag.", img: "https://i.postimg.cc/tC8Bjf6b/flag-fish.png" },
-      { name: "Crab", value:10, rarity: "Common", desc: "A hard-shelled coastal creature that walks sideways across the ocean floor.", img: "https://i.postimg.cc/dVRXDRD1/crab.png", creatureType: "sand" },
-      { name: "Maroon Clownfish", value:28, rarity: "Rare", desc: "A striking clownfish variant with deep maroon hues and bright white bars.", img: "https://i.postimg.cc/3rFTcy29/maroon-clownfish.png" },
-      { name: "Carp", value:24, rarity: "Rare", desc: "A large freshwater fish celebrated for its strength.", img: "https://i.postimg.cc/N0gmhfb0/carp.png" },
-      { name: "Neon Tetra", value:26, rarity: "Rare", desc: "A glowing tropical fish with iridescent stripes.", img: "https://i.postimg.cc/TPRg8YQ2/neon-tetra.png" },
-      { name: "Salmon", value:30, rarity: "Rare", desc: "A migratory swimmer traveling upstream through rivers.", img: "https://i.postimg.cc/bvzkXNLz/salmon.png" },
-      { name: "Surgeonfish", value:32, rarity: "Rare", desc: "A bright blue marine swimmer with defensive spines.", img: "https://i.postimg.cc/BvqHWQNS/surgeonfish.png" },
-      { name: "Clam", value:45, rarity: "Rare", desc: "A small shellfish that filters food from the water and rests partly buried in the sand.", img: "https://i.postimg.cc/BQSTqp46/clam.png", creatureType: "sand" },
-      { name: "Red Parrot", value:42, rarity: "Rare", desc: "A bright red tropical fish with a curved beak-like mouth.", img: "https://i.postimg.cc/bY5Cf55w/red-parrot.png" },
-      { name: "Banded Archerfish", value:48, rarity: "Rare", desc: "A striped fish known for shooting water at insects above the surface.", img: "https://i.postimg.cc/pr3qQ98M/banded-archerfish.png" },
-      { name: "Sea Urchin", value:50, rarity: "Rare", desc: "A spiny sea creature that slowly crawls along the seabed in search of algae.", img: "https://i.postimg.cc/15mG9Bsg/sea-urchin.png", creatureType: "sand" },
-      { name: "Hermit Crab", value:35, rarity: "Rare", desc: "A small crab that carries an empty shell as its portable home.", img: "https://i.postimg.cc/RVxxFZGk/hermit-crab2.png", creatureType: "sand" },
-      { name: "Sponge", value:40, rarity: "Rare", desc: "A colorful sea animal that filters tiny food particles from passing water.", img: "https://i.postimg.cc/Jz3gt3th/sponge.png", creatureType: "sand" },
-      { name: "Pufferfish", value:38, rarity: "Rare", desc: "A round reef fish that inflates its body when it feels threatened.", img: "https://i.postimg.cc/RZJhCnqt/pufferfish.png", creatureType: "fish" },
-      { name: "Shrimp", value:28, rarity: "Rare", desc: "A small crustacean that scuttles along the seabed in search of food.", img: "https://i.postimg.cc/4xHy4hn7/shrimp.png", creatureType: "sand" },
-      { name: "Rainbow Trout", value:30, rarity: "Rare", desc: "A colorful freshwater fish with a shimmering rainbow stripe along its body.", img: "https://i.postimg.cc/TwWHtqCt/rainbow-trout.png" },
-      { name: "Red Snapper", value:36, rarity: "Rare", desc: "A prized reef fish with a rosy body and a taste for small crustaceans.", img: "https://i.postimg.cc/Ssztg7DG/red-snapper.png" },
-      { name: "Betta Fish", value:74, rarity: "Epic", desc: "A vibrant and elegant freshwater fish with flowing fins.", img: "https://i.postimg.cc/T2J64ynq/betta-fish.png" },
-      { name: "Barreleye Fish", value:58, rarity: "Epic", desc: "A deep-sea fish with a transparent fluid-filled head.", img: "https://i.postimg.cc/cLC5QKF2/barreleye-fish.png" },
-      { name: "Electric Eel", value:86, rarity: "Epic", desc: "A serpentine fish capable of generating high voltage.", img: "https://i.postimg.cc/kgHYwnZX/electric-eel.png" },
-      { name: "Coelacanth", value:98, rarity: "Epic", desc: "A rare prehistoric 'living fossil' fish.", img: "https://i.postimg.cc/SxRtWXZs/coelacanth.png" },
-      { name: "Bluefin Tuna", value:78, rarity: "Epic", desc: "A powerful and fast ocean predator.", img: "https://i.postimg.cc/6pPbz9SC/bluefin-tuna.png" },
-      { name: "Largemouth Bass", value:66, rarity: "Epic", desc: "A powerful freshwater predator that ambushes prey with explosive strikes.", img: "https://i.postimg.cc/tTVmBt2d/largemouth-bass.png" },
-      { name: "Mahi Mahi", value:90, rarity: "Epic", desc: "A brilliantly colored ocean hunter known for its speed and acrobatic leaps.", img: "https://i.postimg.cc/zBRPxS0S/mahi-mahi.png" },
-      { name: "Angelfish", value:78, rarity: "Epic", desc: "An elegant tropical fish with tall fins that glides among colorful reefs.", img: "https://i.postimg.cc/FKPpWHYD/angelfish.png" },
-      { name: "Slippery", value:94, rarity: "Epic", desc: "A slippery little swimmer that is surprisingly tricky to hold onto.", img: "https://i.postimg.cc/TPk073K4/slippery.png" },
-      { name: "Manta ray", value:202, rarity: "Legendary", desc: "A graceful giant gliding through tropical waters.", img: "https://i.postimg.cc/mgnpVbqk/mantaray.png" },
-      { name: "Great White Shark", value:252, rarity: "Legendary", desc: "The undisputed king of ocean predators.", img: "https://i.postimg.cc/4x02wJMf/great-white-shark.png" },
-      { name: "Turtle", value:252, rarity: "Legendary", desc: "A peaceful sea turtle that glides through the water with its powerful flippers.", img: "https://i.postimg.cc/g0wMdW8S/turtle2.png", creatureType: "turtle" },
-      { name: "Seahorse", value:216, rarity: "Legendary", desc: "A tiny upright swimmer that uses its curled tail to grip seagrass.", img: "https://i.postimg.cc/Hk0Kj0jY/seahorse.png", creatureType: "sand" },
-      { name: "Penguin", value:230, rarity: "Legendary", desc: "A flightless seabird that dives expertly through cold ocean waters.", img: "https://i.postimg.cc/T3512Wh5/penguin.png", creatureType: "fish" },
-      { name: "Dolphin", value:302, rarity: "Legendary", desc: "A clever, social swimmer known for its speed and playful leaps.", img: "https://i.postimg.cc/x1N8jbqL/dolphin.png", creatureType: "fish" },
-      { name: "Piranha", value:346, rarity: "Legendary", desc: "A sharp-toothed freshwater fish that lives in lively schools.", img: "https://i.postimg.cc/kGLfNV8m/piranha.png" },
-      { name: "Atlantic Wolffish", value:374, rarity: "Legendary", desc: "A cold-water fish with a broad head and powerful crushing jaws.", img: "https://i.postimg.cc/qBFbHFFM/atlantic-wolffish.png" },
-      { name: "Channel Catfish", value:216, rarity: "Legendary", desc: "A whiskered river giant that patrols muddy bottoms in search of food.", img: "https://i.postimg.cc/Px8FSz2y/channel-catfish.png" },
-      { name: "Flounder", value:288, rarity: "Legendary", desc: "A flat ocean fish that blends into the sandy seabed while watching for prey.", img: "https://i.postimg.cc/Xv2LHYrh/flounder.png", creatureType: "sand" },
-      { name: "Garpike", value:302, rarity: "Legendary", desc: "An ancient freshwater hunter with a long snout and armor-like scales.", img: "https://i.postimg.cc/8zWtPHRx/garpike.png" },
-      { name: "Rockfish", value:281, rarity: "Legendary", desc: "A sturdy fish that hides among rocky reefs and waits for passing prey.", img: "https://i.postimg.cc/Hk5Bs2wR/rockfish.png" },
-      { name: "Swordfish", value:750, rarity: "Mythic", desc: "A formidable oceanic hunter featuring an elongated sword-like bill.", img: "https://i.postimg.cc/h41B5JVV/swordfish.png" },
-      { name: "Whale Shark", value:900, rarity: "Mythic", desc: "The massive yet gentle giant filter-feeder of the deep sea.", img: "https://i.postimg.cc/HW9ghJbQ/whale-shark.png" },
-      { name: "Leafy Seadragon", value:650, rarity: "Mythic", desc: "A master of camouflage adorned with leaf-like appendages.", img: "https://i.postimg.cc/rwsYSdfb/leafy-seadragon.png" },
-      { name: "Megamouth Shark", value:820, rarity: "Mythic", desc: "An elusive deep-water giant with glowing lips.", img: "https://i.postimg.cc/WbXHFmwx/megamouth-shark.png" },
-      { name: "Jellyfish", value:700, rarity: "Mythic", desc: "A translucent drifter that glides through the water with its trailing tentacles.", img: "https://i.postimg.cc/J4rN1xMt/jellyfish.png", creatureType: "jelly" },
-      { name: "Lobster", value:850, rarity: "Mythic", desc: "A strong crustacean with powerful claws that searches for food along rocky reefs.", img: "https://i.postimg.cc/K87V474j/lobster.png", creatureType: "sand" },
-      { name: "Ocean Sunfish", value:980, rarity: "Mythic", desc: "A huge, gentle ocean fish with a round body and unusual shape.", img: "https://i.postimg.cc/MHgd0cR8/ocean-sunfish.png" },
-      { name: "Barracuda", value:820, rarity: "Mythic", desc: "A swift ocean predator with sharp teeth and a sleek, silvery body.", img: "https://i.postimg.cc/tC8Bjf6p/barracuda.png" },
-      { name: "Sail Fish", value:900, rarity: "Mythic", desc: "A speedy ocean hunter with a tall sail-like fin and a pointed bill.", img: "https://i.postimg.cc/YCgbq365/sail-fish.png" },
-      { name: "Basking Shark", value:902, rarity: "Divine", desc: "A massive filter-feeding shark gliding peacefully.", img: "https://i.postimg.cc/nhrwvs3R/basking-shark.png" },
-      { name: "Oarfish", value:1066, rarity: "Divine", desc: "A magnificent serpent-like creature of ancient myth.", img: "https://i.postimg.cc/Z5nDr9fZ/oarfish.png" },
-      { name: "Octopus", value:984, rarity: "Divine", desc: "An intelligent sea creature with eight flexible arms that curl as it explores.", img: "https://i.postimg.cc/Qx8QXmhH/octopus.png", creatureType: "octopus" },
-      { name: "Killer Whale", value:943, rarity: "Divine", desc: "A powerful ocean predator that travels and hunts in close-knit pods.", img: "https://i.postimg.cc/P5vJf8Nw/killer-whale.png", creatureType: "fish" },
-      { name: "Blue Whale", value:1148, rarity: "Divine", desc: "A magnificent ocean giant that travels vast distances feeding on tiny krill.", img: "https://i.postimg.cc/zfd7tGyt/blue-whale.png", creatureType: "fish" },
-      { name: "Hammerhead Shark", value:1025, rarity: "Divine", desc: "A swift shark with a distinctive hammer-shaped head that helps it find prey.", img: "https://i.postimg.cc/tgrkS4sv/hammerhead-shark.png" },
-      { name: "Koi Fish", value:8, rarity: "Common", desc: "A graceful ornamental carp with flowing fins and colorful patterns, often kept in peaceful garden ponds.", img: "https://i.postimg.cc/DZmk9Fnw/koi-fish.png" },
-      { name: "Tadpole", value:30, rarity: "Rare", desc: "A tiny young amphibian with a rounded body and a long tail, still at the beginning of its transformation.", img: "https://i.postimg.cc/zB3Zs58X/tadpole.png", creatureType: "sand" },
-      { name: "Frog", value:58, rarity: "Epic", desc: "A lively amphibian with strong hind legs, made for hopping between water and land.", img: "https://i.postimg.cc/TwhMzGf2/frog.png", creatureType: "sand" },
-      { name: "Flying Fish", value:180, rarity: "Legendary", desc: "A remarkable ocean fish that launches itself above the waves and glides through the air with its wing-like fins.", img: "https://i.postimg.cc/4dnkDZsy/flying-fish.png", specialAbility: "glide" },
-      { name: "Devil Fish", value:861, rarity: "Divine", desc: "A mysterious deep-sea creature with an ominous presence, rarely seen beneath the darkest waters.", img: "https://i.postimg.cc/RFq5k940/devil-fish.png" },
-      { name: "Reindeer Fish", value:1100, rarity: "Christmas 2026", isLimited: true, limitedCategory: "Christmas 2026", tradable: false, desc: "A festive reindeer fish from the winter seas, attracted by Candy Cane bait.", img: "https://i.postimg.cc/j2tHhbvr/reindeer-fish.png" },
-      { name: "Santa Fish", value:1100, rarity: "Christmas 2026", isLimited: true, limitedCategory: "Christmas 2026", desc: "A festive visitor from the winter seas, rarely attracted by Candy Cane bait.", img: "https://i.postimg.cc/CLvGBByQ/santa-fish.png" },
-      { name: "Legacy Fish", value:4500, rarity: "Legacy", isLimited: true, desc: "A mysterious fish from ancient and divine waters.", img: "https://i.postimg.cc/J79pfZXs/legacy-fish.png" },
-      { name: "Goldfish Snack", value:6500, rarity: "Secret", isLimited: true, desc: "A mysterious secret snack fish, no one knows where it came from.", img: "https://i.postimg.cc/MGHNZD3K/goldfishsnack.png" }
+      { name: "Sardine", value:5, rarity: "Common", desc: "A small, silvery fish that moves in large schools.", img: "https://i.ibb.co/tTQ1xr16/sardine.png" },
+      { name: "Opah", value:9, rarity: "Common", desc: "A large, colorful deep-water fish known for its distinct round body.", img: "https://i.ibb.co/xqKFt6R5/opah.png" },
+      { name: "Clownfish", value:8, rarity: "Common", desc: "A small, vibrant orange fish with white stripes.", img: "https://i.ibb.co/jk58hCN9/clownfish.png" },
+      { name: "Guppy", value:4, rarity: "Common", desc: "A tiny, active freshwater fish featuring a colorful tail fin.", img: "https://i.ibb.co/vv3bdMrv/guppy.png" },
+      { name: "Tilapia", value:9, rarity: "Common", desc: "A sturdy cichlid fish found in warm regions.", img: "https://i.ibb.co/393VmyZB/tilapia.png" },
+      { name: "Goldfish", value:7, rarity: "Common", desc: "A classic golden freshwater companion.", img: "https://i.ibb.co/ZpmhTRjJ/goldfish2.png" },
+      { name: "Cod", value:8, rarity: "Common", desc: "A standard ocean fish found in cold northern waters.", img: "https://i.ibb.co/hF6fwF6v/cod.png" },
+      { name: "Flag Fish", value:8, rarity: "Common", desc: "A colorful freshwater fish with stripes that resemble a waving flag.", img: "https://i.ibb.co/5XGZCNp8/flag-fish.png" },
+      { name: "Crab", value:10, rarity: "Common", desc: "A hard-shelled coastal creature that walks sideways across the ocean floor.", img: "https://i.ibb.co/0j1rrr5y/crab.png", creatureType: "sand" },
+      { name: "Maroon Clownfish", value:28, rarity: "Rare", desc: "A striking clownfish variant with deep maroon hues and bright white bars.", img: "https://i.ibb.co/yBp3dppH/maroon-clownfish.png" },
+      { name: "Carp", value:24, rarity: "Rare", desc: "A large freshwater fish celebrated for its strength.", img: "https://i.ibb.co/JjLHd8QJ/carp.png" },
+      { name: "Neon Tetra", value:26, rarity: "Rare", desc: "A glowing tropical fish with iridescent stripes.", img: "https://i.ibb.co/fd77MNpH/neon-tetra.png" },
+      { name: "Salmon", value:30, rarity: "Rare", desc: "A migratory swimmer traveling upstream through rivers.", img: "https://i.ibb.co/LDkF9Ddw/salmon.png" },
+      { name: "Surgeonfish", value:32, rarity: "Rare", desc: "A bright blue marine swimmer with defensive spines.", img: "https://i.ibb.co/wFLjmfMH/surgeonfish.png" },
+      { name: "Clam", value:45, rarity: "Rare", desc: "A small shellfish that filters food from the water and rests partly buried in the sand.", img: "https://i.ibb.co/9mVpxfsW/clam.png", creatureType: "sand" },
+      { name: "Red Parrot", value:42, rarity: "Rare", desc: "A bright red tropical fish with a curved beak-like mouth.", img: "https://i.ibb.co/gM2zkTkB/red-parrot.png" },
+      { name: "Banded Archerfish", value:48, rarity: "Rare", desc: "A striped fish known for shooting water at insects above the surface.", img: "https://i.ibb.co/HDJ9vpY9/banded-archerfish.png" },
+      { name: "Sea Urchin", value:50, rarity: "Rare", desc: "A spiny sea creature that slowly crawls along the seabed in search of algae.", img: "https://i.ibb.co/hRZnLK1j/sea-urchin.png", creatureType: "sand" },
+      { name: "Hermit Crab", value:35, rarity: "Rare", desc: "A small crab that carries an empty shell as its portable home.", img: "https://i.ibb.co/KxhhJmvT/hermit-crab2.png", creatureType: "sand" },
+      { name: "Sponge", value:40, rarity: "Rare", desc: "A colorful sea animal that filters tiny food particles from passing water.", img: "https://i.ibb.co/9kb6cqDw/sponge.png", creatureType: "sand" },
+      { name: "Pufferfish", value:38, rarity: "Rare", desc: "A round reef fish that inflates its body when it feels threatened.", img: "https://i.ibb.co/KxW0YdCJ/pufferfish.png", creatureType: "fish" },
+      { name: "Shrimp", value:28, rarity: "Rare", desc: "A small crustacean that scuttles along the seabed in search of food.", img: "https://i.ibb.co/mC6B1g5K/shrimp.png", creatureType: "sand" },
+      { name: "Rainbow Trout", value:30, rarity: "Rare", desc: "A colorful freshwater fish with a shimmering rainbow stripe along its body.", img: "https://i.ibb.co/rrjNXm3/rainbow-trout.png" },
+      { name: "Red Snapper", value:36, rarity: "Rare", desc: "A prized reef fish with a rosy body and a taste for small crustaceans.", img: "https://i.ibb.co/k2pswnXW/red-snapper.png" },
+      { name: "Betta Fish", value:74, rarity: "Epic", desc: "A vibrant and elegant freshwater fish with flowing fins.", img: "https://i.ibb.co/jPfy0J0L/betta-fish.png" },
+      { name: "Barreleye Fish", value:58, rarity: "Epic", desc: "A deep-sea fish with a transparent fluid-filled head.", img: "https://i.ibb.co/PvJZkJKJ/barreleye-fish.png" },
+      { name: "Electric Eel", value:86, rarity: "Epic", desc: "A serpentine fish capable of generating high voltage.", img: "https://i.ibb.co/LXYdD97X/electric-eel.png" },
+      { name: "Coelacanth", value:98, rarity: "Epic", desc: "A rare prehistoric 'living fossil' fish.", img: "https://i.ibb.co/84LxFGqg/coelacanth.png" },
+      { name: "Bluefin Tuna", value:78, rarity: "Epic", desc: "A powerful and fast ocean predator.", img: "https://i.ibb.co/jkpv5yM7/bluefin-tuna.png" },
+      { name: "Largemouth Bass", value:66, rarity: "Epic", desc: "A powerful freshwater predator that ambushes prey with explosive strikes.", img: "https://i.ibb.co/NgrsZCMp/largemouth-bass.png" },
+      { name: "Mahi Mahi", value:90, rarity: "Epic", desc: "A brilliantly colored ocean hunter known for its speed and acrobatic leaps.", img: "https://i.ibb.co/s9SDbgwy/mahi-mahi.png" },
+      { name: "Angelfish", value:78, rarity: "Epic", desc: "An elegant tropical fish with tall fins that glides among colorful reefs.", img: "https://i.ibb.co/RpwfpZHm/angelfish.png" },
+      { name: "Slippery", value:94, rarity: "Epic", desc: "A slippery little swimmer that is surprisingly tricky to hold onto.", img: "https://i.ibb.co/chF1sZFj/slippery.png" },
+      { name: "Manta ray", value:202, rarity: "Legendary", desc: "A graceful giant gliding through tropical waters.", img: "https://i.ibb.co/ymfxvhqK/mantaray.png" },
+      { name: "Great White Shark", value:252, rarity: "Legendary", desc: "The undisputed king of ocean predators.", img: "https://i.ibb.co/9kHMmkQX/great-white-shark.png" },
+      { name: "Turtle", value:252, rarity: "Legendary", desc: "A peaceful sea turtle that glides through the water with its powerful flippers.", img: "https://i.ibb.co/qZ7zT19/turtle2.png", creatureType: "turtle" },
+      { name: "Seahorse", value:216, rarity: "Legendary", desc: "A tiny upright swimmer that uses its curled tail to grip seagrass.", img: "https://i.ibb.co/bRKYnhD3/seahorse.png", creatureType: "sand" },
+      { name: "Penguin", value:230, rarity: "Legendary", desc: "A flightless seabird that dives expertly through cold ocean waters.", img: "https://i.ibb.co/G4Zh5nQR/penguin.png", creatureType: "fish" },
+      { name: "Dolphin", value:302, rarity: "Legendary", desc: "A clever, social swimmer known for its speed and playful leaps.", img: "https://i.ibb.co/fV6rWs7M/dolphin.png", creatureType: "fish" },
+      { name: "Piranha", value:346, rarity: "Legendary", desc: "A sharp-toothed freshwater fish that lives in lively schools.", img: "https://i.ibb.co/rGS3zDwZ/piranha.png" },
+      { name: "Atlantic Wolffish", value:374, rarity: "Legendary", desc: "A cold-water fish with a broad head and powerful crushing jaws.", img: "https://i.ibb.co/zWXrGg6z/atlantic-wolffish.png" },
+      { name: "Channel Catfish", value:216, rarity: "Legendary", desc: "A whiskered river giant that patrols muddy bottoms in search of food.", img: "https://i.ibb.co/TDLPTcMY/channel-catfish.png" },
+      { name: "Flounder", value:288, rarity: "Legendary", desc: "A flat ocean fish that blends into the sandy seabed while watching for prey.", img: "https://i.ibb.co/Y6NcHdL/flounder.png", creatureType: "sand" },
+      { name: "Garpike", value:302, rarity: "Legendary", desc: "An ancient freshwater hunter with a long snout and armor-like scales.", img: "https://i.ibb.co/vCJf1L3t/garpike.png" },
+      { name: "Rockfish", value:281, rarity: "Legendary", desc: "A sturdy fish that hides among rocky reefs and waits for passing prey.", img: "https://i.ibb.co/mV5TswXW/rockfish.png" },
+      { name: "Swordfish", value:750, rarity: "Mythic", desc: "A formidable oceanic hunter featuring an elongated sword-like bill.", img: "https://i.ibb.co/xtDkb6nJ/swordfish.png" },
+      { name: "Whale Shark", value:900, rarity: "Mythic", desc: "The massive yet gentle giant filter-feeder of the deep sea.", img: "https://i.ibb.co/n2fF6t5/whale-shark.png" },
+      { name: "Leafy Seadragon", value:650, rarity: "Mythic", desc: "A master of camouflage adorned with leaf-like appendages.", img: "https://i.ibb.co/XrYRzfdM/leafy-seadragon.png" },
+      { name: "Megamouth Shark", value:820, rarity: "Mythic", desc: "An elusive deep-water giant with glowing lips.", img: "https://i.ibb.co/CRVKDmv/megamouth-shark.png" },
+      { name: "Jellyfish", value:700, rarity: "Mythic", desc: "A translucent drifter that glides through the water with its trailing tentacles.", img: "https://i.ibb.co/9mNxqWG4/jellyfish.png", creatureType: "jelly" },
+      { name: "Lobster", value:850, rarity: "Mythic", desc: "A strong crustacean with powerful claws that searches for food along rocky reefs.", img: "https://i.ibb.co/1fWgwBP4/lobster.png", creatureType: "sand" },
+      { name: "Ocean Sunfish", value:980, rarity: "Mythic", desc: "A huge, gentle ocean fish with a round body and unusual shape.", img: "https://i.ibb.co/Z180Zfrc/ocean-sunfish.png" },
+      { name: "Barracuda", value:820, rarity: "Mythic", desc: "A swift ocean predator with sharp teeth and a sleek, silvery body.", img: "https://i.ibb.co/XfXj2KSB/barracuda.png" },
+      { name: "Sail Fish", value:900, rarity: "Mythic", desc: "A speedy ocean hunter with a tall sail-like fin and a pointed bill.", img: "https://i.ibb.co/WN693fx2/sail-fish.png" },
+      { name: "Basking Shark", value:902, rarity: "Divine", desc: "A massive filter-feeding shark gliding peacefully.", img: "https://i.ibb.co/vGHmRz8/basking-shark.png" },
+      { name: "Oarfish", value:1066, rarity: "Divine", desc: "A magnificent serpent-like creature of ancient myth.", img: "https://i.ibb.co/v4RLvWdc/oarfish.png" },
+      { name: "Octopus", value:984, rarity: "Divine", desc: "An intelligent sea creature with eight flexible arms that curl as it explores.", img: "https://i.ibb.co/7NRx9PxB/octopus.png", creatureType: "octopus" },
+      { name: "Killer Whale", value:943, rarity: "Divine", desc: "A powerful ocean predator that travels and hunts in close-knit pods.", img: "https://i.ibb.co/CpDCmSgx/killer-whale.png", creatureType: "fish" },
+      { name: "Blue Whale", value:1148, rarity: "Divine", desc: "A magnificent ocean giant that travels vast distances feeding on tiny krill.", img: "https://i.ibb.co/WvjQRctm/blue-whale.png", creatureType: "fish" },
+      { name: "Hammerhead Shark", value:1025, rarity: "Divine", desc: "A swift shark with a distinctive hammer-shaped head that helps it find prey.", img: "https://i.ibb.co/nNVQ4Zws/hammerhead-shark.png" },
+      { name: "Koi Fish", value:8, rarity: "Common", desc: "A graceful ornamental carp with flowing fins and colorful patterns, often kept in peaceful garden ponds.", img: "https://i.ibb.co/tT27Q6mz/koi-fish.png" },
+      { name: "Tadpole", value:30, rarity: "Rare", desc: "A tiny young amphibian with a rounded body and a long tail, still at the beginning of its transformation.", img: "https://i.ibb.co/6cGR2QfG/tadpole.png", creatureType: "sand" },
+      { name: "Frog", value:58, rarity: "Epic", desc: "A lively amphibian with strong hind legs, made for hopping between water and land.", img: "https://i.ibb.co/v4g0RJ93/frog.png", creatureType: "sand" },
+      { name: "Flying Fish", value:180, rarity: "Legendary", desc: "A remarkable ocean fish that launches itself above the waves and glides through the air with its wing-like fins.", img: "https://i.ibb.co/WXKQGgs/flying-fish.png", specialAbility: "glide" },
+      { name: "Devil Fish", value:861, rarity: "Divine", desc: "A mysterious deep-sea creature with an ominous presence, rarely seen beneath the darkest waters.", img: "https://i.ibb.co/pj60PqjB/devil-fish.png" },
+      { name: "Reindeer Fish", value:1100, rarity: "Christmas 2026", isLimited: true, limitedCategory: "Christmas 2026", tradable: false, desc: "A festive reindeer fish from the winter seas, attracted by Candy Cane bait.", img: "https://i.ibb.co/7NdWjv4G/reindeer-fish.png" },
+      { name: "Santa Fish", value:1100, rarity: "Christmas 2026", isLimited: true, limitedCategory: "Christmas 2026", desc: "A festive visitor from the winter seas, rarely attracted by Candy Cane bait.", img: "https://i.ibb.co/KpzLpKjZ/santa-fish.png" },
+      { name: "Legacy Fish", value:4500, rarity: "Legacy", isLimited: true, desc: "A mysterious fish from ancient and divine waters.", img: "https://i.ibb.co/fzK8QGD0/legacy-fish.png" },
+      { name: "Goldfish Snack", value:6500, rarity: "Secret", isLimited: true, desc: "A mysterious secret snack fish, no one knows where it came from.", img: "https://i.ibb.co/zhCjSWgc/goldfishsnack.png" }
     ];
     const adminFishTypes = document.getElementById('adminFishTypes');
     ALLOWED_FISH_TYPES.forEach(fish => {
@@ -4599,9 +4602,9 @@
 
     // Tank catalog: add future tank types here (id, display name, Firestore counter field, image).
     window.TANK_TYPES = [
-      { id: 'mini', name: 'Mini Tank', field: 'miniTanksCount', img: 'https://i.postimg.cc/DZs0wKSx/tanque-mini.png', desc: 'A cozy glass home where one fish can make the whole aquarium feel alive.' },
-      { id: 'rocky', name: 'Rocky Tank', field: 'rockyTanksCount', img: 'https://i.postimg.cc/CLntQ0cL/Tanque-piedroso.png', desc: 'A rugged rocky hideaway for one fish, shaped by the feel of a hidden ocean cove.' },
-      { id: 'festive', name: 'Festive Tank', field: 'festiveTanksCount', img: 'https://i.postimg.cc/ZRJyn4qd/festive-tank.png', desc: 'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.' }
+      { id: 'mini', name: 'Mini Tank', field: 'miniTanksCount', img: 'https://i.ibb.co/s9J98fJc/tanque-mini.png', desc: 'A cozy glass home where one fish can make the whole aquarium feel alive.' },
+      { id: 'rocky', name: 'Rocky Tank', field: 'rockyTanksCount', img: 'https://i.ibb.co/SDz2w0wV/Tanque-piedroso.png', desc: 'A rugged rocky hideaway for one fish, shaped by the feel of a hidden ocean cove.' },
+      { id: 'festive', name: 'Festive Tank', field: 'festiveTanksCount', img: 'https://i.ibb.co/BV4m859L/festive-tank.png', desc: 'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.' }
     ];
     function getTankType(typeId) {
       const types = window.TANK_TYPES || [];
@@ -4656,7 +4659,7 @@
         slotEl.innerHTML = `
           <div class="tank-viewport${decoration === 'Orange-chinned parakeet' ? ' has-parakeet' : ''}" style="position: relative; width: 100%; height: 100%; overflow: hidden;">
             <img src="${tank.img}" alt="${tank.name}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; pointer-events: none;">
-            ${['Sandcastle','Verity','Palm','Orange-chinned parakeet','Christmas Tree','Santa Sled'].includes(decoration) ? `<img class="aquarium-${decoration === 'Orange-chinned parakeet' ? 'parakeet' : decoration.toLowerCase().replace(/\s+/g,'-')}" src="${decoration === 'Sandcastle' ? IMG.sandcastle : decoration === 'Verity' ? IMG.verity : decoration === 'Palm' ? 'https://i.postimg.cc/wjJ0TV58/palm.png' : decoration === 'Christmas Tree' ? 'https://i.postimg.cc/6pyddWwk/christmastree.png' : decoration === 'Santa Sled' ? 'https://i.postimg.cc/CxzjjhYX/santatrineo.png' : 'https://i.postimg.cc/rF7fkb42/parakeet.png'}" alt="${decoration}" style="position:absolute; ${decoration === 'Palm' || decoration === 'Christmas Tree' ? 'left:calc(17% - 3px);bottom:calc(28% - 10px);width:min(58px, 72%);height:auto;' : decoration === 'Santa Sled' ? 'left:50%;transform:translateX(-50%);bottom:48%;width:min(58px, 72%);height:auto;' : decoration === 'Orange-chinned parakeet' ? 'right:10%;top:calc(25% - min(28px, 38%));width:min(44px, 68%);height:auto;' : 'left:50%;transform:translateX(-50%);bottom:28%;width:34px;height:34px;'} object-fit:contain;object-position:center bottom;z-index:${decoration === 'Orange-chinned parakeet' || decoration === 'Santa Sled' ? '4' : '2'};pointer-events:none;">` : ''}
+            ${['Sandcastle','Verity','Palm','Orange-chinned parakeet','Christmas Tree','Santa Sled'].includes(decoration) ? `<img class="aquarium-${decoration === 'Orange-chinned parakeet' ? 'parakeet' : decoration.toLowerCase().replace(/\s+/g,'-')}" src="${decoration === 'Sandcastle' ? IMG.sandcastle : decoration === 'Verity' ? IMG.verity : decoration === 'Palm' ? 'https://i.ibb.co/8nXZbqwh/palm.png' : decoration === 'Christmas Tree' ? 'https://i.ibb.co/HTCYYX0x/christmastree.png' : decoration === 'Santa Sled' ? 'https://i.ibb.co/VY7qk9N2/santatrineo.png' : 'https://i.ibb.co/ZzGdmdPD/parakeet.png'}" alt="${decoration}" style="position:absolute; ${decoration === 'Palm' || decoration === 'Christmas Tree' ? 'left:calc(17% - 3px);bottom:calc(28% - 10px);width:min(58px, 72%);height:auto;' : decoration === 'Santa Sled' ? 'left:50%;transform:translateX(-50%);bottom:48%;width:min(58px, 72%);height:auto;' : decoration === 'Orange-chinned parakeet' ? 'right:10%;top:calc(25% - min(28px, 38%));width:min(44px, 68%);height:auto;' : 'left:50%;transform:translateX(-50%);bottom:28%;width:34px;height:34px;'} object-fit:contain;object-position:center bottom;z-index:${decoration === 'Orange-chinned parakeet' || decoration === 'Santa Sled' ? '4' : '2'};pointer-events:none;">` : ''}
             <img class="swimming-fish-${shelfIndex}" src="${fishObj.img}" alt="${fishObj.name}" style="position: absolute; width: clamp(24px, 18%, 42px); max-height:38%; height:auto; object-fit: contain; z-index: 3; pointer-events: none;">
           </div>
         `;
@@ -4997,7 +5000,7 @@
     function startGame() {
       const user = auth.currentUser;
       if (!user || !user.emailVerified || accountSetupInProgress) {
-        showToast("Verify your email and log in to play.");
+        showToast("You need an account to play.");
         openModal('modal-account');
         return;
       }
@@ -5262,6 +5265,15 @@
         try {
           const user = auth.currentUser;
           if (!user) throw new Error('Session expired.');
+
+          // A successful cast has one reward slot: chest OR fish. Preserve the existing chest odds.
+          const chestRoll = Math.random();
+          const chestKind = chestRoll < 0.02 ? 'pearl' : chestRoll < 0.27 ? 'basic' : null;
+          if (chestKind) {
+            if (session === castSession) showToast('You found a chest instead of a fish!');
+            if (typeof window.awardPearlChest === 'function') await window.awardPearlChest(chestKind);
+            updateGameHUD();
+          } else {
           const playerRef = db.collection('jugadores').doc(user.uid);
           const docSnap = await playerRef.get();
           const data = docSnap.data();
@@ -5297,6 +5309,7 @@
           }, 2900 * (index + 1)));
           updateGameHUD();
           checkAchievements(currentFishes.length + catches.length, false, baitWasUsed, caughtFish.rarity === 'Divine' || !!bonusSanta);
+          }
         } catch (err) {
           showToast("Error saving catch: " + err.message);
         }
@@ -5529,9 +5542,10 @@
       });
     };
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value;
+    async function handleLogin() {
+      // Sign-in is intentionally click-only. Autofill, Enter, or merely filling
+      // the fields must never create an authenticated session.
+      const email = document.getElementById('login-email').value.trim();
       const pass = document.getElementById('login-password').value;
 
       try {
@@ -7250,16 +7264,16 @@
 
   // Shop catalog: four products per page, preserving original shop purchases.
   const SHOP_ITEMS = [
-    {id:'miniTank',name:'Mini Tank',price:500,img:'https://i.postimg.cc/DZs0wKSx/tanque-mini.png',buy:async r=>r.update({miniTanksCount:firebase.firestore.FieldValue.increment(1)})},
-    {id:'worm',name:'Worm Bait',price:250,img:'https://i.postimg.cc/KYgqH6Sn/worm-bait.png',buy:async r=>r.update({wormBaitsCount:firebase.firestore.FieldValue.increment(1)})},
-    {id:'room',name:'Aquarium Room',price:2000,img:'https://i.postimg.cc/qMyRXL7Z/add.png',buy:async r=>r.update({aquariumRoomsOwned:firebase.firestore.FieldValue.increment(1)})},
+    {id:'miniTank',name:'Mini Tank',price:500,img:'https://i.ibb.co/s9J98fJc/tanque-mini.png',buy:async r=>r.update({miniTanksCount:firebase.firestore.FieldValue.increment(1)})},
+    {id:'worm',name:'Worm Bait',price:250,img:'https://i.ibb.co/Qv8Y8LQz/worm-bait.png',buy:async r=>r.update({wormBaitsCount:firebase.firestore.FieldValue.increment(1)})},
+    {id:'room',name:'Aquarium Room',price:2000,img:'https://i.ibb.co/jZGPF1pC/add.png',buy:async r=>r.update({aquariumRoomsOwned:firebase.firestore.FieldValue.increment(1)})},
     {id:'grill',name:'Grill',price:2500,img:IMG.grill,buy:async (r,d)=>{if(d.grillOwned)throw Error('You already own a Grill.');r.update({grillOwned:true})}},
     {id:'sandcastle',name:'Sandcastle',price:500,img:IMG.sandcastle,buy:async r=>r.update({})},
     {id:'verity',name:'Verity',price:350,img:IMG.verity,buy:async r=>r.update({})},
-    {id:'trade',name:'Trade',price:1000,img:'https://i.postimg.cc/NMG4CPhB/trade.png',buy:async r=>r.update({tradeOwned:true})},
-    {id:'food',name:'Fish Food',price:350,note:'3 uses',img:'https://i.postimg.cc/CLp4gVxy/fish-food.png',buy:async r=>r.update({})},
-    {id:'algae',name:'Algae',price:750,note:'3 uses',img:'https://i.postimg.cc/FswT4qSQ/algae.png'},
-    {id:'palm',name:'Palm',price:700,img:'https://i.postimg.cc/wjJ0TV58/palm.png'}
+    {id:'trade',name:'Trade',price:1000,img:'https://i.ibb.co/DHgP1xjd/trade.png',buy:async r=>r.update({tradeOwned:true})},
+    {id:'food',name:'Fish Food',price:350,note:'3 uses',img:'https://i.ibb.co/CpjvgHC8/fish-food.png',buy:async r=>r.update({})},
+    {id:'algae',name:'Algae',price:750,note:'3 uses',img:'https://i.ibb.co/N2LnQ87k/algae.png'},
+    {id:'palm',name:'Palm',price:700,img:'https://i.ibb.co/8nXZbqwh/palm.png'}
   ];
   // Correct cosmetic purchase uses a transaction so the map is merged, not replaced.
   async function buyShopItem(id){
@@ -7305,7 +7319,7 @@
   // Bait selection and consumption: only one Equip Bait control, both bait types persist.
   async function openBaitSelector(){
     try{const d=(await playerRef().get()).data()||{};const active=d.equippedBait||(d.isBaitActive?'worm':'');
-      const available=[['worm','Worm Bait',d.wormBaitsCount||0,'https://i.postimg.cc/KYgqH6Sn/worm-bait.png'],['cube','Mini Tuna Cube',d.miniTunaCubesCount||0,IMG.tunaCube],['tung','Mini Tung Cube',d.miniTungCubesCount||0,IMG.miniTungCube],['candy','Candy Cane',d.candyCanesCount||0,'https://i.postimg.cc/4N8677Cq/candy-cane.png']].filter(([,n,q])=>Number(q)>0);
+      const available=[['worm','Worm Bait',d.wormBaitsCount||0,'https://i.ibb.co/Qv8Y8LQz/worm-bait.png'],['cube','Mini Tuna Cube',d.miniTunaCubesCount||0,IMG.tunaCube],['tung','Mini Tung Cube',d.miniTungCubesCount||0,IMG.miniTungCube],['candy','Candy Cane',d.candyCanesCount||0,'https://i.ibb.co/k6VdjsBW/candy-cane.png']].filter(([,n,q])=>Number(q)>0);
        document.getElementById('bait-options').innerHTML=available.map(([id,n,q,img])=>`<div class="rebuild-item"><img src="${img}"><strong>${esc(n)}</strong><p>${esc(BAIT_DESCRIPTIONS[n])}</p><p>Owned: ${q}</p><p>${active===id?'Equipped':''}</p><button class="rebuild-btn" ${active===id?'disabled style="opacity:.65;cursor:default"':''} onclick="equipBaitType('${id}')">${active===id?'Equipped':'Equip'}</button>${active===id?'<button class="rebuild-btn alt" onclick="unequipBait()">Unequip</button>':''}</div>`).join('')||'<p>You do not own any bait yet.</p>';
       document.getElementById('modal-equip-bait').style.display='flex';
     }catch(e){showToast(e.message);}
@@ -7473,7 +7487,7 @@
 
   // Cosmetic inventory and aquarium placement.
   // Register future Mini Tank-compatible cosmetics here; placement and the achievement share this catalog.
-  const TANK_PLACEABLE_COSMETICS = { Sandcastle: IMG.sandcastle, Verity: IMG.verity, Palm: 'https://i.postimg.cc/wjJ0TV58/palm.png', 'Orange-chinned parakeet': 'https://i.postimg.cc/rF7fkb42/parakeet.png', 'Christmas Tree': 'https://i.postimg.cc/6pyddWwk/christmastree.png', 'Santa Sled': 'https://i.postimg.cc/CxzjjhYX/santatrineo.png' };
+  const TANK_PLACEABLE_COSMETICS = { Sandcastle: IMG.sandcastle, Verity: IMG.verity, Palm: 'https://i.ibb.co/8nXZbqwh/palm.png', 'Orange-chinned parakeet': 'https://i.ibb.co/ZzGdmdPD/parakeet.png', 'Christmas Tree': 'https://i.ibb.co/HTCYYX0x/christmastree.png', 'Santa Sled': 'https://i.ibb.co/VY7qk9N2/santatrineo.png' };
   const COSMETIC_DESCRIPTIONS = {
     Sandcastle: 'A tiny seaside castle that brings a forgotten kingdom to your aquarium floor.',
     Verity: 'A mysterious centerpiece that gives your aquarium a story of its own.',
@@ -7667,7 +7681,7 @@
 
   function getItemIcon(kind, name){
     if(kind==='cosmetic') return TANK_PLACEABLE_COSMETICS[name] || '';
-    if(kind==='bait') return /^mini tung cube$/i.test(name)?IMG.miniTungCube:/^mini tuna cube$/i.test(name)?IMG.tunaCube:'https://i.postimg.cc/KYgqH6Sn/worm-bait.png';
+    if(kind==='bait') return /^mini tung cube$/i.test(name)?IMG.miniTungCube:/^mini tuna cube$/i.test(name)?IMG.tunaCube:'https://i.ibb.co/Qv8Y8LQz/worm-bait.png';
     if(kind==='food') return (window.FISH_FOOD_TYPES.find(f=>f.name===name)||{}).img || '';
     if(kind==='tank') return (window.TANK_TYPES.find(t=>t.name===name)||{}).img || '';
     const meta=ALLOWED_FISH_TYPES.find(f=>f.name===name);
@@ -8584,7 +8598,7 @@
 <script>
 (function () {
   const motionTimers = new Map();
-  const santaSledImage = 'https://i.postimg.cc/kGqQymwm/santa-fishv2.png';
+  const santaSledImage = 'https://i.ibb.co/7tjRmFdp/santa-fishv2.png';
   const rand = (min, max) => min + Math.random() * (max - min);
 
   function stopOne(img) {
@@ -8800,17 +8814,17 @@
 
 <script>
 (function(){
-  const CHEST_IMG='https://i.postimg.cc/ydJtCz7n/chest.png';
-  const CLIPPY_IMG='https://i.postimg.cc/DzFvDR2r/clippy.png';
-  const WORKSHOP_BG='https://i.postimg.cc/BQPyV3mn/clippy-workshop.png';
-  const ROCKY_IMG='https://i.postimg.cc/CLntQ0cL/Tanque-piedroso.png';
+  const CHEST_IMG='https://i.ibb.co/sd82KnPy/chest.png';
+  const CLIPPY_IMG='https://i.ibb.co/svpKxHP7/clippy.png';
+  const WORKSHOP_BG='https://i.ibb.co/qfjktWB/clippy-workshop.png';
+  const ROCKY_IMG='https://i.ibb.co/SDz2w0wV/Tanque-piedroso.png';
   const CHRISTMAS_START = Date.UTC(2026,11,1,6,0,0);
   const CHRISTMAS_END = Date.UTC(2027,0,1,6,0,0);
   const workshopRecipes=[
     {name:'Rocky Tank',img:ROCKY_IMG,desc:'A rugged rocky hideaway for one fish, shaped by the feel of a hidden ocean cove.',cost:'100 Pearls + 1 Mini Tank',pearls:100,minutes:10},
-    {name:'Candy Cane',img:'https://i.postimg.cc/4N8677Cq/candy-cane.png',desc:'A curved peppermint candy with red-and-white stripes and a festive twisted wrapper.',cost:'50 Pearls + 1 Worm Bait',pearls:50,minutes:5,seasonal:true},
-    {name:'Christmas Ball',img:'https://i.postimg.cc/wB5cBW9J/christmasball.png',desc:'A sparkling Christmas made with some materials Im not going to tell.',cost:'250 Pearls + 1 unplaced Flag Fish',pearls:250,minutes:5,seasonal:true},
-    {name:'Festive Tank',img:'https://i.postimg.cc/ZRJyn4qd/festive-tank.png',desc:'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.',cost:'250 Pearls + 3 Candy Canes',pearls:250,minutes:5,seasonal:true}
+    {name:'Candy Cane',img:'https://i.ibb.co/k6VdjsBW/candy-cane.png',desc:'A curved peppermint candy with red-and-white stripes and a festive twisted wrapper.',cost:'50 Pearls + 1 Worm Bait',pearls:50,minutes:5,seasonal:true},
+    {name:'Christmas Ball',img:'https://i.ibb.co/fdSg7VXx/christmasball.png',desc:'A sparkling Christmas made with some materials Im not going to tell.',cost:'250 Pearls + 1 unplaced Flag Fish',pearls:250,minutes:5,seasonal:true},
+    {name:'Festive Tank',img:'https://i.ibb.co/BV4m859L/festive-tank.png',desc:'A little winter wonderland beneath the glass, glowing with Christmas colors and seasonal magic.',cost:'250 Pearls + 3 Candy Canes',pearls:250,minutes:5,seasonal:true}
   ];
   function isChristmasWorkshopActive(now=Date.now()){return now>=CHRISTMAS_START&&now<CHRISTMAS_END;}
   const $=id=>document.getElementById(id);
@@ -9062,8 +9076,7 @@
     }catch(e){console.warn('Could not update purchase achievement:',e);}
   };
   const origOpen=window.openModal;window.openModal=function(id){if(origOpen)origOpen(id);if(id==='modal-achievements'){setTimeout(async()=>{addAchievementCards();try{const d=await getData(),a=d.achievements||{};[['expanding-lands','expandingLands'],['clippy-exchange','clippyExchange']].forEach(([id,key])=>{const c=$('ach-'+id),st=$('status-'+id),done=!!a[key];if(c){c.style.opacity=done?'1':'.5';c.style.borderColor=done?'#2ecc71':'#cbd5e1';}if(st){st.textContent=done?'Completed':'Locked';st.style.color=done?'#2ecc71':'#e74c3c';}});const old=$('ach-glu-glu');if(old){old.querySelector('h4').textContent='Building imperium';old.querySelector('p').textContent='Preparing army.';}}catch(e){console.warn(e);}},50);}};
-  // Patch the fishing result through the existing popup call site: observer watches successful catch toast.
-  const toastOrig=window.showToast;let chestGuard=false;window.showToast=function(msg,baitUsed){if(toastOrig)toastOrig(msg);if(typeof msg==='string'&&msg.startsWith('You caught a ')&&!chestGuard){chestGuard=true;const baitWasUsed=typeof baitUsed==='boolean'?baitUsed:!!usedBaitThisCast;setTimeout(()=>{window.awardPearlChest(baitWasUsed);chestGuard=false;},250);}};
+  // Chest rewards are selected inside stopMinigame so a cast grants either a chest or fish, never both.
   const authObserver=setInterval(()=>{if(typeof auth!=='undefined'&&auth){setWorkshopVisible();if(auth.onAuthStateChanged)auth.onAuthStateChanged(()=>setWorkshopVisible());clearInterval(authObserver);}},500);
   document.addEventListener('DOMContentLoaded',()=>{addUI();addAchievementCards();setWorkshopVisible();});if(document.readyState!=='loading'){addUI();addAchievementCards();setWorkshopVisible();}
 })();
@@ -9403,7 +9416,7 @@
     {
       id: 'fish-food',
       name: 'Fish Food',
-      img: 'https://i.postimg.cc/CLp4gVxy/fish-food.png',
+      img: 'https://i.ibb.co/CpjvgHC8/fish-food.png',
       price: 350,
       feedsPerPurchase: 3,
       usesPerPack: 3,
@@ -9413,7 +9426,7 @@
     {
       id: 'tiny-cheese',
       name: 'Tiny Cheese',
-      img: 'https://i.postimg.cc/Xv2LHYrP/cheese.png',
+      img: 'https://i.ibb.co/chsvRbYM/cheese.png',
       usesPerPack: 1,
       happiness: 50,
       desc: 'A cheesy little treat from Sir Squeaksalot’s very secret stash.'
@@ -9421,7 +9434,7 @@
     {
       id: 'algae',
       name: 'Algae',
-      img: 'https://i.postimg.cc/FswT4qSQ/algae.png',
+      img: 'https://i.ibb.co/N2LnQ87k/algae.png',
       price: 750,
       feedsPerPurchase: 3,
       usesPerPack: 3,
@@ -9431,7 +9444,7 @@
     {
       id: 'christmas-ball',
       name: 'Christmas Ball',
-      img: 'https://i.postimg.cc/wB5cBW9J/christmasball.png',
+      img: 'https://i.ibb.co/fdSg7VXx/christmasball.png',
       usesPerPack: 1,
       happiness: 35,
       desc: 'A sparkling Christmas made with some materials Im not going to tell.'
@@ -9439,7 +9452,7 @@
     {
       id: 'well-cooked-turkey',
       name: 'Well Cooked Turkey',
-      img: 'https://i.postimg.cc/7Y1WdwmS/turkey-cooked.png',
+      img: 'https://i.ibb.co/CpKH1dWL/turkey-cooked.png',
       usesPerPack: 1,
       happiness: 50,
       desc: 'A hearty cooked turkey feast for a fish with a very big appetite.'
@@ -9448,7 +9461,7 @@
   window.FISH_FOOD_TYPES = FISH_FOOD_TYPES;
 
   const findFood = name => FISH_FOOD_TYPES.find(f => f.name.toLowerCase() === String(name || '').toLowerCase()) || null;
-  const foodImg = name => (findFood(name) || {}).img || 'https://i.postimg.cc/CLp4gVxy/fish-food.png';
+  const foodImg = name => (findFood(name) || {}).img || 'https://i.ibb.co/CpjvgHC8/fish-food.png';
 
   const ACTIVE_DECAY_MS = 90 * 1000;
   const AWAY_DECAY_MS = 5 * 60 * 1000;
@@ -9971,8 +9984,8 @@
     return new Promise(resolve => {
       const basic = kind === 'basic';
       const skin = basic
-        ? { title: 'Basic Chest!', closed: 'https://i.postimg.cc/tCGzjHCK/basic-chest.png', open: 'https://i.postimg.cc/wTYkpdTS/basic-chest-open.png', border: '#93c5fd', titleColor: '#1d4ed8', amountColor: '#1d4ed8' }
-        : { title: 'Chest!', closed: 'https://i.postimg.cc/ydJtCz7n/chest.png', open: 'https://i.postimg.cc/Hs1tgCkD/chest-open.png', border: '#d6a84f', titleColor: '#8b5e16', amountColor: '#b45309' };
+        ? { title: 'Basic Chest!', closed: 'https://i.ibb.co/wZbRhrZs/basic-chest.png', open: 'https://i.ibb.co/Wjgb0Y6/basic-chest-open.png', border: '#93c5fd', titleColor: '#1d4ed8', amountColor: '#1d4ed8' }
+        : { title: 'Chest!', closed: 'https://i.ibb.co/sd82KnPy/chest.png', open: 'https://i.ibb.co/1JTpz5ht/chest-open.png', border: '#d6a84f', titleColor: '#8b5e16', amountColor: '#b45309' };
 
       const overlay = document.createElement('div');
       overlay.id = 'tf-chest-overlay';
@@ -10057,13 +10070,14 @@
     });
   }
 
-  window.awardPearlChest = async function () {
+  window.awardPearlChest = async function (forcedKind = null) {
     if (!auth.currentUser) return;
     if ($('tf-chest-overlay')) return;
-    const roll = Math.random();
-    let kind = null;
-    if (roll < 0.02) kind = 'pearl';          // Legendary-like chance
-    else if (roll < 0.02 + 0.25) kind = 'basic'; // Rare-fish-like chance
+    let kind = forcedKind;
+    if (kind !== 'pearl' && kind !== 'basic') {
+      const roll = Math.random();
+      kind = roll < 0.02 ? 'pearl' : roll < 0.27 ? 'basic' : null;
+    }
     if (!kind) return;
     const amount = kind === 'pearl'
       ? 35 + Math.floor(Math.random() * 26)
@@ -11479,7 +11493,7 @@
   const pageLabel = document.getElementById('achievements-page');
   const screen = document.getElementById('game-screen');
   const mapImage = new Image();
-  mapImage.src = 'https://i.postimg.cc/3N1KpnjJ/map2.png';
+  mapImage.src = 'https://i.ibb.co/xqWgymdh/map2.png';
   let page = 0, birdTimer = null, bird = null, birdBusy = false;
 
   window.switchAchievementsSection = function(section) {
@@ -11570,7 +11584,7 @@
     target.className = 'bird-target';
     target.setAttribute('aria-label', 'Catch the flying bird');
     target.title = 'Catch the flying bird';
-    target.innerHTML = '<img src="https://i.postimg.cc/YqTdHVFp/parakeet-flying.png" alt="" style="width:116%;height:116%;object-fit:contain;">';
+    target.innerHTML = '<img src="https://i.ibb.co/MyYQJWZ4/parakeet-flying.png" alt="" style="width:116%;height:116%;object-fit:contain;">';
     const width = screen.clientWidth, height = screen.clientHeight;
     const imageWidth = mapImage.naturalWidth || 1280, imageHeight = mapImage.naturalHeight || 720;
     const scale = Math.min(width / imageWidth, height / imageHeight);
@@ -11635,11 +11649,11 @@
   const start = Date.UTC(2026, 11, 1, 6);
   const end = Date.UTC(2026, 11, 26, 6);
   const dayImages = [
-    'https://i.postimg.cc/Dy7tBsbX/day1.png', 'https://i.postimg.cc/L6mrNfZq/day2.png', 'https://i.postimg.cc/HsTfB57r/day3.png', 'https://i.postimg.cc/kX7kf8tB/day4.png', 'https://i.postimg.cc/vHGp396T/day5.png',
-    'https://i.postimg.cc/029LcmJy/day6.png', 'https://i.postimg.cc/wT9S0JsT/day7.png', 'https://i.postimg.cc/zXq90WRD/day8.png', 'https://i.postimg.cc/tC9L2PVq/day9.png', 'https://i.postimg.cc/28CP2vBr/day10.png',
-    'https://i.postimg.cc/KvmdJLgF/day11.png', 'https://i.postimg.cc/15yLJ6Ny/day12.png', 'https://i.postimg.cc/4NXrBthg/day13.png', 'https://i.postimg.cc/hPKHpx7q/day14.png', 'https://i.postimg.cc/GhbZqYsn/day15.png',
-    'https://i.postimg.cc/029LcmJR/day16.png', 'https://i.postimg.cc/dtJz4dZg/day17.png', 'https://i.postimg.cc/VLz3DM0p/day18.png', 'https://i.postimg.cc/ZY8G8j0J/day19.png', 'https://i.postimg.cc/3J3Pnp06/day20.png',
-    'https://i.postimg.cc/66rkrzTt/day21.png', 'https://i.postimg.cc/wxXCXF3Y/day22.png', 'https://i.postimg.cc/RC7k7Gq9/day23.png', 'https://i.postimg.cc/c1RpRT6q/day24.png', 'https://i.postimg.cc/CMG3GJ53/day25.png'
+    'https://i.ibb.co/V16Z1hv/day1.png', 'https://i.ibb.co/fVTdrGnY/day2.png', 'https://i.ibb.co/b5sd57ms/day3.png', 'https://i.ibb.co/gMWv38hS/day4.png', 'https://i.ibb.co/bMQRr0yB/day5.png',
+    'https://i.ibb.co/VpH932Mj/day6.png', 'https://i.ibb.co/xShTtMYv/day7.png', 'https://i.ibb.co/QBqN77L/day8.png', 'https://i.ibb.co/JR1zQ2QT/day9.png', 'https://i.ibb.co/Xk5T0Ycm/day10.png',
+    'https://i.ibb.co/1GHcZHcg/day11.png', 'https://i.ibb.co/HTGg029y/day12.png', 'https://i.ibb.co/PZvGhrmK/day13.png', 'https://i.ibb.co/zVmK4jHr/day14.png', 'https://i.ibb.co/ZqcpbxV/day15.png',
+    'https://i.ibb.co/NnTvHgp3/day16.png', 'https://i.ibb.co/TMcSqDCZ/day17.png', 'https://i.ibb.co/XxvtsJ6y/day18.png', 'https://i.ibb.co/qMSwNWJN/day19.png', 'https://i.ibb.co/ZpM9Zdh1/day20.png',
+    'https://i.ibb.co/RpXGsNXH/day21.png', 'https://i.ibb.co/WpdkHpgf/day22.png', 'https://i.ibb.co/Jjdpxs96/day23.png', 'https://i.ibb.co/C5DnzdP3/day24.png', 'https://i.ibb.co/whbvfSrJ/day25.png'
   ];
   const rewards = [
     ['coins',50], ['wormBaitsCount',2], ['pearls',50], ['candyCanesCount',1], ['miniTunaCubesCount',1],
@@ -11703,7 +11717,7 @@
       button.disabled = opened || locked || busy;
       button.setAttribute('aria-label', `Day ${number}: ${rewardLabel(reward)}${opened ? ', opened' : expired ? ', expired' : locked ? ', locked' : ', open box'}`);
       const image = document.createElement('img');
-      image.src = opened ? 'https://i.postimg.cc/QxjR05WW/openadvent.png' : dayImages[index];
+      image.src = opened ? 'https://i.ibb.co/gZSnpLdg/openadvent.png' : dayImages[index];
       image.alt = '';
       const title = document.createElement('span');
       title.textContent = `Day ${number}`;
@@ -11829,6 +11843,65 @@
     flake.style.setProperty('--delay', `${-i * .7}s`);
     snow.appendChild(flake);
   }
+})();
+</script>
+
+<script id="ui-image-lifecycle">
+(function () {
+  'use strict';
+  const roots = '.modal-overlay, .rebuild-modal, .mouse-overlay, .tf-overlay, #clippy-workshop-modal, #clippy-dialog-overlay, #tank-choice-modal';
+  const visible = root => {
+    if (!root || !root.isConnected) return false;
+    let node = root;
+    while (node && node !== document.body) {
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      node = node.parentElement;
+    }
+    return true;
+  };
+  const isProfileImage = img => img.matches('img[alt="Avatar"], img[style*="border-radius:50%"], img[style*="border-radius: 50%"]');
+  const park = img => {
+    const src = img.getAttribute('src');
+    if (src) img.setAttribute('data-ui-src', src);
+    if (img.hasAttribute('src')) img.removeAttribute('src');
+  };
+  const restore = img => {
+    const src = img.getAttribute('data-ui-src');
+    if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+  };
+  const sync = root => {
+    const imgs = root.matches && root.matches('img') ? [root] : Array.from(root.querySelectorAll ? root.querySelectorAll('img') : []);
+    imgs.forEach(img => {
+      if (isProfileImage(img)) return; // Never defer or alter user profile photos.
+      img.loading = 'lazy';
+      const owner = img.closest(roots);
+      if (!owner) return;
+      if (visible(owner)) restore(img); else park(img);
+    });
+  };
+  const refresh = () => sync(document);
+  refresh();
+  const observer = new MutationObserver(records => {
+    let refreshNeeded = false;
+    for (const record of records) {
+      if (record.type === 'childList') {
+        record.addedNodes.forEach(node => { if (node.nodeType === 1) sync(node); });
+        refreshNeeded = true;
+      } else if (record.type === 'attributes') {
+        const target = record.target;
+        if (record.attributeName === 'style' || record.attributeName === 'class') refreshNeeded = true;
+        if (target.tagName === 'IMG' && record.attributeName === 'src' && !isProfileImage(target)) {
+          const owner = target.closest(roots);
+          if (owner && !visible(owner) && target.hasAttribute('src')) park(target);
+          else if (owner && visible(owner) && target.getAttribute('src')) target.setAttribute('data-ui-src', target.getAttribute('src'));
+        }
+      }
+    }
+    if (refreshNeeded) refresh();
+  });
+  observer.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['src','style','class']});
+  document.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
 })();
 </script>
 </body>
