@@ -895,85 +895,56 @@
 
   <style id="requested-version-and-mobile-adjustments">
     .header-download-group {
-      position: fixed;
-      top: 12px;
-      right: 15px;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      position: fixed; top: 12px; right: 15px; z-index: 100;
+      display: flex; align-items: center;
     }
     .header-download-group .download-app-btn {
-      position: static;
-      top: auto;
-      right: auto;
-      z-index: auto;
-      flex: 0 0 auto;
+      position: static; top: auto; right: auto; z-index: auto; flex: 0 0 auto;
     }
-    .version-switch-wrap { position: relative; display: none; }
+    .header-download-group .download-app-btn img { height: 45px; width: 45px; object-fit: contain; }
+    .version-switch-wrap {
+      position: fixed; display: none; right: 120px; bottom: 73px;
+      width: 45px; height: 45px; z-index: 121;
+    }
     .version-switch-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: auto;
-      height: 42px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      width: 45px; height: 45px; padding: 0; border: 0;
+      background: transparent; cursor: pointer;
       transition: transform .2s ease, filter .2s ease;
     }
     .version-switch-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
     .version-switch-btn img {
-      display: block;
-      height: 42px;
-      width: auto;
-      object-fit: contain;
+      display: block; width: 45px; height: 45px; object-fit: contain;
       filter: drop-shadow(0 3px 6px rgba(0,0,0,.2));
     }
     .version-switch-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 9px);
-      right: 0;
-      width: 190px;
-      padding: 7px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(15,23,42,.2);
-      z-index: 300;
+      display: none; position: absolute; bottom: calc(100% + 8px); right: 0;
+      width: 190px; padding: 7px; border: 1px solid #cbd5e1;
+      border-radius: 12px; background: #fff;
+      box-shadow: 0 8px 24px rgba(15,23,42,.2); z-index: 300;
     }
     .version-switch-menu.open { display: grid; gap: 5px; }
     .version-switch-menu a {
-      display: block;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #1e3a8a;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
+      display: block; padding: 10px 12px; border-radius: 8px;
+      color: #1e3a8a; font-weight: 700; text-decoration: none; white-space: nowrap;
     }
     .version-switch-menu a:hover { background: #eef2ff; }
     @media (max-width: 768px) {
-      .header-download-group { top: 8px; right: 12px; gap: 6px; }
-      .version-switch-btn, .version-switch-btn img { height: 36px; }
+      .header-download-group { top: 8px; right: 12px; }
+      .header-download-group .download-app-btn img { width: 38px; height: 38px; }
+      .version-switch-wrap { right: 88px; bottom: calc(max(6px, env(safe-area-inset-bottom)) + 46px); width: 38px; height: 38px; }
+      .version-switch-btn, .version-switch-btn img { width: 38px; height: 38px; }
       .main-container { transform: translateY(-5px); }
       .admin-trigger-btn {
-        top: auto !important;
-        right: 68px !important;
+        top: auto !important; right: 88px !important;
         bottom: max(6px, env(safe-area-inset-bottom)) !important;
-        left: auto !important;
-        width: clamp(40px, 12dvh, 58px) !important;
-        height: clamp(40px, 12dvh, 58px) !important;
+        left: auto !important; width: 38px !important; height: 38px !important;
         z-index: 120 !important;
       }
     }
-    @media (max-width: 480px) {
-      .main-container { transform: translateY(-5px); }
-    }
+    @media (max-width: 480px) { .main-container { transform: translateY(-5px); } }
   </style>
-\n</head>
+</head>
 <body>
 
   <header>
@@ -995,17 +966,6 @@
       </button>
     </div>
     <div class="header-download-group">
-      <div class="version-switch-wrap" id="version-switch-wrap">
-        <button type="button" class="version-switch-btn" id="version-switch-btn"
-                onclick="toggleVersionMenu(event)" aria-label="Choose game version"
-                aria-haspopup="true" aria-expanded="false" title="Choose version">
-          <img src="https://i.ibb.co/5hhDsHhK/beta.png" alt="Beta / version selector">
-        </button>
-        <div class="version-switch-menu" id="version-switch-menu" role="menu" aria-label="Game version">
-          <a href="https://awakristal.github.io/the-fishing-game/beta/" role="menuitem">Beta version</a>
-          <a href="https://awakristal.github.io/the-fishing-game" role="menuitem">Normal version</a>
-        </div>
-      </div>
       <a href="https://github.com/AwaKristal/the-fishing-game/releases/tag/app" target="_blank" rel="noopener" class="download-app-btn">
         <img src="https://i.ibb.co/Z6d2jsBG/download.png" alt="Download">
       </a>
@@ -1136,6 +1096,18 @@
   <button id="adminBtn" class="admin-trigger-btn" onclick="openAdminPasscode()">
     <img src="https://i.ibb.co/m5Sb8yBJ/admin.png" alt="Admin Panel">
   </button>
+
+      <div class="version-switch-wrap" id="version-switch-wrap">
+        <button type="button" class="version-switch-btn" id="version-switch-btn"
+                onclick="toggleVersionMenu(event)" aria-label="Choose game version"
+                aria-haspopup="true" aria-expanded="false" title="Choose version">
+          <img src="https://i.ibb.co/5hhDsHhK/beta.png" alt="Beta / version selector">
+        </button>
+        <div class="version-switch-menu" id="version-switch-menu" role="menu" aria-label="Game version">
+          <a href="https://awakristal.github.io/the-fishing-game/beta/" role="menuitem">Beta version</a>
+          <a href="https://awakristal.github.io/the-fishing-game" role="menuitem">Normal version</a>
+        </div>
+      </div>
 
   <div class="advent-snow" aria-hidden="true" id="advent-snow"></div>
   <div id="modal-advent" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="advent-title">
@@ -7195,7 +7167,8 @@
       #grill-fish-stage{position:relative;min-height:285px;background-size:100% 100%;background-position:center;background-repeat:no-repeat;border-radius:10px;overflow:hidden;touch-action:none}
       #btn-open-grill-picker:disabled{opacity:.55;cursor:not-allowed}
       #grill-fish-stage .grill-fish{position:absolute;width:100px;height:75px;object-fit:contain;left:35%;top:38%;cursor:grab;touch-action:none;user-select:none}
-      @media (max-width:768px){.aquarium-sandcastle{bottom:calc(28% - 5px)!important;}}\n      .aquarium-sandcastle{position:absolute;z-index:2;width:34px;height:34px;object-fit:contain;object-position:center bottom;left:42%;bottom:28%;transform:translateY(0);pointer-events:none}
+      @media (max-width:768px){.aquarium-sandcastle{bottom:calc(28% - 5px)!important;}}
+      .aquarium-sandcastle{position:absolute;z-index:2;width:34px;height:34px;object-fit:contain;object-position:center bottom;left:42%;bottom:28%;transform:translateY(0);pointer-events:none}
       #modal-aquarium .swimming-fish-0,#modal-aquarium .swimming-fish-1,#modal-aquarium .swimming-fish-2,#modal-aquarium .swimming-fish-3,#modal-aquarium .swimming-fish-4,#modal-aquarium .swimming-fish-5,#modal-aquarium .swimming-fish-6,#modal-aquarium .swimming-fish-7{z-index:3 !important}
       @media(max-width:480px){.rebuild-card{padding:12px}#grill-fish-stage{min-height:clamp(205px,calc(100dvh - 370px),230px)}}
     `; document.head.appendChild(st);
@@ -12089,16 +12062,12 @@
     }
   });
 </script>
-\n
 <style id="final-admin-mobile-position">
   @media (max-width: 768px) {
     #adminBtn.admin-trigger-btn {
-      top: auto !important;
-      right: 68px !important;
+      top: auto !important; right: 88px !important;
       bottom: max(6px, env(safe-area-inset-bottom)) !important;
-      left: auto !important;
-      width: clamp(40px, 12dvh, 58px) !important;
-      height: clamp(40px, 12dvh, 58px) !important;
+      left: auto !important; width: 38px !important; height: 38px !important;
       z-index: 120 !important;
     }
   }
