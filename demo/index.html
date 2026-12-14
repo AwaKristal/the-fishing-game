@@ -892,7 +892,8 @@
       #demo-note{max-width:230px;font-size:9px;line-height:1.2;color:#64748b;text-align:center;font-weight:700;}
       @media(max-width:480px){#demo-note{max-width:105px;font-size:7px;} .header-left{gap:6px;}}
       [data-limited-achievement-category="christmas-2026"] { display:none !important; }
-    </style>
+    #shop-prev-btn:disabled,#shop-next-btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.35)}
+</style>
 <link rel="preconnect" href="https://i.ibb.co" crossorigin><link rel="dns-prefetch" href="//i.ibb.co">
 
 <style id="tf-demo-account-profile-visibility">
@@ -1140,7 +1141,7 @@
       <div id="friends-list-section">
         <p style="font-size:0.85rem; color:#64748b; margin-bottom:10px;">Select a friend to open their profile:</p>
         <div id="friends-list-container" style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
-          <p style="color:#64748b; text-align:center;">Loading friends...</p>
+          
         </div>
       </div>
 
@@ -1154,18 +1155,18 @@
 
       <div id="friends-requests-section" style="display: none;">
         <div id="friend-requests-container" style="max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
-          <p style="color:#64748b; text-align:center;">Loading requests...</p>
+          
         </div>
       </div>
 
       <div id="friends-trade-section" style="display:none;">
         <h3 style="margin:4px 0 8px;font-size:1rem;">Incoming Trade Requests</h3>
         <div id="trade-requests-incoming" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
-          <p style="color:#64748b;text-align:center;">Loading trade requests...</p>
+          
         </div>
         <h3 style="margin:14px 0 8px;font-size:1rem;">Sent Trade Requests</h3>
         <div id="trade-requests-outgoing" style="max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
-          <p style="color:#64748b;text-align:center;">Loading sent requests...</p>
+          
         </div>
       </div>
     </div>
@@ -1284,7 +1285,7 @@
           <button type="button" class="modal-action-btn" style="background: #e67e22; width: auto; padding: 6px 12px; font-size: 0.8rem;" onclick="sellAllInventoryAction()">SELL ALL INVENTORY</button>
         </div>
         <div id="market-my-fishes-container" style="max-height: 280px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;">
-          <p style="color:#64748b; text-align:center; grid-column: 1/-1;">Loading your fishes...</p>
+          
         </div>
       </div>
 
@@ -1292,7 +1293,7 @@
       <hr style="border:0; border-top:1px solid #cbd5e1; margin:15px 0;">
       <h3 style="font-size: 1rem; color: #1e3a8a; margin-bottom: 5px;">My Active Market Listings (Cancel & Retrieve)</h3>
       <div id="market-my-active-listings" style="max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
-        <p style="font-size: 0.8rem; color:#64748b; text-align:center;">Loading your active listings...</p>
+        
       </div>
       </div>
     </div>
@@ -1513,7 +1514,7 @@
     <div class="modal-card">
       <button class="modal-close" onclick="closeAllModals()">✖</button>
       <h2>Game News</h2>
-      <div id="newsFeed">Loading news...</div>
+      <div id="newsFeed"></div>
       
       <div class="news-controls" id="newsControls" style="display: none;">
         <button id="prevNewsBtn" class="modal-action-btn" onclick="changeNews(-1)">◀ Prev</button>
@@ -1531,7 +1532,7 @@
       <div id="trade-workspace" style="display:none;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
           <div style="background:#eff6ff;padding:10px;border-radius:10px;">
-            <strong>Your offer</strong><div id="trade-my-offer" style="font-size:.85rem;margin-top:6px;">Loading...</div>
+            <strong>Your offer</strong><div id="trade-my-offer" style="font-size:.85rem;margin-top:6px;"></div>
           </div>
           <div style="background:#f0fdf4;padding:10px;border-radius:10px;">
             <strong>What your friend is offering you</strong><div id="trade-their-offer" style="font-size:.85rem;margin-top:6px;">Waiting...</div>
@@ -1661,7 +1662,7 @@
         <button class="modal-action-btn" onclick="loadLeaderboard('divine')">Most Divines</button>
       </div>
       <p id="leaderboard-caption" style="color:#64748b;margin:6px 0 10px;">Players ranked by total XP.</p>
-      <div id="leaderboard-list" style="min-height:160px;max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:7px;"><p>Loading leaderboard...</p></div>
+      <div id="leaderboard-list" style="min-height:160px;max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:7px;"></div>
     </div>
   </div>
 
@@ -1979,7 +1980,7 @@
       <div style="margin-top: 10px;">
         <label style="font-size:0.9rem; color:#64748b; margin-bottom: 5px; display:block;">Active Codes List:</label>
         <div id="adminCodesList" style="max-height: 120px; overflow-y: auto; background: #f8fafc; padding: 5px; border-radius: 8px; border: 1px solid #cbd5e1;">
-          <p style="font-size:0.8rem; color:#64748b; text-align:center; margin:10px 0;">Loading codes...</p>
+          
         </div>
       </div>
 
@@ -2251,7 +2252,7 @@
       leaderboardCategory=category;leaderboardPage=0;
       const caption=document.getElementById('leaderboard-caption'),meta=LEADERBOARD_META[category]||LEADERBOARD_META.xp;
       caption.textContent=meta.desc;
-      const list=document.getElementById('leaderboard-list');list.innerHTML='<p>Loading leaderboard...</p>';
+      const list=document.getElementById('leaderboard-list');list.innerHTML='';
       try{
         const snap=await db.collection('jugadores').get();leaderboardRows=[];
         snap.forEach(doc=>{const d=doc.data()||{};if(isCurrentlyBanned(d))return;const value=leaderboardValue(d,category);if(value>0||category==='xp')leaderboardRows.push({uid:doc.id,name:d.username||'Player',value,xp:Number(d.totalXP)||0});});
@@ -3366,8 +3367,8 @@
       if (!user) return;
       const incoming = document.getElementById('trade-requests-incoming');
       const outgoing = document.getElementById('trade-requests-outgoing');
-      incoming.innerHTML = '<p style="color:#64748b;text-align:center;">Loading trade requests...</p>';
-      outgoing.innerHTML = '<p style="color:#64748b;text-align:center;">Loading sent requests...</p>';
+      incoming.innerHTML = '';
+      outgoing.innerHTML = '';
       try {
         const [inSnap, outSnap] = await Promise.all([
           db.collection('tradeRequests').where('receiverUid', '==', user.uid).get(),
@@ -3526,7 +3527,7 @@
       const user = auth.currentUser;
       if (!user) return;
       const container = document.getElementById('friend-requests-container');
-      container.innerHTML = '<p style="color:#64748b; text-align:center;">Loading requests...</p>';
+      container.innerHTML = '';
 
       try {
         const snap = await db.collection('friendRequests').where('receiverUid', '==', user.uid).get();
@@ -3590,7 +3591,7 @@
       const user = auth.currentUser;
       if (!user) return;
       const container = document.getElementById('friends-list-container');
-      container.innerHTML = '<p style="color:#64748b; text-align:center;">Loading friends...</p>';
+      container.innerHTML = '';
 
       try {
         const doc = await db.collection('jugadores').doc(user.uid).get();
@@ -4104,7 +4105,7 @@
 
     async function loadMarketListings() {
       const container = document.getElementById('market-listings-container');
-      container.innerHTML = '<p style="color:#64748b; text-align:center;">Loading market offers...</p>';
+      container.innerHTML = '';
 
       try {
         const snapshot = await db.collection('marketListings').orderBy('createdAt', 'desc').get();
@@ -4147,7 +4148,7 @@
       const user = auth.currentUser;
       if (!user) return;
       const container = document.getElementById('market-my-fishes-container');
-      container.innerHTML = '<p style="color:#64748b; text-align:center; grid-column: 1/-1;">Loading your fishes...</p>';
+      container.innerHTML = '';
 
       try {
         const doc = await db.collection('jugadores').doc(user.uid).get();
@@ -5453,7 +5454,7 @@
       const user = auth.currentUser;
       if (!user) return;
       const listContainer = document.getElementById('backpack-fish-list');
-      listContainer.innerHTML = "Loading items...";
+      listContainer.innerHTML = '';
 
       try {
         const doc = await db.collection('jugadores').doc(user.uid).get();
@@ -6243,7 +6244,7 @@
         return;
       }
 
-      listContainer.innerHTML = '<p style="font-size:0.8rem;color:#64748b;text-align:center;margin:10px 0;">Loading inventory...</p>';
+      listContainer.innerHTML = '';
 
       try {
         const targetDoc = await findPlayerDocByUsername(username);
@@ -6754,7 +6755,7 @@
 
     async function loadAdminCodes() {
       const container = document.getElementById('adminCodesList');
-      container.innerHTML = '<p style="font-size:0.8rem; color:#64748b; text-align:center; margin:10px 0;">Loading codes...</p>';
+      container.innerHTML = '';
       
       try {
         const snapshot = await db.collection('codes').get();
@@ -7169,7 +7170,7 @@
   <button type="button" class="rebuild-btn" style="width:100%;font-size:1rem" onclick="publishOffer()">Publish Offer</button>
 </div></div>
       <div id="modal-bob-trade" class="rebuild-modal"><div class="rebuild-card"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-bob-trade')">Close</button><h2>Bob's Special Trade</h2><p>Give Bob one Bluefin Tuna with both sides Well Cooked (46% - 60%). He will prepare a Mini Tuna Cube in 10 minutes.</p><div id="bob-trade-status" class="bob-trade-countdown" aria-live="polite"></div><button class="rebuild-btn" onclick="startBobTrade()">Give Bluefin Tuna</button><button class="rebuild-btn alt" onclick="claimBobReward()">Claim Mini Tuna Cube</button></div></div>
-      <div id="modal-shop-pages" class="rebuild-modal"><div class="rebuild-card"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-shop-pages')">Close</button><h2>Shop</h2><div id="shop-page-items" class="rebuild-grid"></div><div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px"><button class="rebuild-btn alt" onclick="changeShopPage(-1)">Previous</button><span id="shop-page-label"></span><button class="rebuild-btn alt" onclick="changeShopPage(1)">Next</button></div></div></div>
+      <div id="modal-shop-pages" class="rebuild-modal"><div class="rebuild-card"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-shop-pages')">Close</button><h2>Shop</h2><div id="shop-page-items" class="rebuild-grid"></div><div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px"><button id="shop-prev-btn" class="rebuild-btn alt" onclick="changeShopPage(-1)" disabled>Previous</button><span id="shop-page-label"></span><button id="shop-next-btn" class="rebuild-btn alt" onclick="changeShopPage(1)" disabled>Next</button></div></div></div>
       <div id="modal-cosmetics" class="rebuild-modal"><div class="rebuild-card"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-cosmetics')">Close</button><h2>Cosmetics</h2><div id="cosmetic-inventory" class="rebuild-grid"></div></div></div>
       <div id="modal-fish-foods-inventory" class="rebuild-modal"><div class="rebuild-card" role="dialog" aria-modal="true" aria-labelledby="fish-foods-inventory-title"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-fish-foods-inventory')">Close</button><h2 id="fish-foods-inventory-title">Fish Foods</h2><div id="fish-foods-inventory-list" class="rebuild-grid"></div></div></div>
       <div id="modal-tank-cosmetic-picker" class="rebuild-modal" style="z-index:4200"><div class="rebuild-card" style="max-width:390px"><button class="rebuild-btn red" style="float:right" onclick="closeRebuildModal('modal-tank-cosmetic-picker')">Close</button><h3>Select a Cosmetic</h3><p style="color:#64748b;font-size:.88rem">Choose a decoration from your cosmetic inventory to place in this tank.</p><div id="tank-cosmetic-options" class="rebuild-grid"></div></div></div>
@@ -7306,11 +7307,16 @@
     }catch(e){showToast('Purchase failed: '+e.message);}
   }
   function openPaginatedShop(){shopPage=0;renderShopPage();document.getElementById('modal-shop-pages').style.display='flex';}
-  function changeShopPage(delta){shopPage=Math.max(0,Math.min(Math.ceil(SHOP_ITEMS.length/4)-1,shopPage+delta));renderShopPage();}
+  function changeShopPage(delta){const pages=Math.max(1,Math.ceil(SHOP_ITEMS.length/4));const target=shopPage+delta;if(target<0||target>=pages)return;shopPage=target;renderShopPage();}
   function renderShopPage(){
     const el=document.getElementById('shop-page-items'); if(!el)return;
+    const pages=Math.max(1,Math.ceil(SHOP_ITEMS.length/4));
+    shopPage=Math.max(0,Math.min(pages-1,shopPage));
     el.innerHTML=SHOP_ITEMS.slice(shopPage*4,shopPage*4+4).map(i=>`<div class="rebuild-item"><img src="${i.img}" alt="${esc(i.name)}"><strong>${esc(i.name)}</strong><p>${i.price} Coins${i.note?` · ${esc(i.note)}`:''}</p><button class="rebuild-btn" onclick="buyShopItem('${i.id}')">Buy</button></div>`).join('');
-    document.getElementById('shop-page-label').textContent=`Page ${shopPage+1} / ${Math.ceil(SHOP_ITEMS.length/4)}`;
+    document.getElementById('shop-page-label').textContent=`Page ${shopPage+1} / ${pages}`;
+    const prev=document.getElementById('shop-prev-btn'),next=document.getElementById('shop-next-btn');
+    if(prev)prev.disabled=shopPage===0;
+    if(next)next.disabled=shopPage>=pages-1;
   }
   window.openPaginatedShop=openPaginatedShop;window.changeShopPage=changeShopPage;window.buyShopItem=buyShopItem;window.openTradeModal=openTradeModal;window.acceptTradeInvitation=acceptTradeInvitation;window.openTradeSession=openTradeSession;window.cancelActiveTrade=cancelActiveTrade;window.cancelTradeByRequest=cancelTradeByRequest;window.closeTradeModal=closeTradeModal;window.addTradeItemToOffer=addTradeItemToOffer;window.saveTradeCoinsOffer=saveTradeCoinsOffer;window.clearMyTradeOffer=clearMyTradeOffer;window.confirmCurrentTrade=confirmCurrentTrade;
     window.respondToTradeRequest=respondToTradeRequest;
@@ -7966,7 +7972,7 @@
   window.loadMarketListings=async function(){
     const c=document.getElementById('market-listings-container');
     if(!c)return;
-    c.innerHTML='<p style="color:#64748b;text-align:center;">Loading offers...</p>';
+    c.innerHTML='';
     try{
       const snap=await db.collection('marketListings').orderBy('createdAt','desc').get();
       if(snap.empty){c.innerHTML='<p style="color:#64748b;text-align:center;">No player offers right now.</p>';return;}
@@ -8234,7 +8240,7 @@
     }catch(e){showToast('Could not create code: '+e.message);}
   };
   window.loadAdminCodes=async function(){
-    const c=document.getElementById('adminCodesList');if(!c)return;c.textContent='Loading codes...';
+    const c=document.getElementById('adminCodesList');if(!c)return;c.textContent='';
     try{
       const snap=await db.collection('codes').get();
       if(snap.empty){c.textContent='No active codes.';return;}
@@ -8422,7 +8428,7 @@
   window.loadBackpackData=async function(){
     const user=auth.currentUser;if(!user)return;
     const listContainer=document.getElementById('backpack-fish-list');
-    if(listContainer)listContainer.innerHTML='Loading items...';
+    if(listContainer)listContainer.innerHTML='';
     try{
       const doc=await db.collection('jugadores').doc(user.uid).get();
       if(!doc.exists)return;
@@ -9828,7 +9834,7 @@
       list.querySelectorAll('.tf-music-track').forEach(row => {
         const active = row.dataset.track === current;
         row.classList.toggle('is-active', active);
-        row.querySelector('.tf-music-track-state').textContent = active ? (TFMusic.isLoading() ? 'Loading' : 'Playing') : 'Play';
+        row.querySelector('.tf-music-track-state').textContent = active ? (TFMusic.isLoading() ? 'Play' : 'Playing') : 'Play';
       });
       offButton.disabled = !on;
     };
@@ -11801,7 +11807,7 @@
     const load = ++calendarLoad;
     clearInterval(timer); timer = null; serverClock = null;
     status.textContent = 'Checking local demo storage server time…';
-    grid.textContent = 'Loading calendar…';
+    grid.textContent = '';
     try {
       const ref = db.collection('jugadores').doc(user.uid);
       const synced = await syncServerClock(ref);
@@ -11900,57 +11906,7 @@
 })();
 </script>
 
-<style id="image-loading-ux">
-  .image-loading-label{position:fixed;z-index:99999;display:flex;align-items:center;justify-content:center;min-width:42px;min-height:18px;padding:3px 6px;background:rgba(255,255,255,.82);color:#334155;font:700 10px/1.2 'Segoe UI',sans-serif;text-align:center;letter-spacing:.1px;pointer-events:none;white-space:nowrap;border-radius:5px;box-shadow:0 1px 4px rgba(15,23,42,.12)}
-  .image-loading-label.is-error{white-space:normal;color:#b91c1c;background:rgba(255,255,255,.94)}
-</style>
-<script id="progressive-image-loader">
-(function(){
-  'use strict';
-  const seen=new WeakSet(), labels=new Map();
-  const inViewport=img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-120&&r.top<innerHeight+120&&r.right>-120&&r.left<innerWidth+120;};
-  function position(img,label){
-    const r=img.getBoundingClientRect();
-    if(!r.width||!r.height){label.style.display='none';return;}
-    label.style.display='flex';label.style.top=Math.max(0,r.top)+'px';label.style.left=Math.max(0,r.left)+'px';
-    label.style.width=Math.max(42,r.width)+'px';label.style.height=Math.max(18,r.height)+'px';
-  }
-  function clear(img){const label=labels.get(img);if(label)label.remove();labels.delete(img);}
-  function show(img){
-    const src=img.getAttribute('src');
-    if(!src){clear(img);return;}
-    if(img.complete&&img.naturalWidth>0){clear(img);return;}
-    let label=labels.get(img);
-    if(!label){label=document.createElement('span');label.className='image-loading-label';document.body.appendChild(label);labels.set(img,label);}
-    label.textContent='Loading...';label.classList.remove('is-error');position(img,label);
-    img.onload=()=>clear(img);
-    img.onerror=()=>{const current=labels.get(img);if(current){current.textContent='Image unavailable';current.classList.add('is-error');setTimeout(()=>clear(img),2200);}};
-    if(img.complete&&img.naturalWidth===0){label.textContent='Image unavailable';label.classList.add('is-error');setTimeout(()=>clear(img),2200);}
-  }
-  function setup(img){
-    if(!img||img.tagName!=='IMG')return;
-    if(!seen.has(img)){
-      seen.add(img);img.decoding='async';
-      const critical=img.classList.contains('fish-logo-img')||!!img.closest('header')||!!img.closest('.center-menu');
-      img.loading=critical?'eager':'lazy';img.fetchPriority=critical?'high':'low';
-    }
-    show(img);
-  }
-  function scan(root){if(root?.tagName==='IMG')setup(root);root?.querySelectorAll?.('img').forEach(setup);}
-  function reposition(){for(const [img,label] of labels)position(img,label);}
-  scan(document);
-  const mo=new MutationObserver(records=>records.forEach(rec=>{
-    if(rec.type==='childList')rec.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});
-    if(rec.type==='attributes'){
-      if(rec.target.classList?.contains('image-loading-label'))return;
-      if(rec.target.tagName==='IMG'&&rec.attributeName==='src')show(rec.target);
-      else reposition();
-    }
-  }));
-  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style','class']});
-  window.addEventListener('scroll',reposition,{passive:true});window.addEventListener('resize',reposition,{passive:true});
-})();
-</script>
+
 
 
 <script id="tf-demo-profile-keyboard">
