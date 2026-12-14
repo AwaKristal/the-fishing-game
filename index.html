@@ -157,9 +157,9 @@
       justify-content: center;
       flex-grow: 1;
       width: 100%;
-      min-height: 100vh;
-      padding: 70px 15px 100px 15px;
-      gap: 15px;
+      min-height: 100dvh;
+      padding: 62px 15px 82px 15px;
+      gap: 8px;
     }
 
     .title-box {
@@ -813,7 +813,7 @@
       .version-tag { font-size: 0.8rem; padding: 4px 8px; }
       .rules-header-btn img { width: 68px !important; }
       .download-app-btn img { height: 36px; }
-      .main-container { padding-top: 65px; padding-bottom: 110px; gap: 10px; }
+      .main-container { padding-top: 62px; padding-bottom: 82px; gap: 8px; }
       .fish-logo-img { max-width: 250px; }
       .center-menu { gap: 12px; margin-bottom: 10px; }
       .img-btn img { width: 95px; }
@@ -825,7 +825,7 @@
       .unread-news-indicator { top: 0; right: calc(100% + 2px); }
       .unread-news-indicator img { width: 48px; }
       .admin-trigger-btn { right: 10px; bottom: 80px; width: 38px; height: 38px; }
-      .main-container { flex: none; min-height: 100dvh; padding: 120px 68px 24px; gap: clamp(8px, 3dvh, 24px); }
+      .main-container { flex: none; min-height: 100dvh; padding: 76px 68px 86px; gap: 8px; }
       .fish-logo-img { max-width: min(250px, 36dvh); }
       .center-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 320px); gap: 2px; margin: 0; }
       .center-menu .img-btn { min-height: 44px; }
@@ -859,8 +859,8 @@
       header { position: absolute; padding-top: max(8px, env(safe-area-inset-top)); }
       .main-container {
         min-height: 100dvh; height: auto; justify-content: center;
-        padding: max(112px, 15dvh) 74px calc(max(190px, 24dvh) + clamp(0px, 820px - 100dvh, 110px));
-        gap: 14px;
+        padding: max(76px, 10dvh) 68px 88px;
+        gap: 8px;
       }
       .fish-logo-img { width: min(100%, 230px, max(80px, 100dvh - 500px)); max-width: 230px; }
       .center-menu { gap: 8px 4px; }
@@ -885,13 +885,14 @@
     #leaderboard-list .leaderboard-value{margin-left:auto;font-weight:800;color:#1e3a8a;text-align:right}
     .level-progress{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px}.level-progress>i{display:block;height:100%;background:#2563eb}
   </style>
+<link rel="preconnect" href="https://i.ibb.co" crossorigin><link rel="dns-prefetch" href="//i.ibb.co">
 </head>
 <body>
 
   <header>
     <div class="header-left">
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div class="version-tag">v.1.0.2.8</div>
+        <div class="version-tag">v.1.0.2.7</div>
         <button type="button" class="img-btn" onclick="openMouseHole()" title="Mouse Hole" aria-label="Open the mouse hole" style="width:42px;height:42px;">
           <img src="https://i.ibb.co/QjDv7jtL/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
         </button>
@@ -11904,5 +11905,58 @@
   document.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
 })();
 </script>
+
+<style id="image-loading-ux">
+  .image-loading-label{position:fixed;z-index:99999;display:flex;align-items:center;justify-content:center;min-width:42px;min-height:18px;padding:3px 6px;background:rgba(255,255,255,.82);color:#334155;font:700 10px/1.2 'Segoe UI',sans-serif;text-align:center;letter-spacing:.1px;pointer-events:none;white-space:nowrap;border-radius:5px;box-shadow:0 1px 4px rgba(15,23,42,.12)}
+  .image-loading-label.is-error{white-space:normal;color:#b91c1c;background:rgba(255,255,255,.94)}
+</style>
+<script id="progressive-image-loader">
+(function(){
+  'use strict';
+  const seen=new WeakSet(), labels=new Map();
+  const inViewport=img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-120&&r.top<innerHeight+120&&r.right>-120&&r.left<innerWidth+120;};
+  function position(img,label){
+    const r=img.getBoundingClientRect();
+    if(!r.width||!r.height){label.style.display='none';return;}
+    label.style.display='flex';label.style.top=Math.max(0,r.top)+'px';label.style.left=Math.max(0,r.left)+'px';
+    label.style.width=Math.max(42,r.width)+'px';label.style.height=Math.max(18,r.height)+'px';
+  }
+  function clear(img){const label=labels.get(img);if(label)label.remove();labels.delete(img);}
+  function show(img){
+    const src=img.getAttribute('src');
+    if(!src){clear(img);return;}
+    if(img.complete&&img.naturalWidth>0){clear(img);return;}
+    let label=labels.get(img);
+    if(!label){label=document.createElement('span');label.className='image-loading-label';document.body.appendChild(label);labels.set(img,label);}
+    label.textContent='Loading...';label.classList.remove('is-error');position(img,label);
+    img.onload=()=>clear(img);
+    img.onerror=()=>{const current=labels.get(img);if(current){current.textContent='Image unavailable';current.classList.add('is-error');setTimeout(()=>clear(img),2200);}};
+    if(img.complete&&img.naturalWidth===0){label.textContent='Image unavailable';label.classList.add('is-error');setTimeout(()=>clear(img),2200);}
+  }
+  function setup(img){
+    if(!img||img.tagName!=='IMG')return;
+    if(!seen.has(img)){
+      seen.add(img);img.decoding='async';
+      const critical=img.classList.contains('fish-logo-img')||!!img.closest('header')||!!img.closest('.center-menu');
+      img.loading=critical?'eager':'lazy';img.fetchPriority=critical?'high':'low';
+    }
+    show(img);
+  }
+  function scan(root){if(root?.tagName==='IMG')setup(root);root?.querySelectorAll?.('img').forEach(setup);}
+  function reposition(){for(const [img,label] of labels)position(img,label);}
+  scan(document);
+  const mo=new MutationObserver(records=>records.forEach(rec=>{
+    if(rec.type==='childList')rec.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});
+    if(rec.type==='attributes'){
+      if(rec.target.classList?.contains('image-loading-label'))return;
+      if(rec.target.tagName==='IMG'&&rec.attributeName==='src')show(rec.target);
+      else reposition();
+    }
+  }));
+  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style','class']});
+  window.addEventListener('scroll',reposition,{passive:true});window.addEventListener('resize',reposition,{passive:true});
+})();
+</script>
+
 </body>
 </html>
