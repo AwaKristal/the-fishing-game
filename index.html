@@ -1117,7 +1117,7 @@
         <button id="tab-friends-list-btn" class="tab-btn active" onclick="switchFriendsTab('list')">My Friends</button>
         <button id="tab-friends-add-btn" class="tab-btn" onclick="switchFriendsTab('add')">Add Friend</button>
         <button id="tab-friends-req-btn" class="tab-btn" onclick="switchFriendsTab('requests')">Requests (<span id="friend-req-count">0</span>)</button>
-        <button id="tab-friends-trade-btn" class="tab-btn" onclick="switchFriendsTab('trade')">Trades (<span id="trade-req-count">0</span>)</button>
+        <button id="tab-friends-trade-btn" class="tab-btn" onclick="switchFriendsTab('trade')">Trade Requests (<span id="trade-req-count">0</span>)</button>
       </div>
 
       <div id="friends-list-section">
@@ -1142,13 +1142,13 @@
       </div>
 
       <div id="friends-trade-section" style="display:none;">
-        <h3 style="margin:4px 0 8px;font-size:1rem;">Incoming Trades</h3>
+        <h3 style="margin:4px 0 8px;font-size:1rem;">Incoming Trade Requests</h3>
         <div id="trade-requests-incoming" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
-          <p style="color:#64748b;text-align:center;">Loading trades...</p>
+          <p style="color:#64748b;text-align:center;">Loading trade requests...</p>
         </div>
-        <h3 style="margin:14px 0 8px;font-size:1rem;">Sent Trades</h3>
+        <h3 style="margin:14px 0 8px;font-size:1rem;">Sent Trade Requests</h3>
         <div id="trade-requests-outgoing" style="max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
-          <p style="color:#64748b;text-align:center;">Loading sent trades...</p>
+          <p style="color:#64748b;text-align:center;">Loading sent requests...</p>
         </div>
       </div>
     </div>
@@ -3344,18 +3344,11 @@
       const user = auth.currentUser;
       if (!user) return;
       try {
-        const [incoming, outgoing] = await Promise.all([
-          db.collection('tradeRequests').where('receiverUid', '==', user.uid).get(),
-          db.collection('tradeRequests').where('senderUid', '==', user.uid).get()
-        ]);
-        // Count every open request/trade involving this player, whether incoming or sent.
-        const openIds = new Set();
-        [...incoming.docs, ...outgoing.docs].forEach(doc => {
-          if (['pending', 'accepted'].includes(doc.data().status)) openIds.add(doc.id);
-        });
+        const snap = await db.collection('tradeRequests').where('receiverUid', '==', user.uid).get();
+        const pending = snap.docs.filter(d => d.data().status === 'pending').length;
         const count = document.getElementById('trade-req-count');
-        if (count) count.textContent = openIds.size;
-      } catch (e) { console.warn('Could not update Trades count:', e); }
+        if (count) count.textContent = pending;
+      } catch (e) { console.warn('Could not update Trade request count:', e); }
     }
 
     async function loadTradeRequests() {
@@ -3363,8 +3356,8 @@
       if (!user) return;
       const incoming = document.getElementById('trade-requests-incoming');
       const outgoing = document.getElementById('trade-requests-outgoing');
-      incoming.innerHTML = '<p style="color:#64748b;text-align:center;">Loading trades...</p>';
-      outgoing.innerHTML = '<p style="color:#64748b;text-align:center;">Loading sent trades...</p>';
+      incoming.innerHTML = '<p style="color:#64748b;text-align:center;">Loading trade requests...</p>';
+      outgoing.innerHTML = '<p style="color:#64748b;text-align:center;">Loading sent requests...</p>';
       try {
         const [inSnap, outSnap] = await Promise.all([
           db.collection('tradeRequests').where('receiverUid', '==', user.uid).get(),
@@ -3372,20 +3365,20 @@
         ]);
         const inDocs = inSnap.docs.filter(d => ['pending','accepted'].includes(d.data().status));
         const outDocs = outSnap.docs.filter(d => ['pending','accepted'].includes(d.data().status));
-        if (!inDocs.length) incoming.innerHTML = '<p style="color:#64748b;text-align:center;">No incoming trades.</p>';
+        if (!inDocs.length) incoming.innerHTML = '<p style="color:#64748b;text-align:center;">No incoming Trade requests.</p>';
         else incoming.innerHTML = inDocs.map(doc => {
           const r = doc.data();
           if(r.status==='accepted') return `<div style="background:#ecfdf5;padding:10px;border-radius:8px;border:1px solid #86efac;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>Trade with <strong>${escapeHtml(r.senderName || 'Player')}</strong> · Accepted</span><button type="button" class="modal-action-btn" style="background:#16a34a;padding:5px 9px;font-size:.78rem;width:auto;" onclick="openTradeSession('${doc.id}')">Open Trade</button><button type="button" class="modal-action-btn" style="background:#dc2626;padding:5px 9px;font-size:.78rem;width:auto;" onclick="cancelTradeByRequest('${doc.id}')">Cancel</button></div>`;
           return `<div style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>Trade request from: <strong>${escapeHtml(r.senderName || 'Player')}</strong></span><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="modal-action-btn" style="background:#27ae60;padding:4px 8px;font-size:.75rem;width:auto;" onclick="acceptTradeInvitation('${doc.id}')">Accept</button><button type="button" class="modal-action-btn" style="background:#e74c3c;padding:4px 8px;font-size:.75rem;width:auto;" onclick="respondToTradeRequest('${doc.id}','rejected')">Decline</button></div></div>`;
         }).join('');
-        if (!outDocs.length) outgoing.innerHTML = '<p style="color:#64748b;text-align:center;">You have no sent trades waiting.</p>';
+        if (!outDocs.length) outgoing.innerHTML = '<p style="color:#64748b;text-align:center;">You have no sent Trade requests waiting.</p>';
         else outgoing.innerHTML = outDocs.map(doc => {
           const r = doc.data();
           if(r.status==='accepted') return `<div style="background:#ecfdf5;padding:10px;border-radius:8px;border:1px solid #86efac;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>Trade with <strong>${escapeHtml(r.receiverName || 'Player')}</strong> · Accepted</span><button type="button" class="modal-action-btn" style="background:#16a34a;padding:5px 9px;font-size:.78rem;width:auto;" onclick="openTradeSession('${doc.id}')">Open Trade</button><button type="button" class="modal-action-btn" style="background:#dc2626;padding:5px 9px;font-size:.78rem;width:auto;" onclick="cancelTradeByRequest('${doc.id}')">Cancel</button></div>`;
           return `<div style="background:#f8fafc;padding:9px;border-radius:8px;border:1px solid #cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>Sent to: <strong>${escapeHtml(r.receiverName || 'Player')}</strong></span><button type="button" class="modal-action-btn" style="background:#64748b;padding:4px 8px;font-size:.75rem;width:auto;" onclick="respondToTradeRequest('${doc.id}','cancelled')">Cancel</button></div>`;
         }).join('');
       } catch (err) {
-        incoming.innerHTML = '<p style="color:#e74c3c;text-align:center;">Could not load trades. Check Firestore rules.</p>';
+        incoming.innerHTML = '<p style="color:#e74c3c;text-align:center;">Could not load Trade requests. Check Firestore rules.</p>';
         outgoing.innerHTML = '';
         console.error('Trade requests error:', err);
       }
@@ -3846,16 +3839,7 @@
       }
 
       const fish = filteredFishes[currentIndexFish];
-      const indexImage = document.getElementById('index-fish-img');
-      // The index has one image slot: discard the previous fish before requesting
-      // the selected fish, so browsing the index never preloads the other species.
-      indexImage.loading = 'eager';
-      indexImage.decoding = 'async';
-      indexImage.fetchPriority = 'high';
-      if (indexImage.getAttribute('src') !== fish.img) {
-        indexImage.removeAttribute('src');
-        indexImage.src = fish.img;
-      }
+      document.getElementById('index-fish-img').src = fish.img;
       document.getElementById('index-fish-name').innerText = fish.name;
       document.getElementById('index-fish-desc').innerText = fish.desc;
       const valEl = document.getElementById('index-fish-value');
@@ -11929,73 +11913,48 @@
 <script id="progressive-image-loader">
 (function(){
   'use strict';
-  const fallbackMap = {"https://i.ibb.co/0j1rrr5y/crab.png":"https://i.postimg.cc/dVRXDRD1/crab.png","https://i.ibb.co/LXYdD97X/electric-eel.png":"https://i.postimg.cc/kgHYwnZX/electric-eel.png","https://i.ibb.co/SDz2w0wV/Tanque-piedroso.png":"https://i.postimg.cc/CLntQ0cL/Tanque-piedroso.png","https://i.ibb.co/vCJf1L3t/garpike.png":"https://i.postimg.cc/8zWtPHRx/garpike.png","https://i.ibb.co/fd77MNpH/neon-tetra.png":"https://i.postimg.cc/TPRg8YQ2/neon-tetra.png","https://i.ibb.co/WvjQRctm/blue-whale.png":"https://i.postimg.cc/zfd7tGyt/blue-whale.png","https://i.ibb.co/KpzLpKjZ/santa-fish.png":"https://i.postimg.cc/CLvGBByQ/santa-fish.png","https://i.ibb.co/tTQ1xr16/sardine.png":"https://i.postimg.cc/c1BSbKfF/sardine.png","https://i.ibb.co/CpjvgHC8/fish-food.png":"https://i.postimg.cc/CLp4gVxy/fish-food.png","https://i.ibb.co/nNVQ4Zws/hammerhead-shark.png":"https://i.postimg.cc/tgrkS4sv/hammerhead-shark.png","https://i.ibb.co/xtDkb6nJ/swordfish.png":"https://i.postimg.cc/h41B5JVV/swordfish.png","https://i.ibb.co/rrjNXm3/rainbow-trout.png":"https://i.postimg.cc/TwWHtqCt/rainbow-trout.png","https://i.ibb.co/wFLjmfMH/surgeonfish.png":"https://i.postimg.cc/BvqHWQNS/surgeonfish.png","https://i.ibb.co/84LxFGqg/coelacanth.png":"https://i.postimg.cc/SxRtWXZs/coelacanth.png","https://i.ibb.co/LDkF9Ddw/salmon.png":"https://i.postimg.cc/bvzkXNLz/salmon.png","https://i.ibb.co/bRKYnhD3/seahorse.png":"https://i.postimg.cc/Hk0Kj0jY/seahorse.png","https://i.ibb.co/KxW0YdCJ/pufferfish.png":"https://i.postimg.cc/RZJhCnqt/pufferfish.png","https://i.ibb.co/xqKFt6R5/opah.png":"https://i.postimg.cc/sxhg04JM/opah.png","https://i.ibb.co/6cGR2QfG/tadpole.png":"https://i.postimg.cc/zB3Zs58X/tadpole.png","https://i.ibb.co/jZGPF1pC/add.png":"https://i.postimg.cc/qMyRXL7Z/add.png","https://i.ibb.co/jk58hCN9/clownfish.png":"https://i.postimg.cc/ry3jHGkf/clownfish.png","https://i.ibb.co/jkpv5yM7/bluefin-tuna.png":"https://i.postimg.cc/6pPbz9SC/bluefin-tuna.png","https://i.ibb.co/yBp3dppH/maroon-clownfish.png":"https://i.postimg.cc/3rFTcy29/maroon-clownfish.png","https://i.ibb.co/BV4m859L/festive-tank.png":"https://i.postimg.cc/ZRJyn4qd/festive-tank.png","https://i.ibb.co/k2pswnXW/red-snapper.png":"https://i.postimg.cc/Ssztg7DG/red-snapper.png","https://i.ibb.co/KxhhJmvT/hermit-crab2.png":"https://i.postimg.cc/RVxxFZGk/hermit-crab2.png","https://i.ibb.co/mC6B1g5K/shrimp.png":"https://i.postimg.cc/4xHy4hn7/shrimp.png","https://i.ibb.co/zhCjSWgc/goldfishsnack.png":"https://i.postimg.cc/MGHNZD3K/goldfishsnack.png","https://i.ibb.co/Y6NcHdL/flounder.png":"https://i.postimg.cc/Xv2LHYrh/flounder.png","https://i.ibb.co/DHgP1xjd/trade.png":"https://i.postimg.cc/NMG4CPhB/trade.png","https://i.ibb.co/WXKQGgs/flying-fish.png":"https://i.postimg.cc/4dnkDZsy/flying-fish.png","https://i.ibb.co/vv3bdMrv/guppy.png":"https://i.postimg.cc/VkcRfY5g/guppy.png","https://i.ibb.co/ymfxvhqK/mantaray.png":"https://i.postimg.cc/mgnpVbqk/mantaray.png","https://i.ibb.co/n2fF6t5/whale-shark.png":"https://i.postimg.cc/HW9ghJbQ/whale-shark.png","https://i.ibb.co/HDJ9vpY9/banded-archerfish.png":"https://i.postimg.cc/pr3qQ98M/banded-archerfish.png","https://i.ibb.co/s9J98fJc/tanque-mini.png":"https://i.postimg.cc/DZs0wKSx/tanque-mini.png","https://i.ibb.co/393VmyZB/tilapia.png":"https://i.postimg.cc/zXTCP9pD/tilapia.png","https://i.ibb.co/hF6fwF6v/cod.png":"https://i.postimg.cc/rp8x6Fgw/cod.png","https://i.ibb.co/fdSg7VXx/christmasball.png":"https://i.postimg.cc/wB5cBW9J/christmasball.png","https://i.ibb.co/v4RLvWdc/oarfish.png":"https://i.postimg.cc/Z5nDr9fZ/oarfish.png","https://i.ibb.co/N2LnQ87k/algae.png":"https://i.postimg.cc/FswT4qSQ/algae.png","https://i.ibb.co/NgrsZCMp/largemouth-bass.png":"https://i.postimg.cc/tTVmBt2d/largemouth-bass.png","https://i.ibb.co/RpwfpZHm/angelfish.png":"https://i.postimg.cc/FKPpWHYD/angelfish.png","https://i.ibb.co/v4g0RJ93/frog.png":"https://i.postimg.cc/TwhMzGf2/frog.png","https://i.ibb.co/vGHmRz8/basking-shark.png":"https://i.postimg.cc/nhrwvs3R/basking-shark.png","https://i.ibb.co/5XGZCNp8/flag-fish.png":"https://i.postimg.cc/tC8Bjf6b/flag-fish.png","https://i.ibb.co/8nXZbqwh/palm.png":"https://i.postimg.cc/wjJ0TV58/palm.png","https://i.ibb.co/Qv8Y8LQz/worm-bait.png":"https://i.postimg.cc/KYgqH6Sn/worm-bait.png","https://i.ibb.co/7NRx9PxB/octopus.png":"https://i.postimg.cc/Qx8QXmhH/octopus.png","https://i.ibb.co/9mVpxfsW/clam.png":"https://i.postimg.cc/BQSTqp46/clam.png","https://i.ibb.co/9kHMmkQX/great-white-shark.png":"https://i.postimg.cc/4x02wJMf/great-white-shark.png","https://i.ibb.co/fV6rWs7M/dolphin.png":"https://i.postimg.cc/x1N8jbqL/dolphin.png","https://i.ibb.co/9mNxqWG4/jellyfish.png":"https://i.postimg.cc/J4rN1xMt/jellyfish.png","https://i.ibb.co/hRZnLK1j/sea-urchin.png":"https://i.postimg.cc/15mG9Bsg/sea-urchin.png","https://i.ibb.co/PvJZkJKJ/barreleye-fish.png":"https://i.postimg.cc/cLC5QKF2/barreleye-fish.png","https://i.ibb.co/CRVKDmv/megamouth-shark.png":"https://i.postimg.cc/WbXHFmwx/megamouth-shark.png","https://i.ibb.co/jPfy0J0L/betta-fish.png":"https://i.postimg.cc/T2J64ynq/betta-fish.png","https://i.ibb.co/Z180Zfrc/ocean-sunfish.png":"https://i.postimg.cc/MHgd0cR8/ocean-sunfish.png","https://i.ibb.co/XrYRzfdM/leafy-seadragon.png":"https://i.postimg.cc/rwsYSdfb/leafy-seadragon.png","https://i.ibb.co/G4Zh5nQR/penguin.png":"https://i.postimg.cc/T3512Wh5/penguin.png","https://i.ibb.co/9kb6cqDw/sponge.png":"https://i.postimg.cc/Jz3gt3th/sponge.png","https://i.ibb.co/mV5TswXW/rockfish.png":"https://i.postimg.cc/Hk5Bs2wR/rockfish.png","https://i.ibb.co/tT27Q6mz/koi-fish.png":"https://i.postimg.cc/DZmk9Fnw/koi-fish.png","https://i.ibb.co/k6VdjsBW/candy-cane.png":"https://i.postimg.cc/4N8677Cq/candy-cane.png","https://i.ibb.co/XfXj2KSB/barracuda.png":"https://i.postimg.cc/tC8Bjf6p/barracuda.png","https://i.ibb.co/1fWgwBP4/lobster.png":"https://i.postimg.cc/K87V474j/lobster.png","https://i.ibb.co/TDLPTcMY/channel-catfish.png":"https://i.postimg.cc/Px8FSz2y/channel-catfish.png","https://i.ibb.co/7NdWjv4G/reindeer-fish.png":"https://i.postimg.cc/j2tHhbvr/reindeer-fish.png","https://i.ibb.co/CpDCmSgx/killer-whale.png":"https://i.postimg.cc/P5vJf8Nw/killer-whale.png","https://i.ibb.co/WN693fx2/sail-fish.png":"https://i.postimg.cc/YCgbq365/sail-fish.png","https://i.ibb.co/s9SDbgwy/mahi-mahi.png":"https://i.postimg.cc/zBRPxS0S/mahi-mahi.png","https://i.ibb.co/chF1sZFj/slippery.png":"https://i.postimg.cc/TPk073K4/slippery.png","https://i.ibb.co/ZpmhTRjJ/goldfish2.png":"https://i.postimg.cc/VkD2cTRZ/goldfish2.png","https://i.ibb.co/rGS3zDwZ/piranha.png":"https://i.postimg.cc/kGLfNV8m/piranha.png","https://i.ibb.co/qZ7zT19/turtle2.png":"https://i.postimg.cc/g0wMdW8S/turtle2.png","https://i.ibb.co/pj60PqjB/devil-fish.png":"https://i.postimg.cc/RFq5k940/devil-fish.png","https://i.ibb.co/zWXrGg6z/atlantic-wolffish.png":"https://i.postimg.cc/qBFbHFFM/atlantic-wolffish.png","https://i.ibb.co/gM2zkTkB/red-parrot.png":"https://i.postimg.cc/bY5Cf55w/red-parrot.png","https://i.ibb.co/JjLHd8QJ/carp.png":"https://i.postimg.cc/N0gmhfb0/carp.png","https://i.ibb.co/fzK8QGD0/legacy-fish.png":"https://i.postimg.cc/J79pfZXs/legacy-fish.png","https://i.ibb.co/QBqN77L/day8.png":"https://i.postimg.cc/zXq90WRD/day8.png","https://i.ibb.co/gZSnpLdg/openadvent.png":"https://i.postimg.cc/QxjR05WW/openadvent.png","https://i.ibb.co/bMQRr0yB/day5.png":"https://i.postimg.cc/vHGp396T/day5.png","https://i.ibb.co/RpXGsNXH/day21.png":"https://i.postimg.cc/66rkrzTt/day21.png","https://i.ibb.co/7tjRmFdp/santa-fishv2.png":"https://i.postimg.cc/kGqQymwm/santa-fishv2.png","https://i.ibb.co/b5sd57ms/day3.png":"https://i.postimg.cc/HsTfB57r/day3.png","https://i.ibb.co/whbvfSrJ/day25.png":"https://i.postimg.cc/CMG3GJ53/day25.png","https://i.ibb.co/qMSwNWJN/day19.png":"https://i.postimg.cc/ZY8G8j0J/day19.png","https://i.ibb.co/fVTdrGnY/day2.png":"https://i.postimg.cc/L6mrNfZq/day2.png","https://i.ibb.co/VY7qk9N2/santatrineo.png":"https://i.postimg.cc/CxzjjhYX/santatrineo.png","https://i.ibb.co/VpH932Mj/day6.png":"https://i.postimg.cc/029LcmJy/day6.png","https://i.ibb.co/JR1zQ2QT/day9.png":"https://i.postimg.cc/tC9L2PVq/day9.png","https://i.ibb.co/xShTtMYv/day7.png":"https://i.postimg.cc/wT9S0JsT/day7.png","https://i.ibb.co/PZvGhrmK/day13.png":"https://i.postimg.cc/4NXrBthg/day13.png","https://i.ibb.co/gMWv38hS/day4.png":"https://i.postimg.cc/kX7kf8tB/day4.png","https://i.ibb.co/Jjdpxs96/day23.png":"https://i.postimg.cc/RC7k7Gq9/day23.png","https://i.ibb.co/HTCYYX0x/christmastree.png":"https://i.postimg.cc/6pyddWwk/christmastree.png","https://i.ibb.co/C5DnzdP3/day24.png":"https://i.postimg.cc/c1RpRT6q/day24.png","https://i.ibb.co/HTGg029y/day12.png":"https://i.postimg.cc/15yLJ6Ny/day12.png","https://i.ibb.co/zVmK4jHr/day14.png":"https://i.postimg.cc/hPKHpx7q/day14.png","https://i.ibb.co/XxvtsJ6y/day18.png":"https://i.postimg.cc/VLz3DM0p/day18.png","https://i.ibb.co/WpdkHpgf/day22.png":"https://i.postimg.cc/wxXCXF3Y/day22.png","https://i.ibb.co/TMcSqDCZ/day17.png":"https://i.postimg.cc/dtJz4dZg/day17.png","https://i.ibb.co/NnTvHgp3/day16.png":"https://i.postimg.cc/029LcmJR/day16.png","https://i.ibb.co/hRCgKdds/adventicon.png":"https://i.postimg.cc/pdKZwGwW/adventicon.png","https://i.ibb.co/ZqcpbxV/day15.png":"https://i.postimg.cc/GhbZqYsn/day15.png","https://i.ibb.co/V16Z1hv/day1.png":"https://i.postimg.cc/Dy7tBsbX/day1.png","https://i.ibb.co/1GHcZHcg/day11.png":"https://i.postimg.cc/KvmdJLgF/day11.png","https://i.ibb.co/Xk5T0Ycm/day10.png":"https://i.postimg.cc/28CP2vBr/day10.png","https://i.ibb.co/ZpM9Zdh1/day20.png":"https://i.postimg.cc/3J3Pnp06/day20.png","https://i.ibb.co/CpKH1dWL/turkey-cooked.png":"https://i.postimg.cc/7Y1WdwmS/turkey-cooked.png","https://i.ibb.co/chsvRbYM/cheese.png":"https://i.postimg.cc/Xv2LHYrP/cheese.png","https://i.ibb.co/DDkHCRhx/sir-squeaksalot.png":"https://i.postimg.cc/0NtnWyzt/sir-squeaksalot.png","https://i.ibb.co/QjDv7jtL/hole.png":"https://i.postimg.cc/DzmLzdzR/hole.png","https://i.ibb.co/ZzGdmdPD/parakeet.png":"https://i.postimg.cc/rF7fkb42/parakeet.png","https://i.ibb.co/MyYQJWZ4/parakeet-flying.png":"https://i.postimg.cc/YqTdHVFp/parakeet-flying.png","https://i.ibb.co/TqR30PVJ/lb.png":"https://i.postimg.cc/FsGzcyDK/lb.png","https://i.ibb.co/svpKxHP7/clippy.png":"https://i.postimg.cc/DzFvDR2r/clippy.png","https://i.ibb.co/d0gM2kZT/tutorial.png":"https://i.postimg.cc/NjwRPPmr/tutorial.png","https://i.ibb.co/qfjktWB/clippy-workshop.png":"https://i.postimg.cc/BQPyV3mn/clippy-workshop.png","https://i.ibb.co/PvDysD12/workshop.png":"https://i.postimg.cc/J4Hg28p7/workshop.png","https://i.ibb.co/sd82KnPy/chest.png":"https://i.postimg.cc/ydJtCz7n/chest.png","https://i.ibb.co/wZbRhrZs/basic-chest.png":"https://i.postimg.cc/tCGzjHCK/basic-chest.png","https://i.ibb.co/1JTpz5ht/chest-open.png":"https://i.postimg.cc/Hs1tgCkD/chest-open.png","https://i.ibb.co/Wjgb0Y6/basic-chest-open.png":"https://i.postimg.cc/wTYkpdTS/basic-chest-open.png","https://i.ibb.co/WvR2P2hp/mini-tung-cube.png":"https://i.postimg.cc/Xv51c37B/mini-tung-cube.png","https://i.ibb.co/bjtthw6f/verity.png":"https://i.postimg.cc/5NZw5zYy/verity.png","https://i.ibb.co/WpFHzgm5/rules.png":"https://i.postimg.cc/CMsgQZbC/rules.png","https://i.ibb.co/LzxCFJG7/check-here.png":"https://i.postimg.cc/CMsgQZbk/check-here.png","https://i.ibb.co/TMrSLjYY/cook-button.png":"https://i.postimg.cc/2y6St1Nb/cook-button.png","https://i.ibb.co/JwvCWMS5/mini-tuna-cube.png":"https://i.postimg.cc/TYdVR0f5/mini-tuna-cube.png","https://i.ibb.co/GfpP4fBw/grill.png":"https://i.postimg.cc/BQSTqp4L/grill.png","https://i.ibb.co/xK1Q326v/dailyreward.png":"https://i.postimg.cc/fb0Ltxkr/dailyreward.png","https://i.ibb.co/NdHP1v5W/grill-up.png":"https://i.postimg.cc/sDjYVmsW/grill-up.png","https://i.ibb.co/B5nFTML3/sand-castle.png":"https://i.postimg.cc/28kQzGrh/sand-castle.png","https://i.ibb.co/Y4g9MCTM/account.png":"https://i.postimg.cc/Kjf35Nc8/account.png","https://i.ibb.co/B2VV6J8T/achievements.png":"https://i.postimg.cc/rsjR9JyD/achievements.png","https://i.ibb.co/MDCkTN6h/logo.png":"https://i.postimg.cc/2yGLxwj5/logo.png","https://i.ibb.co/JjHq0Y0X/news.png":"https://i.postimg.cc/Vvg0FRsd/news.png","https://i.ibb.co/G4Jk9L8y/play.png":"https://i.postimg.cc/d36Z9BQ7/play.png","https://i.ibb.co/m5Sb8yBJ/admin.png":"https://i.postimg.cc/L6SrYVZf/admin.png","https://i.ibb.co/Y4cZCH0p/backpack.png":"https://i.postimg.cc/bNcMt94Y/backpack.png","https://i.ibb.co/tpCfFjbb/index.png":"https://i.postimg.cc/Y9mR2jN6/index.png","https://i.ibb.co/N6wBYsB6/aquarium.png":"https://i.postimg.cc/3xDP6rVy/aquarium.png","https://i.ibb.co/kg36F0R9/market.png":"https://i.postimg.cc/pXqPJd8Z/market.png","https://i.ibb.co/Z6d2jsBG/download.png":"https://i.postimg.cc/tgytXzq8/download.png","https://i.ibb.co/xqWgymdh/map2.png":"https://i.postimg.cc/3N1KpnjJ/map2.png","https://i.ibb.co/9kXm4Td4/icon.png":"https://i.postimg.cc/yWqvZffG/icon.png","https://i.ibb.co/N2SXCVv4/shop.png":"https://i.postimg.cc/2yGLxwj8/shop.png"};
-  const loadedFallback = new WeakSet();
-  const critical = img => img.classList.contains('fish-logo-img') || !!img.closest('header') || !!img.closest('.center-menu') || img.closest('#mouse-dialog-overlay');
-  const isInViewport = img => { const r=img.getBoundingClientRect(); return r.width>0 && r.height>0 && r.bottom>0 && r.right>0 && r.top<innerHeight && r.left<innerWidth; };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
-    for(const entry of entries){ if(entry.isIntersecting) activate(entry.target); }
-  },{root:null,rootMargin:'0px',threshold:0.01}) : null;
-  const guard = new WeakSet();
-  function activate(img){
-    if(!img || !img.isConnected) return;
-    if(io) io.unobserve(img);
-    const deferred=img.getAttribute('data-viewport-src');
-    if(deferred){ guard.add(img); img.removeAttribute('data-viewport-src'); img.setAttribute('src',deferred); guard.delete(img); }
-    img.loading='eager'; img.decoding='async';
+  const seen=new WeakSet(), labels=new Map();
+  const inViewport=img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-120&&r.top<innerHeight+120&&r.right>-120&&r.left<innerWidth+120;};
+  function position(img,label){
+    const r=img.getBoundingClientRect();
+    if(!r.width||!r.height){label.style.display='none';return;}
+    label.style.display='flex';label.style.top=Math.max(0,r.top)+'px';label.style.left=Math.max(0,r.left)+'px';
+    label.style.width=Math.max(42,r.width)+'px';label.style.height=Math.max(18,r.height)+'px';
   }
-  function prepare(img){
-    if(!img || img.tagName!=='IMG') return;
-    img.decoding='async';
+  function clear(img){const label=labels.get(img);if(label)label.remove();labels.delete(img);}
+  function show(img){
     const src=img.getAttribute('src');
-    if(src && !critical(img) && !isInViewport(img)){
-      guard.add(img); img.setAttribute('data-viewport-src',src); img.removeAttribute('src'); guard.delete(img);
-    }
-    if(img.hasAttribute('data-viewport-src')){
-      img.loading='lazy'; if(io) io.observe(img); else activate(img);
-    } else if(src){ img.loading=critical(img)?'eager':'lazy'; }
+    if(!src){clear(img);return;}
+    if(img.complete&&img.naturalWidth>0){clear(img);return;}
+    let label=labels.get(img);
+    if(!label){label=document.createElement('span');label.className='image-loading-label';document.body.appendChild(label);labels.set(img,label);}
+    label.textContent='Loading...';label.classList.remove('is-error');position(img,label);
+    img.onload=()=>clear(img);
+    img.onerror=()=>{const current=labels.get(img);if(current){current.textContent='Image unavailable';current.classList.add('is-error');setTimeout(()=>clear(img),2200);}};
+    if(img.complete&&img.naturalWidth===0){label.textContent='Image unavailable';label.classList.add('is-error');setTimeout(()=>clear(img),2200);}
   }
-  document.addEventListener('error',event=>{
-    const img=event.target;
-    if(!img || img.tagName!=='IMG' || loadedFallback.has(img)) return;
-    const src=img.getAttribute('src') || img.getAttribute('data-viewport-src') || '';
-    const alt=fallbackMap[src];
-    if(alt && alt !== src){
-      loadedFallback.add(img);
-      img.removeAttribute('data-viewport-src');
-      img.loading='eager';
-      img.decoding='async';
-      img.setAttribute('src',alt);
+  function setup(img){
+    if(!img||img.tagName!=='IMG')return;
+    if(!seen.has(img)){
+      seen.add(img);img.decoding='async';
+      const critical=img.classList.contains('fish-logo-img')||!!img.closest('header')||!!img.closest('.center-menu');
+      img.loading=critical?'eager':'lazy';img.fetchPriority=critical?'high':'low';
     }
-  },true);
-  function scan(root){ if(root?.tagName==='IMG') prepare(root); root?.querySelectorAll?.('img').forEach(prepare); }
+    show(img);
+  }
+  function scan(root){if(root?.tagName==='IMG')setup(root);root?.querySelectorAll?.('img').forEach(setup);}
+  function reposition(){for(const [img,label] of labels)position(img,label);}
   scan(document);
-  const mo=new MutationObserver(records=>{
-    for(const rec of records){
-      if(rec.type==='childList') rec.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});
-      if(rec.type==='attributes' && rec.attributeName==='src' && rec.target.tagName==='IMG' && !guard.has(rec.target)){
-        const img=rec.target;
-        if(img.getAttribute('src')) prepare(img);
-      }
+  const mo=new MutationObserver(records=>records.forEach(rec=>{
+    if(rec.type==='childList')rec.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});
+    if(rec.type==='attributes'){
+      if(rec.target.classList?.contains('image-loading-label'))return;
+      if(rec.target.tagName==='IMG'&&rec.attributeName==='src')show(rec.target);
+      else reposition();
     }
-  });
-  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-  window.addEventListener('scroll',()=>{document.querySelectorAll('img[data-viewport-src]').forEach(img=>{if(isInViewport(img))activate(img);});},{passive:true});
-  window.addEventListener('resize',()=>{document.querySelectorAll('img[data-viewport-src]').forEach(img=>{if(isInViewport(img))activate(img);});},{passive:true});
-  const visibilityObserver = new MutationObserver(records=>{
-    for(const rec of records){
-      if(rec.type==='attributes' && (rec.attributeName==='style' || rec.attributeName==='class')){
-        const root=rec.target;
-        if(root && root.querySelectorAll) root.querySelectorAll('img[data-viewport-src]').forEach(img=>{
-          const r=img.getBoundingClientRect();
-          if(r.width>0 && r.height>0 && r.bottom>0 && r.right>0 && r.top<innerHeight && r.left<innerWidth) activate(img);
-        });
-      }
-    }
-  });
-  visibilityObserver.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});
-  window.__FISH_IMAGE_FALLBACK_COUNT__=Object.keys(fallbackMap).length;
-  window.__FISH_IMAGE_FALLBACK_MISSING__=["https://i.ibb.co/0RVYbV9P/logodemo.png", "https://i.ibb.co/4wZf2rsX/tanque-vacio.png", "https://i.ibb.co/bjwxwqPJ/letter.png", "https://i.ibb.co/N2SXCVv4/shop.png", "https://i.ibb.co/rGTdf4Jr/test.png", "https://i.ibb.co/3Yrc3FYD/test2.png", "https://i.ibb.co/qLx9Byqc/map.png", "https://i.ibb.co/5g0Qq0J5/shopbob.png"];
+  }));
+  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style','class']});
+  window.addEventListener('scroll',reposition,{passive:true});window.addEventListener('resize',reposition,{passive:true});
 })();
 </script>
 
