@@ -886,6 +886,12 @@
     .level-progress{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:4px}.level-progress>i{display:block;height:100%;background:#2563eb}
   </style>
 <link rel="preconnect" href="https://i.ibb.co" crossorigin><link rel="dns-prefetch" href="//i.ibb.co">
+<style id="tf-mobile-menu-lift">
+  /* Solo celular: sube 30px el logo y los 5 botones principales */
+  @media (max-width:768px), (max-height:500px) and (pointer:coarse) {
+    #main-menu-container .title-box, #main-menu-container .center-menu { position:relative; top:-30px; }
+  }
+</style>
 </head>
 <body>
 
@@ -9525,26 +9531,26 @@
     const TRACKS = [
       {
         id: 'calm-reef',
-        name: 'Calm Reef',
-        subtitle: 'Erik Satie · Gymnopédie No. 1',
+        name: 'Gymnopédie No. 1',
+        subtitle: 'Erik Satie',
         url: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg'
       },
       {
         id: 'moonlit-tide',
-        name: 'Moonlit Tide',
-        subtitle: 'Claude Debussy · Clair de Lune',
+        name: 'Clair de Lune',
+        subtitle: 'Claude Debussy',
         url: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg'
       },
       {
         id: 'sunset-drift',
-        name: 'Sunset Drift',
-        subtitle: 'Erik Satie · Gnossienne No. 1',
+        name: 'Gnossienne No. 1',
+        subtitle: 'Erik Satie',
         url: 'https://upload.wikimedia.org/wikipedia/commons/9/91/Satie_-_Gnossienne_1.ogg'
       },
       {
         id: 'morning-mood',
-        name: 'Morning Mood',
-        subtitle: 'Edvard Grieg · Peer Gynt',
+        name: 'Morning Mood (Peer Gynt)',
+        subtitle: 'Edvard Grieg',
         url: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Musopen_-_Morning.ogg'
       },
       {
@@ -9556,43 +9562,43 @@
       {
         id: 'open-oceans',
         name: 'Open Oceans',
-        subtitle: 'John Bartmann · CC0',
+        subtitle: 'John Bartmann',
         url: 'https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/5qPmyV9Yvk2haOSNlrcw38IHx4txDci3tUAJxJZD.mp3'
       },
       {
         id: 'endless-seascape',
         name: 'Endless Seascape',
-        subtitle: 'John Bartmann · CC0',
+        subtitle: 'John Bartmann',
         url: 'https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/KnBfOg0q4qdrlovrdZ6joJRF8nM5SvqvuC2dMin8.mp3'
       },
       {
         id: 'moonlight-sonata',
         name: 'Moonlight Sonata',
-        subtitle: 'Ludwig van Beethoven · Public Domain',
+        subtitle: 'Ludwig van Beethoven',
         url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Moonlight_Sonata.ogg'
       },
       {
         id: 'chopin-nocturne-55-1',
-        name: 'Quiet Nocturne',
-        subtitle: 'Frédéric Chopin · CC0',
+        name: 'Nocturne Op. 55 No. 1',
+        subtitle: 'Frédéric Chopin',
         url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Chopin_-_Nocturne-op-55-no-1.ogg'
       },
       {
         id: 'chopin-nocturne-55-2',
-        name: 'Evening Nocturne',
-        subtitle: 'Frédéric Chopin · CC0',
+        name: 'Nocturne Op. 55 No. 2',
+        subtitle: 'Frédéric Chopin',
         url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Chopin_-_Nocturne-op-55-no-2.ogg'
       },
       {
         id: 'chopin-posth',
-        name: 'E Minor Nocturne',
-        subtitle: 'Frédéric Chopin · CC0',
+        name: 'Nocturne in E Minor, Op. 72 No. 1',
+        subtitle: 'Frédéric Chopin',
         url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Chopin_-_Nocturne_Op._posth._72_no._1.ogg'
       },
       {
         id: 'chopin-nocturne-37',
-        name: 'Nocturne in G Minor',
-        subtitle: 'Frédéric Chopin · Public Domain',
+        name: 'Nocturne in G Minor, Op. 37 No. 1',
+        subtitle: 'Frédéric Chopin',
         url: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Chopin-_Nocturne_op._37_no._1.ogg'
       }
     ];
@@ -9807,7 +9813,7 @@
         row.innerHTML = `
           <span class="tf-music-track-copy">
             <span class="tf-music-track-name">${esc(track.name)}</span>
-            <span class="tf-music-track-desc">${esc(track.subtitle)}</span>
+            <span class="tf-music-track-desc">${esc(track.subtitle || 'Unknown')}</span>
           </span>
           <span class="tf-music-track-state">Play</span>
         `;
