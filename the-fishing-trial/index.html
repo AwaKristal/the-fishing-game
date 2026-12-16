@@ -354,6 +354,16 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Full-screen Trial layout: same clean Fishing Game visual language. */
+    html, body { width:100%; height:100%; min-height:100%; overflow:hidden; }
+    body { background:#fff; }
+    .trial-header { position:absolute; top:0; left:0; right:0; width:auto; margin:0; padding:10px 18px; z-index:20; background:#ffffffed; border-bottom:1px solid #dbeafe; }
+    .arena-wrap { position:absolute; inset:62px 0 0; width:100%; height:calc(100dvh - 62px); margin:0; }
+    .arena { width:100%; height:100%; min-height:0; border-radius:0; border-left:0; border-right:0; border-bottom:0; box-shadow:none; }
+    .trial-garden-panel { width:min(280px,24vw); bottom:150px; }
+    .trial-garden-shop img { width:48px; height:44px; }
+    @media(max-width:700px) { .trial-header { padding:7px 10px; } .arena-wrap { inset:54px 0 0; height:calc(100dvh - 54px); } .trial-garden-panel { width:min(220px,58vw); bottom:142px; } }
   </style>
 </head>
 <body>
@@ -389,7 +399,7 @@
       <img src="https://i.ibb.co/9kXm4Td4/icon.png" alt="The Fishing Game">
       <div><h1>The Fishing Trial</h1><span class="trial-tag">The Water Well challenge</span></div>
     </div>
-    <span class="trial-tag">Everything in this fight is temporary</span>
+    <span class="trial-tag">Everything is temporary · The Abyssal Trial Theme — The Fishing Game</span>
   </header>
 
   <main id="fight-screen" class="arena-wrap hidden">
@@ -461,9 +471,16 @@
     const PLAYER_MAX_HP = 150;
     const SESSION_KEY = "tfTrialState";
     const TRIAL_PLANT_TYPES = [
-      {id:"dandelion",name:"Dandelion",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/ZRKh3GYG/dandelion.png"},
-      {id:"sunflower",name:"Sunflower",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/mCqjspF4/sunflower.png"},
-      {id:"duckweed",name:"Duckweed",image:"https://i.ibb.co/nMgsbPcj/duckweedbaby.png",almost:"https://i.ibb.co/vxrsq080/duckweedalmost.png",mature:"https://i.ibb.co/0RgJWgPn/duckweed.png"}
+      {id:"clover",name:"Clover",seed:"https://i.ibb.co/3YNpW1n8/cloverseeds.png",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/VcQHwv7s/clover.png"},
+      {id:"carrot",name:"Carrot",seed:"https://i.ibb.co/1YLqcphp/carrotseeds.png",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/7dvMvLgN/carrot.png"},
+      {id:"sunflower",name:"Sunflower",seed:"https://i.ibb.co/PsYbg5Vg/sunflowerseeds.png",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/mCqjspF4/sunflower.png"},
+      {id:"potato",name:"Potato",seed:"https://i.ibb.co/9kn2fLf1/potatoseeds.png",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/3Y04cnW4/potatoes.png"},
+      {id:"dandelion",name:"Dandelion",seed:"https://i.ibb.co/x8skyXK2/dandelionseeds.png",image:"https://i.ibb.co/vvqsDBxQ/babyplant.png",almost:"https://i.ibb.co/fGvJdtM0/seedling.png",mature:"https://i.ibb.co/ZRKh3GYG/dandelion.png"},
+      {id:"duckweed",name:"Duckweed",seed:"https://i.ibb.co/fGHz360Q/duckweedseeds.png",image:"https://i.ibb.co/nMgsbPcj/duckweedbaby.png",almost:"https://i.ibb.co/vxrsq080/duckweedalmost.png",mature:"https://i.ibb.co/0RgJWgPn/duckweed.png"},
+      {id:"waterlily",name:"Water Lily",seed:"https://i.ibb.co/qY3nJnwc/waterlilyseeds.png",image:"https://i.ibb.co/wZPYQNYZ/waterlilybaby.png",almost:"https://i.ibb.co/M5QRvWwh/waterlilyalmost.png",mature:"https://i.ibb.co/bg02QZcB/waterlily.png"},
+      {id:"javamoss",name:"Java Moss",seed:"https://i.ibb.co/wr8MNdD8/java-moss.png",image:"https://i.ibb.co/tpsY3pZX/javamossbaby.png",almost:"https://i.ibb.co/3YFHjbZw/javamossalmost.png",mature:"https://i.ibb.co/8n3fJRBf/javamoss.png"},
+      {id:"coontail",name:"Coontail",seed:"https://i.ibb.co/kgMr3YGP/coontailseeds.png",image:"https://i.ibb.co/r2v1fhtN/coontailbaby.png",almost:"https://i.ibb.co/TxWS6CVL/coontailalmost.png",mature:"https://i.ibb.co/9mbjfvZC/coontail.png"},
+      {id:"tapegrass",name:"Tapegrass",seed:"https://i.ibb.co/DHCnFF8b/tapegrassseeds.png",image:"https://i.ibb.co/xtpCxTqv/tapegrassbaby.png",almost:"https://i.ibb.co/DDN1C3Z6/tapegrassalmost.png",mature:"https://i.ibb.co/35dhS1dL/tapegrass.png"}
     ];
     const $ = id => document.getElementById(id);
 
@@ -704,7 +721,7 @@
       if (!shop || !game) return;
       shop.classList.remove("hidden");
       shop.innerHTML = TRIAL_PLANT_TYPES.map(type =>
-        `<button type="button" onclick="buyTrialPlant('${type.id}')"><img src="${type.image}" alt=""><strong>${type.name}</strong><span>40 Trial Coins</span></button>`
+        `<button type="button" onclick="buyTrialPlant('${type.id}')"><img src="${type.seed || type.image}" alt="${type.name} Seeds"><strong>${type.name}</strong><span>40 Trial Coins</span></button>`
       ).join("");
     }
 
