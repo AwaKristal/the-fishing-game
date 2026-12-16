@@ -406,7 +406,7 @@
     <section id="arena" class="arena" aria-label="The Fishing Trial boss arena">
       <div class="arena-stats">
         <div id="stage-label" class="stat-card">Stage 1 / 4</div>
-        <div id="boss-hp-label" class="stat-card">Goldfish: 500 / 500</div>
+        <div id="boss-hp-label" class="stat-card">Goldfish: 250 / 250</div>
         
         <div id="trial-coins-label" class="stat-card">Trial Coins: 80</div>
       </div>
@@ -467,7 +467,7 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
     const MAIN_URL = "https://awakristal.github.io/the-fishing-game/";
-    const BOSS_MAX_HP = 500;
+    const BOSS_MAX_HP = 250;
     const PLAYER_MAX_HP = 150;
     const SESSION_KEY = "tfTrialState";
     const TRIAL_PLANT_TYPES = [
@@ -851,7 +851,7 @@
       } else if (stage === 3) {
         spawnBubble(2);
         if (Math.random() < 0.38) spawnApproachingGoldfish();
-        hazardTimers.push(setTimeout(scheduleHazards, 1150));
+        hazardTimers.push(setTimeout(scheduleHazards, 1700));
       } else {
         spawnMechaShark();
         hazardTimers.push(setTimeout(scheduleHazards, 3300));
@@ -875,7 +875,7 @@
         resolved = true;
         bubble.remove();
         if (!isBomb) damagePlayer(8, "A bubble burst before you popped it. You lost 8 health.");
-      }, stage === 1 ? 2600 : 1900);
+      }, stage === 1 ? 2600 : stageNow() === 3 ? 2900 : 1900);
 
       bubble.addEventListener("click", () => {
         if (resolved || ended) return;
@@ -909,7 +909,7 @@
       let x = -175;
       const move = setInterval(() => {
         if (ended || resolved) { clearInterval(move); return; }
-        x += 4.5;
+        x += (arena.clientWidth + 195) / 200;
         fish.style.left = x + "px";
         if (x > arena.clientWidth + 20) {
           resolved = true;
@@ -925,7 +925,7 @@
         clearInterval(move);
         fish.remove();
         damagePlayer(100, "You did not repel the Goldfish in time. You lost 100 health.");
-      }, 3600);
+      }, 6100);
 
       fish.addEventListener("click", () => {
         if (resolved || ended) return;
