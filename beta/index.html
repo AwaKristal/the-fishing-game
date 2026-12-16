@@ -784,8 +784,9 @@
 
     #toast-container {
       position: fixed;
-      top: 16px; right: 20px; bottom: auto;
-      z-index: 4000;
+      bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; right: auto;
+      transform: translateX(-50%);
+      z-index: 30050;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -843,7 +844,7 @@
       .user-profile-badge img { width: 30px; height: 30px; }
       .user-profile-badge span { overflow: hidden; text-overflow: ellipsis; }
       .backpack-badge-inline { width: 32px; height:32px; object-fit:contain; }
-      #garden-open-btn,#garden-open-btn img{width:32px;height:32px;min-width:32px;flex-basis:32px}
+      #garden-open-btn,#garden-open-btn img{width:76px;height:76px;min-width:76px;flex-basis:76px}
       #btn-friends, #btn-logout { max-width: 60px; padding: 6px !important; font-size: .7rem !important; }
       .modal-card { padding: 14px; max-height: 88vh; }
       .backpack-on-map { bottom: 125px; right: 15px; width: 48px; }
@@ -879,7 +880,7 @@
       .user-profile-badge span { max-width: 25vw; }
       .modal-overlay { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
       .modal-card { width: 100%; max-height: 86dvh; overflow-y: auto; }
-      #toast-container { right: 10px; top: max(10px, env(safe-area-inset-top)); bottom: auto; max-width: calc(100vw - 20px); }
+      #toast-container { left: 50%; right: auto; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 20px); z-index: 30050; }
     }
 
     #leaderboard-list .leaderboard-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#1e293b}
@@ -997,6 +998,9 @@
       <button id="clippy-workshop-open" class="img-btn" onclick="clippyWorkshopClick()" title="Clippy's Workshop" aria-label="Open Clippy's Workshop" style="display:inline-flex !important;visibility:visible !important;position:relative;z-index:101;width:76px;height:76px;min-width:76px;padding:0;margin:0 0 4px 0;border:0;background:transparent;align-items:center;justify-content:center;">
         <img src="https://i.ibb.co/PvDysD12/workshop.png" alt="Workshop" style="display:block;width:76px;height:76px;max-width:none;object-fit:contain;">
       </button>
+      <button id="garden-open-btn" type="button" onclick="openGarden()" title="Open Garden" aria-label="Open Garden" style="display:none;width:76px;height:76px;min-width:76px;padding:0;margin:0 0 4px 8px;border:0;background:transparent;align-items:center;justify-content:center;">
+        <img src="https://i.ibb.co/0yMWPH0j/gardenbutton.png" alt="Garden" style="display:block;width:76px;height:76px;object-fit:contain;">
+      </button>
     </div>
     <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;">
       <div id="user-badge" class="user-profile-badge" onclick="openMyProfileModal()">
@@ -1004,7 +1008,6 @@
         <span id="user-display-name">Username</span>
       </div>
       <img id="backpack-badge-inline" src="https://i.ibb.co/Y4cZCH0p/backpack.png" alt="Backpack" class="backpack-badge-inline" onclick="openModal('modal-backpack')" title="Open Backpack">
-      <button id="garden-open-btn" type="button" onclick="openGarden()" title="Open Garden" aria-label="Open Garden" style="display:none"><img src="https://i.ibb.co/0yMWPH0j/gardenbutton.png" alt="Garden"></button>
     </div>
     <div style="display: flex; gap: 6px; margin-top: 4px;">
       <div id="account-container">
@@ -1850,7 +1853,6 @@
           <select id="achievements-limited-category" onchange="switchLimitedAchievementCategory(this.value)" style="padding:8px;font-weight:bold;max-width:65%;" autocomplete="off">
             <option value="thanksgiving-2026">Thanksgiving 2026</option>
             <option value="christmas-2026">Christmas 2026</option>
-            <option value="new-year-2027">New Year 2027</option>
           </select>
         </div>
         <div id="achievements-limited-categories">
@@ -1882,12 +1884,6 @@
                 <div><h4>Season ended</h4><p>Ready for Season 2?</p><span>Complete the Advent Calendar.</span></div>
                 <div id="ach-season-ended-status" class="christmas-achievement-status">Locked</div>
               </div>
-            </div>
-          </div>
-          <div data-limited-achievement-category="new-year-2027" style="display:none;">
-            <div id="ach-wait-firework-starfish" class="christmas-achievement">
-              <div><h4>Wait, is that a firework or a starfish?</h4><p>Or maybe both.</p><span>Claim the New Year 2027 reward</span></div>
-              <div id="ach-wait-firework-starfish-status" class="christmas-achievement-status">Locked</div>
             </div>
           </div>
         </div>
@@ -2179,7 +2175,8 @@
       Common: ['#27ae60', '#fff'], Rare: ['#3498db', '#fff'], Epic: ['#9b59b6', '#fff'],
       Legendary: ['#e67e22', '#fff'], Mythic: ['#e74c3c', '#fff'], Divine: ['#f1c40f', '#3b2f00'],
       Legacy: ['#7f8c8d', '#fff'], Secret: ['#111827', '#fff'],
-      'Christmas 2026': ['#27ae60', '#fff'], 'New Year 2027': ['#0f766e', '#fff']
+      'Christmas 2026': ['#27ae60', '#fff'], 'New Year 2027': ['#0f766e', '#fff'],
+      'Mecha Shark': ['#0f766e', '#fff']
     });
     function getCookedFilter(pct) {
       const p = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -2270,6 +2267,8 @@
     let isViewingMyAquarium = false;
     let selectedShelfIndex = 0;
     let currentAquariumRoomIndex = 0;
+    var roomKey = 'room_0';
+    window.roomKey = roomKey;
     let totalAquariumRoomsOwned = 1;
     let activeFishAnimations = [];
     let currentIndexFish = 0;
@@ -3906,7 +3905,7 @@
       select.innerHTML = '';
 
       if (isLimitedMode) {
-        ['Legacy', 'Secret', 'Christmas 2026', 'New Year 2027'].forEach(rarity => {
+        ['Legacy', 'Secret', 'Christmas 2026', 'New Year 2027', 'Mecha Shark'].forEach(rarity => {
           const opt = document.createElement('option');
           opt.value = rarity;
           opt.innerText = rarity;
@@ -4058,15 +4057,6 @@
         if (doc.exists) {
           const data = doc.data();
           let achievements = data.achievements || {};
-          const newYearClaimed = data.newYear2027TankClaimed === true || Number(data.mini2027TanksCount || 0) > 0;
-          const newYearCard = document.getElementById('ach-wait-firework-starfish');
-          const newYearStatus = document.getElementById('ach-wait-firework-starfish-status');
-          if (newYearCard && newYearStatus) {
-            newYearCard.style.opacity = newYearClaimed ? '1' : '.5';
-            newYearCard.style.borderColor = newYearClaimed ? '#2ecc71' : '#cbd5e1';
-            newYearStatus.textContent = newYearClaimed ? 'Completed' : 'Locked';
-            newYearStatus.style.color = newYearClaimed ? '#16a34a' : '#e74c3c';
-          }
           let updated = false;
           const kingStatus=document.getElementById('ach-king-of-the-hill-status'); if(kingStatus){kingStatus.textContent=achievements.kingOfTheHill?'Unlocked':'Locked';kingStatus.style.color=achievements.kingOfTheHill?'#16a34a':'#e74c3c';document.getElementById('ach-king-of-the-hill').style.opacity=achievements.kingOfTheHill?'1':'.5';}
 
@@ -4119,15 +4109,6 @@
         if (doc.exists) {
           const data = doc.data();
           let achievements = data.achievements || {};
-          const newYearClaimed = data.newYear2027TankClaimed === true || Number(data.mini2027TanksCount || 0) > 0;
-          const newYearCard = document.getElementById('ach-wait-firework-starfish');
-          const newYearStatus = document.getElementById('ach-wait-firework-starfish-status');
-          if (newYearCard && newYearStatus) {
-            newYearCard.style.opacity = newYearClaimed ? '1' : '.5';
-            newYearCard.style.borderColor = newYearClaimed ? '#2ecc71' : '#cbd5e1';
-            newYearStatus.textContent = newYearClaimed ? 'Completed' : 'Locked';
-            newYearStatus.style.color = newYearClaimed ? '#16a34a' : '#e74c3c';
-          }
           if (adventAchievementChanges(data).unlocked.length) {
             const result = await reconcileAdventAchievements(ref);
             if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
@@ -4696,18 +4677,22 @@
           viewingTargetUid = user.uid;
           totalAquariumRoomsOwned = data.aquariumRoomsOwned || 1;
           currentAquariumRoomIndex = 0;
+          roomKey = 'room_0';
+          window.roomKey = roomKey;
           
           let tanksMap = data.aquariumTanksMap || {};
           renderAquarium(data.username || "My", data.fishes || [], tanksMap, data.aquariumCosmeticsMap || {}, data.aquariumTankTypesMap || {});
         }
       } catch (err) {
-        console.error("Error loading aquarium:", err);
-        showToast("Error loading aquarium: " + (err && err.message ? err.message : "Unknown error"));
+        console.error('Error loading aquarium:', err);
+        showToast("Error loading aquarium: " + (err && err.message ? err.message : String(err)));
       }
     }
 
     function openOtherAquarium() {
       isViewingMyAquarium = false;
+      roomKey = `room_${currentAquariumRoomIndex}`;
+      window.roomKey = roomKey;
       let tanksMap = viewingTargetTanksMap || {};
       renderAquarium(viewingTargetUsername, viewingTargetFishes, tanksMap, viewingTargetCosmeticsMap || {}, viewingTargetTankTypesMap || {});
     }
@@ -4725,6 +4710,8 @@
       } else if (currentAquariumRoomIndex >= maxRooms) {
         currentAquariumRoomIndex = 0;
       }
+      roomKey = `room_${currentAquariumRoomIndex}`;
+      window.roomKey = roomKey;
 
       const user = auth.currentUser;
       if (isViewingMyAquarium && user) {
@@ -6184,6 +6171,8 @@
         if (pearlsEl) pearlsEl.innerText = '0';
       }
       currentAquariumRoomIndex = 0;
+      roomKey = 'room_0';
+      window.roomKey = roomKey;
       
       document.getElementById('view-profile-name').innerText = username;
       document.getElementById('view-profile-bio').innerText = bio;
@@ -7242,8 +7231,8 @@
       .rebuild-item img{width:58px;height:58px;object-fit:contain}
       .rebuild-btn{border:0;border-radius:8px;padding:9px 13px;background:#258b58;color:#fff;font-weight:700;cursor:pointer;margin:3px}
       .rebuild-btn.alt{background:#2563a6}.rebuild-btn.red{background:#c0392b}
-      .backpack-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-      .backpack-actions-grid .rebuild-btn{min-height:44px;margin:0;padding:8px 6px}
+      .backpack-actions-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+      .backpack-actions-grid .rebuild-btn{min-height:46px;margin:0;padding:9px 8px;white-space:normal}
       @media(max-width:480px){.backpack-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       .rebuild-field{width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5e1;border-radius:7px;margin:4px 0 10px}
       .creature-sand{animation:creatureSand 5s ease-in-out infinite alternate}
@@ -7399,7 +7388,7 @@
     const backpack = document.querySelector('#modal-backpack .modal-card');
     if (backpack && !document.getElementById('rebuild-backpack-actions')) {
       const box = document.createElement('div'); box.id='rebuild-backpack-actions'; box.style.cssText='margin:10px 0;padding:10px;background:#eef6ff;border-radius:9px';
-      box.innerHTML = `<div class="backpack-actions-grid"><button type="button" class="rebuild-btn alt" onclick="openCosmeticsInventory()">Cosmetics</button><button type="button" class="rebuild-btn alt" onclick="openTanksInventory()">Tanks</button><button type="button" class="rebuild-btn alt" onclick="openFishFoodsInventory()">Fish Foods</button><button type="button" class="rebuild-btn alt" onclick="openBaitSelector()">Baits</button></div>`;
+      box.innerHTML = `<div class="backpack-actions-grid"><button type="button" class="rebuild-btn alt" onclick="openCosmeticsInventory()">Cosmetics</button><button type="button" class="rebuild-btn alt" onclick="openTanksInventory()">Tanks</button><button type="button" class="rebuild-btn alt" onclick="openFishFoodsInventory()">Fish Foods</button><button type="button" class="rebuild-btn alt" onclick="openBaitSelector()">Baits</button><button type="button" class="rebuild-btn alt" onclick="openPlantsInventory()">Plants</button></div>`;
       document.getElementById('backpack-stats').after(box);
     }
     const cosmeticSuggestions=document.getElementById('adminCosmeticTypes');
@@ -7434,7 +7423,7 @@
     {id:'miniTank',name:'Mini Tank',price:500,img:'https://i.ibb.co/s9J98fJc/tanque-mini.png',buy:async r=>r.update({miniTanksCount:firebase.firestore.FieldValue.increment(1)})},
     {id:'worm',name:'Worm Bait',price:250,img:'https://i.ibb.co/Qv8Y8LQz/worm-bait.png',buy:async r=>r.update({wormBaitsCount:firebase.firestore.FieldValue.increment(1)})},
     {id:'room',name:'Aquarium Room',price:2000,img:'https://i.ibb.co/jZGPF1pC/add.png',buy:async r=>r.update({aquariumRoomsOwned:firebase.firestore.FieldValue.increment(1)})},
-    {id:'gardenRoom',name:'New Garden Room',price:2000,img:'https://i.ibb.co/jZGPF1pC/add.png'},
+    {id:'gardenRoom',name:'Garden Room',price:2000,img:'https://i.ibb.co/jZGPF1pC/add.png',buy:async r=>r.update({gardenRoomsOwned:firebase.firestore.FieldValue.increment(1)})},
     {id:'grill',name:'Grill',price:2500,img:IMG.grill,buy:async (r,d)=>{if(d.grillOwned)throw Error('You already own a Grill.');r.update({grillOwned:true})}},
     {id:'sandcastle',name:'Sandcastle',price:500,img:IMG.sandcastle,buy:async r=>r.update({})},
     {id:'verity',name:'Verity',price:350,img:IMG.verity,buy:async r=>r.update({})},
@@ -9771,13 +9760,13 @@
       {
         id: 'underwater-theme',
         name: 'Underwater Theme',
-        subtitle: 'Spring Spring',
+        subtitle: 'Spring Spring · CC0 (OpenGameArt)',
         url: 'https://opengameart.org/sites/default/files/underwater%20theme%202nd%20variation%20%28my%20preferred%29_1.ogg'
       },
       {
         id: 'underwater-ambient-pad',
         name: 'Underwater Ambient Pad',
-        subtitle: 'isaiah658',
+        subtitle: 'isaiah658 · CC0 (OpenGameArt)',
         url: 'https://opengameart.org/sites/default/files/Underwater-Ambient-Pad-isaiah658_0.ogg'
       }
     ];
@@ -12141,7 +12130,7 @@
     {id:'sunflower',name:'Sunflower Seeds',kind:'land',price:35,seed:'https://i.ibb.co/PsYbg5Vg/sunflowerseeds.png',stages:['https://i.ibb.co/vvqsDBxQ/babyplant.png','https://i.ibb.co/fGvJdtM0/seedling.png','https://i.ibb.co/mCqjspF4/sunflower.png']},
     {id:'potato',name:'Potato Seeds',kind:'land',price:30,seed:'https://i.ibb.co/9kn2fLf1/potatoseeds.png',stages:['https://i.ibb.co/vvqsDBxQ/babyplant.png','https://i.ibb.co/fGvJdtM0/seedling.png','https://i.ibb.co/3Y04cnW4/potatoes.png']},
     {id:'dandelion',name:'Dandelion Seeds',kind:'land',price:28,seed:'https://i.ibb.co/x8skyXK2/dandelionseeds.png',stages:['https://i.ibb.co/vvqsDBxQ/babyplant.png','https://i.ibb.co/fGvJdtM0/seedling.png','https://i.ibb.co/ZRKh3GYG/dandelion.png']},
-    {id:'clover',name:'Clover Seeds',kind:'land',price:25,seed:'https://i.ibb.co/3YNpW1n8/cloverseeds.png',stages:['https://i.ibb.co/vvqsDBxQ/babyplant.png','https://i.ibb.co/fGvJdtM0/seedling.png','https://i.ibb.co/VcQHwv7s/clover.png']},
+    {id:'clover',name:'Clover Seeds',kind:'land',price:25,seed:'https://i.ibb.co/VcQHwv7s/clover.png',stages:['https://i.ibb.co/vvqsDBxQ/babyplant.png','https://i.ibb.co/fGvJdtM0/seedling.png','https://i.ibb.co/VcQHwv7s/clover.png']},
     {id:'duckweed',name:'Duckweed Seeds',kind:'water',price:25,seed:'https://i.ibb.co/fGHz360Q/duckweedseeds.png',stages:['https://i.ibb.co/nMgsbPcj/duckweedbaby.png','https://i.ibb.co/vxrsq080/duckweedalmost.png','https://i.ibb.co/0RgJWgPn/duckweed.png']},
     {id:'waterlily',name:'Water Lily Seeds',kind:'water',price:40,seed:'https://i.ibb.co/qY3nJnwc/waterlilyseeds.png',stages:['https://i.ibb.co/wZPYQNYZ/waterlilybaby.png','https://i.ibb.co/M5QRvWwh/waterlilyalmost.png','https://i.ibb.co/bg02QZcB/waterlily.png']},
     {id:'javamoss',name:'Java Moss Seeds',kind:'water',price:30,seed:'https://i.ibb.co/wr8MNdD8/java-moss.png',stages:['https://i.ibb.co/tpsY3pZX/javamossbaby.png','https://i.ibb.co/3YFHjbZw/javamossalmost.png','https://i.ibb.co/8n3fJRBf/javamoss.png']},
@@ -12149,275 +12138,64 @@
     {id:'tapegrass',name:'Tapegrass Seeds',kind:'water',price:32,seed:'https://i.ibb.co/DHCnFF8b/tapegrassseeds.png',stages:['https://i.ibb.co/xtpCxTqv/tapegrassbaby.png','https://i.ibb.co/DDN1C3Z6/tapegrassalmost.png','https://i.ibb.co/35dhS1dL/tapegrass.png']}
   ];
   window.GARDEN_SEED_TYPES = SEEDS.map(({id,name,kind}) => ({id,name,kind}));
-  let gardenData={seeds:{},plants:[],orders:[],sellSelection:[]}, seedTab='land', sellMode=false, selectedWellBox=null, gardenNow=Date.now(), gardenGrowthTimer=null, gardenRoomIndex=0;
+  let gardenData={seeds:{},plants:[],orders:[],roomsOwned:1,sellSelection:[]}, seedTab='land', sellMode=false, selectedWellBox=null, gardenNow=Date.now(), gardenRoomIndex=0;
   const ref=()=>{if(!auth.currentUser)throw Error('You must be logged in.');return db.collection('jugadores').doc(auth.currentUser.uid);};
-  const toast=m=>{
-    if(typeof window.showToast==='function'){window.showToast(m);return;}
-    let box=document.getElementById('garden-toast-container');
-    if(!box){box=document.createElement('div');box.id='garden-toast-container';box.style.cssText='position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:30000;display:flex;flex-direction:column;gap:8px;width:min(420px,92vw);pointer-events:none';document.body.appendChild(box);}
-    const item=document.createElement('div');item.textContent=String(m);item.style.cssText='background:#fff;color:#1e3a8a;border:2px solid #2563eb;border-radius:10px;padding:11px 15px;box-shadow:0 8px 25px #0003;font-weight:800;text-align:center;animation:fadeIn .2s ease';box.appendChild(item);setTimeout(()=>item.remove(),3600);
-  };
+  const toast=m=>{if(window.showToast)showToast(m);else alert(m);};
   const style=document.createElement('style');style.textContent=`
     #garden-open-btn{display:none;width:38px;height:38px;min-width:38px;flex:0 0 38px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;vertical-align:middle;align-items:center;justify-content:center}
     #garden-open-btn img{display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-    body:not(.is-playing) #garden-open-btn{display:inline-flex}
+    body:not(.is-playing) #garden-open-btn{display:inline-flex;width:76px;height:76px;min-width:76px;flex:0 0 76px}
     body.is-playing #garden-open-btn{display:none!important}
     #garden-modal,#garden-laptop-modal,#garden-well-modal,#garden-order-modal{display:none;position:fixed;inset:0;z-index:15000;background:#0f172acc;align-items:center;justify-content:center;padding:12px}
-    .garden-panel{width:min(760px,96vw);max-height:92dvh;overflow:auto;background:#fff;border:2px solid #86b87b;border-radius:18px;padding:14px;box-shadow:0 16px 50px #0005;position:relative;color:#1f2937}
-    .garden-room-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px auto 10px;color:#1e3a8a}.garden-room-nav button{padding:5px 11px}.garden-scene{height:min(39vh,330px);min-height:250px;width:min(650px,100%);max-width:650px;margin:0 auto 56px;border-radius:14px;overflow:hidden;background:url('${GARDEN_BG}') center/100% 100% no-repeat;position:relative;border:2px solid #8bbd7a}
-    .garden-land,.garden-water{position:absolute;left:6%;width:88%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:5px;align-items:center}
-    .garden-land{top:38%;height:21%;}.garden-water{bottom:2%;height:29%;}
-    .garden-plot{border:1px dashed #ffffffaa;background:#ffffff24;border-radius:10px;min-width:0;min-height:58px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
-    .garden-plot.selected{outline:3px solid #facc15}.garden-plot img{max-width:95%;max-height:95%;object-fit:contain;filter:drop-shadow(0 3px 3px #0004)}
+    .garden-panel{width:min(900px,97vw);max-height:92dvh;overflow:auto;background:#fff;border:2px solid #86b87b;border-radius:18px;padding:14px;box-shadow:0 16px 50px #0005;position:relative;color:#1f2937}
+    .garden-scene{height:min(65vh,560px);min-height:350px;border-radius:14px;overflow:hidden;background:url('${GARDEN_BG}') center/cover;position:relative;border:2px solid #8bbd7a}
+    .garden-land,.garden-water{position:absolute;left:5%;width:90%;height:40%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;align-items:center}
+    .garden-land{top:3%;}.garden-water{bottom:3%;}
+    .garden-plot{border:1px dashed #ffffffaa;background:#ffffff30;border-radius:10px;min-width:0;min-height:75px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+    .garden-plot img{max-width:95%;max-height:95%;object-fit:contain;filter:drop-shadow(0 3px 3px #0004)}
     .garden-plot small{position:absolute;bottom:2px;left:2px;right:2px;color:white;text-shadow:0 1px 3px #000;font-size:10px;text-align:center}
-    .garden-laptop-btn,.garden-well-btn{position:fixed;bottom:18px;width:62px;height:62px;border:0;background:transparent;z-index:15001;cursor:pointer}.garden-laptop-btn{left:18px}.garden-well-btn{right:18px}.garden-laptop-btn,.garden-well-btn{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;appearance:none!important;border-radius:0!important}.garden-laptop-btn img,.garden-well-btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
-    .garden-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.garden-tabs button{flex:1}.garden-tabs button.active{background:#1e3a8a}.garden-cart-panel{display:grid;gap:7px;padding:10px;margin:10px 0 14px;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px}.garden-cart-title{display:flex;align-items:center;gap:8px;color:#1e3a8a}.garden-cart-title img{width:36px;height:36px;object-fit:contain}.garden-cart-line{display:flex;align-items:center;gap:7px;background:#fff;padding:5px;border-radius:8px}.garden-cart-line img{width:34px;height:34px;object-fit:contain}.garden-cart-line span{flex:1}.garden-cart-line button{padding:4px 9px}.garden-cart-total{font-weight:900;color:#1e3a8a}.garden-cart-clear{background:#64748b!important}.garden-cart-empty{margin:0;color:#64748b}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.garden-item{border:1px solid #cbd5e1;border-radius:12px;padding:9px;text-align:center;background:#f8fafc}.garden-item img{width:74px;height:74px;object-fit:contain}.garden-item button,.garden-panel button{border:0;border-radius:8px;background:#2563eb;color:white;font-weight:800;padding:8px 11px;cursor:pointer}.garden-close{position:sticky;top:0;float:right;background:#dc2626!important;z-index:2}
-    .garden-well-scene{position:relative;width:min(700px,90vw);margin:8px auto 0}.garden-well-scene>img{width:100%;display:block;cursor:pointer}.garden-well-scene:after{content:'';position:absolute;left:32%;top:13%;width:36%;height:7%;background:#fff;pointer-events:none}.garden-portal{position:absolute;width:76%;height:76%;left:12%;top:12%;object-fit:contain;transform:translateZ(0);cursor:pointer;filter:drop-shadow(0 0 20px #6ee7ff);animation:portalPulse 1.7s ease-in-out infinite alternate}.garden-well-actions,.garden-portal-confirm{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:max-content;max-width:94%;padding:10px 12px;background:#ffffffed;border:1px solid #bfdbfe;border-radius:12px;box-shadow:0 8px 25px #0003;color:#1e3a8a;z-index:5;text-align:center}.garden-well-actions strong,.garden-portal-confirm strong{width:100%}.garden-well-actions button,.garden-portal-confirm button{padding:7px 11px}.garden-portal-confirm .secondary{background:#64748b}@keyframes portalPulse{to{transform:scale(1.07);filter:drop-shadow(0 0 25px #a5f3fc)}}
-    @media(max-width:600px){.garden-scene{height:min(38vh,300px);min-height:225px;margin-bottom:54px}.garden-land,.garden-water{left:3%;width:94%;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px}.garden-land{top:40%;height:18%}.garden-water{bottom:2%;height:28%}.garden-plot{min-height:38px}.garden-plot small{font-size:8px}.garden-laptop-btn,.garden-well-btn{width:48px;height:48px;bottom:10px}.garden-well-actions,.garden-portal-confirm{font-size:12px;bottom:2%;padding:7px}}
+    .garden-laptop-btn,.garden-well-btn{position:fixed;bottom:18px;width:108px;height:108px;border:0;background:transparent;z-index:15001;cursor:pointer}.garden-laptop-btn{left:18px}.garden-well-btn{right:18px}.garden-laptop-btn img,.garden-well-btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
+    .garden-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.garden-item{border:1px solid #cbd5e1;border-radius:12px;padding:9px;text-align:center;background:#f8fafc}.garden-item img{width:74px;height:74px;object-fit:contain}.garden-item button,.garden-panel button{border:0;border-radius:8px;background:#2563eb;color:white;font-weight:800;padding:8px 11px;cursor:pointer}.garden-close{position:sticky;top:0;float:right;background:#dc2626!important;z-index:2}
+    .garden-well-scene{position:relative;width:min(620px,90vw);margin:auto}.garden-well-scene>img{width:100%;display:block}.garden-portal{position:absolute;width:28%;left:36%;top:20%;cursor:pointer;filter:drop-shadow(0 0 15px #6ee7ff);animation:portalPulse 1.7s ease-in-out infinite alternate}@keyframes portalPulse{to{transform:scale(1.07);filter:drop-shadow(0 0 25px #a5f3fc)}}
+    @media(max-width:600px){.garden-land,.garden-water{left:2%;width:96%;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px}.garden-plot{min-height:50px}.garden-laptop-btn,.garden-well-btn{width:88px;height:88px;bottom:10px}}
   `;document.head.appendChild(style);
-  function ensureBackpackPlantsTab(){
-    const fishList=$('backpack-fish-list');
-    if(!fishList||!fishList.parentElement)return;
-    const fishCard=fishList.parentElement;
-    let tabs=$('backpack-inventory-tabs');
-    if(!tabs){
-      tabs=document.createElement('div');tabs.id='backpack-inventory-tabs';tabs.className='garden-tabs';
-      tabs.innerHTML='<button id="backpack-fish-tab" onclick="switchBackpackInventoryTab(\'fish\')">Fish</button><button id="backpack-plants-tab" onclick="switchBackpackInventoryTab(\'plants\')">Plants</button>';
-      fishCard.parentElement.insertBefore(tabs,fishCard);
-      const plantsCard=document.createElement('div');plantsCard.id='backpack-plants-card';plantsCard.style.cssText='display:none;background:#f8fafc;padding:12px;border:1px solid #cbd5e1;border-radius:8px';
-      plantsCard.innerHTML='<h3 style="margin:0 0 8px;color:#16a34a">Plants</h3><div id="backpack-plants-content" class="garden-grid"></div>';
-      fishCard.parentElement.insertBefore(plantsCard,fishCard.nextSibling);
-    }
-  }
-  window.switchBackpackInventoryTab=async tab=>{
-    ensureBackpackPlantsTab();
-    const fishCard=$('backpack-fish-list')?.parentElement,plantsCard=$('backpack-plants-card');
-    if(fishCard)fishCard.style.display=tab==='fish'?'block':'none';
-    if(plantsCard)plantsCard.style.display=tab==='plants'?'block':'none';
-    $('backpack-fish-tab')?.classList.toggle('active',tab==='fish');
-    $('backpack-plants-tab')?.classList.toggle('active',tab==='plants');
-    if(tab==='plants')await renderBackpackPlants();
-  };
-  async function renderBackpackPlants(){
-    await loadGarden();
-    const el=$('backpack-plants-content');if(!el)return;
-    const seedCards=SEEDS.filter(x=>Number(gardenData.seeds[x.id]||0)>0).map(x=>`<div class="garden-item"><img src="${x.seed}" alt="${x.name}"><strong>${x.name}</strong><p>Seeds × ${Number(gardenData.seeds[x.id]||0)}</p></div>`);
-    const plantCards=gardenData.plants.map(p=>{
-      const def=SEEDS.find(x=>x.id===p.seedId);const stage=plantStage(p,p.kind);
-      const stageName=stage===0?'Baby':stage===1?(p.kind==='land'?'Seedling':'Almost'):'Mature';
-      const base=(def?.name||p.seedId).replace(' Seeds','');
-      return `<div class="garden-item"><img src="${def?.stages[stage]||''}" alt="${base} ${stageName}"><strong>${base} ${stageName}</strong><p>${p.kind==='land'?'Land':'Water'} Plant</p></div>`;
-    });
-    el.innerHTML=[...seedCards,...plantCards].join('')||'<p>You do not have any seeds or plants yet.</p>';
-  }
-  window.openPlantsInventory=async()=>{
-    if(typeof window.openModal==='function')window.openModal('modal-backpack');
-    await window.switchBackpackInventoryTab('plants');
-  };
   function addUI(){
-    ensureBackpackPlantsTab();
     const gardenButton=$('garden-open-btn');if(gardenButton)gardenButton.onclick=openGarden;
+    if(!$('modal-plants-inventory')){const inv=document.createElement('div');inv.id='modal-plants-inventory';inv.className='modal-overlay';inv.innerHTML=`<div class="modal-card" style="max-width:760px;max-height:88vh;overflow:auto"><button class="modal-close" onclick="closePlantsInventory()">✖</button><h2>Plants</h2><div id="plants-inventory-content" class="rebuild-grid"></div></div>`;document.body.appendChild(inv);}
     if($('garden-modal'))return;
     const wrap=document.createElement('div');wrap.innerHTML=`
-      <div id="garden-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGarden()">Close</button><h2>My Garden</h2><div class="garden-room-nav"><button onclick="changeGardenRoom(-1)">◀</button><strong id="garden-room-label">Garden Room 1</strong><button onclick="changeGardenRoom(1)">▶</button></div><div class="garden-scene"><div class="garden-land" id="garden-land-plots"></div><div class="garden-water" id="garden-water-plots"></div></div><button class="garden-laptop-btn" onclick="openGardenLaptop()"><img src="https://i.ibb.co/hFgKvCkL/laptop.png" alt="Laptop"></button><button class="garden-well-btn" onclick="openWaterWell()"><img src="${WATER_WELL}" alt="Water Well"></button></div></div>
-      <div id="garden-laptop-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGardenLaptop()">Close</button><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:4px 0">Laptop</h2><button type="button" class="garden-cart-launch" onclick="toggleGardenCart()" aria-label="Open shopping cart" style="position:relative;background:transparent!important;padding:0!important;width:54px;height:54px;border:0!important;box-shadow:none!important"><img src="https://i.ibb.co/dsFgvKdL/cart.png" alt="Shopping Cart" style="width:54px;height:54px;object-fit:contain"><span id="garden-cart-count" style="position:absolute;right:-3px;top:-3px;background:#dc2626;color:#fff;border-radius:20px;min-width:20px;padding:2px 5px;font-size:11px">0</span></button></div><div class="garden-tabs"><button onclick="showSeedTab('land')">Land Seeds</button><button onclick="showSeedTab('water')">Water Seeds</button><button onclick="showSellPlants()">Sell Products</button></div><div id="garden-laptop-content"></div></div></div>
-      <div id="garden-well-modal"><div class="garden-panel"><button class="garden-close" onclick="closeWaterWell()">Close</button><h2>Water Well</h2><div class="garden-well-scene"><img src="${WELL_INSIDE}" alt="Water Well inside" onclick="openWellActions()" title="Click the well to use it"><div id="garden-well-portal-slot"></div><div id="garden-well-actions" class="garden-well-actions" style="display:none"><strong>What would you like to put in the well?</strong><button onclick="throwGoldfishIntoWell()">Goldfish</button><button id="garden-send-box-btn" onclick="sendSelectedBoxToWell()" style="display:none">Delivery Box</button></div><div id="garden-portal-confirm" class="garden-portal-confirm" style="display:none"><strong>Do you want to enter the portal?</strong><button onclick="confirmEnterTrialPortal(true)">Yes</button><button class="secondary" onclick="confirmEnterTrialPortal(false)">No</button></div></div><p id="garden-well-status" style="text-align:center;color:#64748b"></p></div></div>
+      <div id="garden-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGarden()">Close</button><h2>My Garden</h2><div class="garden-room-nav" style="display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0 14px"><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:.8rem" onclick="changeGardenRoom(-1)">◀ Previous Room</button><strong id="garden-room-label">Room 1 / 1</strong><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:.8rem" onclick="changeGardenRoom(1)">Next Room ▶</button></div><div class="garden-scene"><div class="garden-land" id="garden-land-plots"></div><div class="garden-water" id="garden-water-plots"></div></div><button class="garden-laptop-btn" onclick="openGardenLaptop()"><img src="https://i.ibb.co/hFgKvCkL/laptop.png" alt="Laptop"></button><button class="garden-well-btn" onclick="openWaterWell()"><img src="${WATER_WELL}" alt="Water Well"></button></div></div>
+      <div id="garden-laptop-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGardenLaptop()">Close</button><div style="display:flex;align-items:center;justify-content:center;gap:10px"><img src="https://i.ibb.co/dsFgvKdL/cart.png" alt="Shopping Cart" style="width:54px;height:54px;object-fit:contain"><h2>Laptop</h2></div><div class="garden-tabs"><button onclick="showSeedTab('land')">Land Seeds</button><button onclick="showSeedTab('water')">Water Seeds</button><button onclick="showSellPlants()">Sell Products</button></div><div id="garden-laptop-content"></div></div></div>
+      <div id="garden-well-modal"><div class="garden-panel"><button class="garden-close" onclick="closeWaterWell()">Close</button><h2>Water Well</h2><div class="garden-well-scene"><img src="${WELL_INSIDE}" alt="Water Well inside"><div style="position:absolute;top:3%;left:5%;right:5%;text-align:center;font-weight:900;color:#7f1d1d;text-shadow:0 1px 2px white;">Do not throw Goldfish</div><div id="garden-well-portal-slot"></div></div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px"><button onclick="throwGoldfishIntoWell()">Throw a Goldfish</button><button onclick="sendSelectedBoxToWell()" id="garden-send-box-btn" disabled>Send Box</button></div><p id="garden-well-status" style="text-align:center;color:#64748b">A mysterious well. Be careful what you throw in.</p></div></div>
       <div id="garden-order-modal"><div class="garden-panel" style="max-width:420px;text-align:center"><h2 id="garden-order-title">Your order is on its way</h2><img id="garden-order-box" src="${CLOSED_BOX}" style="width:150px;height:130px;object-fit:contain"><p id="garden-order-text">Your seeds will arrive in 2–3 minutes.</p><button id="garden-order-open-btn" onclick="openGardenOrderBox()" style="display:none">Open Box</button><div id="garden-order-contents"></div><button onclick="document.getElementById('garden-order-modal').style.display='none'">Close</button></div></div>`;
     document.body.appendChild(wrap);
   }
   async function refreshGardenServerTime(){const r=ref();await r.update({__gardenServerClock:firebase.firestore.FieldValue.serverTimestamp()});const snap=await r.get(),stamp=(snap.data()||{}).__gardenServerClock;if(stamp&&typeof stamp.toDate==='function')gardenNow=stamp.toDate().getTime();await r.update({__gardenServerClock:firebase.firestore.FieldValue.delete()});return gardenNow;}
   async function loadGarden(){await refreshGardenServerTime();const snap=await ref().get();const d=snap.data()||{};gardenData={seeds:d.gardenSeeds||{},plants:d.gardenPlants||[],orders:d.gardenOrders||[],roomsOwned:Math.max(1,Number(d.gardenRoomsOwned)||1),sellSelection:[]};gardenRoomIndex=Math.min(gardenRoomIndex,gardenData.roomsOwned-1);renderGarden();}
-  let selectedGardenPlantId=null;
-  let gardenCart={};
-  function plantStage(p,kind){
-    const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow;
-    return Math.min(2,Math.floor(Math.max(0,gardenNow-planted)/60000));
-  }
-  function renderGarden(){
-    if($('garden-room-label'))$('garden-room-label').textContent=`Garden Room ${gardenRoomIndex+1}`;
-    ['land','water'].forEach(kind=>{
-      const el=$(`garden-${kind}-plots`); if(!el)return;
-      const items=gardenData.plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex);
-      items.forEach((p,i)=>{if(typeof p.plotIndex!=='number')p.plotIndex=i;});
-      el.innerHTML=Array.from({length:5},(_,i)=>{
-        const p=items.find(x=>x.plotIndex===i);
-        if(!p)return `<div class="garden-plot" onclick="plantInPlot('${kind}',${i})"><span style="color:white;font-weight:900;text-shadow:0 1px 3px #000">+</span></div>`;
-        const def=SEEDS.find(x=>x.id===p.seedId),stage=plantStage(p,kind);
-        const stageName=stage===0?'Baby':stage===1?(kind==='land'?'Seedling':'Almost'):'Mature';
-        const selected=p.id===selectedGardenPlantId;
-        return `<div class="garden-plot ${selected?'selected':''}" style="${selected?'outline:3px solid #facc15;':''}" onclick="selectGardenPlant('${p.id}')" title="Click to move this plant"><img src="${def?.stages[stage]||''}" alt="${def?.name||'Plant'}"><small>${(def?.name||'Plant').replace(' Seeds','')} ${stageName}</small></div>`;
-      }).join('');
-    });
-  }
-  window.openGarden=async()=>{addUI();try{if(!auth.currentUser)throw Error('Log in to visit your Garden.');await loadGarden();$('garden-modal').style.display='flex';if(gardenGrowthTimer)clearInterval(gardenGrowthTimer);gardenGrowthTimer=setInterval(()=>{gardenNow+=15000;renderGarden();},15000);}catch(e){toast(e.message);}};
-  window.closeGarden=()=>{$('garden-modal').style.display='none';if(gardenGrowthTimer)clearInterval(gardenGrowthTimer);gardenGrowthTimer=null;};
+  function renderGarden(){if($('garden-room-label'))$('garden-room-label').textContent=`Room ${gardenRoomIndex+1} / ${Math.max(1,Number(gardenData.roomsOwned)||1)}`;['land','water'].forEach(kind=>{const el=$(`garden-${kind}-plots`);if(!el)return;const items=gardenData.plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).slice(0,5);el.innerHTML=Array.from({length:5},(_,i)=>{const p=items[i];if(!p)return `<div class="garden-plot" onclick="plantInPlot('${kind}',${i})"><span style="color:white;font-weight:800;text-shadow:0 1px 3px #000">+</span></div>`;const def=SEEDS.find(x=>x.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow;const age=Math.max(0,gardenNow-planted);const stage=Math.min(2,Math.floor(age/60000));return `<div class="garden-plot" title="${def?.name||p.seedId}"><img src="${def?.stages[stage]||''}" alt="${def?.name||'Plant'}"><small>${def?.name||'Plant'} · ${['Baby Plant',kind==='land'?'Seedling':'Almost','Mature'][stage]}</small></div>`;}).join('');});}
+  window.changeGardenRoom=delta=>{const max=Math.max(1,Number(gardenData.roomsOwned)||1);gardenRoomIndex=(gardenRoomIndex+Number(delta||0)+max)%max;renderGarden();};
+  window.openGarden=async()=>{addUI();try{if(!auth.currentUser)throw Error('Log in to visit your Garden.');await loadGarden();$('garden-modal').style.display='flex';}catch(e){toast(e.message);}};
+  window.closeGarden=()=>$('garden-modal').style.display='none';
   window.openGardenLaptop=async()=>{if(!auth.currentUser){toast('Log in to use the Laptop.');return;}const profile=(await ref().get()).data()||{};if(!profile.laptopOwned){toast('You need to purchase a Laptop in the Shop first.');return;}await loadGarden();$('garden-laptop-modal').style.display='flex';showSeedTab('land');};
   window.closeGardenLaptop=()=>$('garden-laptop-modal').style.display='none';
-  window.showSeedTab=kind=>{
-    seedTab=kind;
-    const items=SEEDS.filter(x=>x.kind===kind);
-    const cartCount=Object.values(gardenCart).reduce((a,b)=>a+Number(b||0),0);
-    const cartBadge=$('garden-cart-count');if(cartBadge)cartBadge.textContent=String(cartCount);
-    const cartLines=Object.entries(gardenCart).filter(([,q])=>q>0).map(([id,q])=>{const d=SEEDS.find(x=>x.id===id);return d?`<div class="garden-cart-line"><img src="${d.seed}" alt=""><span>${d.name} × ${q}</span><button onclick="changeGardenCart('${id}',-1)">−</button><button onclick="changeGardenCart('${id}',1)">+</button></div>`:''}).join('');
-    const pending=(gardenData.orders||[]).filter(o=>!o.opened);
-    $('garden-laptop-content').innerHTML=`
-      <div id="garden-cart-panel" class="garden-cart-panel" style="display:none"><div class="garden-cart-title"><strong>Shopping Cart (${cartCount})</strong></div>
-      ${cartLines||'<p class="garden-cart-empty">Your cart is empty.</p>'}
-      <div class="garden-cart-total">Total: ${Object.entries(gardenCart).reduce((sum,[id,q])=>sum+(SEEDS.find(x=>x.id===id)?.price||0)*q,0)} Coins</div>
-      <button onclick="checkoutGardenCart()" ${cartCount?'':'disabled'}>Buy All</button>
-      <button class="garden-cart-clear" onclick="clearGardenCart()">Clear Cart</button></div>
-      ${pending.length?`<div class="garden-item"><img src="${CLOSED_BOX}" alt="Delivery box"><strong>Pending Delivery</strong><p>${pending.length} package(s) on the way</p><button onclick="openGardenOrderBox()">Open Delivered Box</button></div>`:''}
-      <h3>${kind==='land'?'Land Seeds':'Water Seeds'}</h3>
-      <div class="garden-grid">${items.map(x=>`<div class="garden-item"><img src="${x.seed}" alt="${x.name}"><strong>${x.name}</strong><p>${x.price} Coins</p><p>Owned: ${Number(gardenData.seeds[x.id]||0)}</p><label>Quantity <input id="seed-qty-${x.id}" type="number" min="1" max="99" value="1" style="width:65px;padding:5px;border:1px solid #cbd5e1;border-radius:6px"></label><button onclick="addGardenToCart('${x.id}')">Add to Cart</button></div>`).join('')}</div>`;
-  };
-  window.toggleGardenCart=()=>{const panel=$('garden-cart-panel');if(panel)panel.style.display=panel.style.display==='none'?'grid':'none';};
-  window.addGardenToCart=id=>{
-    const def=SEEDS.find(x=>x.id===id);if(!def)return;
-    const qty=Math.max(1,Math.min(99,parseInt($(`seed-qty-${id}`)?.value||'1',10)||1));
-    gardenCart[id]=(Number(gardenCart[id])||0)+qty;
-    showSeedTab(seedTab);toast(`${qty} ${def.name} added to your cart.`);
-  };
-  window.changeGardenCart=(id,delta)=>{
-    gardenCart[id]=Math.max(0,(Number(gardenCart[id])||0)+delta);
-    if(!gardenCart[id])delete gardenCart[id];
-    showSeedTab(seedTab);
-  };
-  window.clearGardenCart=()=>{gardenCart={};showSeedTab(seedTab);};
-  window.checkoutGardenCart=async()=>{
-    try{
-      const entries=Object.entries(gardenCart).filter(([,q])=>Number(q)>0);
-      if(!entries.length)throw Error('Your cart is empty.');
-      const total=entries.reduce((sum,[id,q])=>sum+(SEEDS.find(x=>x.id===id)?.price||0)*q,0);
-      const newOrders=entries.map(([seedId,quantity])=>({id:'garden-order-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),seedId,quantity:Number(quantity),deliveryDelayMs:120000+Math.floor(Math.random()*60001),createdAt:Date.now(),opened:false}));
-      await db.runTransaction(async tx=>{
-        const r=ref(),snap=await tx.get(r),d=snap.data()||{};
-        if(Number(d.coins||0)<total)throw Error(`Not enough Coins. You need ${total}.`);
-        tx.update(r,{coins:Number(d.coins||0)-total,gardenOrders:[...(d.gardenOrders||[]),...newOrders]});
-      });
-      gardenCart={};await loadGarden();showSeedTab(seedTab);
-      $('garden-order-modal').style.display='flex';$('garden-order-box').src=CLOSED_BOX;
-      $('garden-order-title').textContent='Your order is on its way';
-      $('garden-order-text').textContent='Your order will arrive in 2–3 minutes.';
-      $('garden-order-open-btn').style.display='inline-block';$('garden-order-contents').innerHTML='';
-      toast('Your order is on its way!');
-    }catch(e){toast(e.message);}
-  };
-  window.buyGardenSeed=async id=>{gardenCart[id]=(Number(gardenCart[id])||0)+1;await window.checkoutGardenCart();};
-  window.changeGardenRoom=delta=>{const next=gardenRoomIndex+Number(delta||0);if(next<0||next>=Number(gardenData.roomsOwned||1)){toast(next<0?'This is the first Garden Room.':'Buy a New Garden Room in the Shop to unlock another room.');return;}gardenRoomIndex=next;$('garden-room-label').textContent=`Garden Room ${gardenRoomIndex+1}`;selectedGardenPlantId=null;renderGarden();};
-  window.selectGardenPlant=id=>{
-    selectedGardenPlantId=selectedGardenPlantId===id?null:id;
-    renderGarden();
-    if(selectedGardenPlantId)toast('Plant selected. Choose an empty plot to move it.');
-  };
-  window.plantInPlot=async(kind,index)=>{
-    try{
-      if(selectedGardenPlantId){
-        const selected=gardenData.plants.find(p=>p.id===selectedGardenPlantId);
-        if(!selected)return;
-        if(selected.kind!==kind){toast('Land plants can only move to land plots, and water plants to water plots.');return;}
-        const occupied=gardenData.plants.some(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex&&p.plotIndex===index&&p.id!==selected.id);
-        if(occupied){toast('That plot is occupied.');return;}
-        const plants=gardenData.plants.map(p=>p.id===selected.id?{...p,plotIndex:index}:p);
-        await ref().update({gardenPlants:plants});gardenData.plants=plants;selectedGardenPlantId=null;renderGarden();return;
-      }
-      const owned=SEEDS.filter(x=>x.kind===kind&&Number(gardenData.seeds[x.id]||0)>0);
-      if(!owned.length){toast(`You do not have any ${kind} seeds. Buy some from the Laptop.`);return;}
-      if(gardenData.plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).length>=5){toast(`Your ${kind} garden is full.`);return;}
-      let picker=$('garden-plant-picker');
-      if(!picker){picker=document.createElement('div');picker.id='garden-plant-picker';picker.style.cssText='display:none;position:fixed;inset:0;z-index:17000;background:#0f172acc;align-items:center;justify-content:center;padding:14px';document.body.appendChild(picker);}
-      picker.innerHTML=`<div class="garden-panel" style="max-width:560px"><button class="garden-close" onclick="document.getElementById('garden-plant-picker').style.display='none'">Close</button><h2>Choose a ${kind==='land'?'Land':'Water'} Seed</h2><div class="garden-grid">${owned.map(x=>`<button class="garden-item" style="color:#1f2937;background:#f8fafc;border:1px solid #cbd5e1" onclick="chooseGardenSeed('${x.id}','${kind}',${index})"><img src="${x.seed}" alt="${x.name}"><strong>${x.name}</strong><p>Owned: ${Number(gardenData.seeds[x.id]||0)}</p></button>`).join('')}</div></div>`;
-      picker.style.display='flex';
-    }catch(e){toast(e.message);}
-  };
-  window.chooseGardenSeed=async(id,kind,index)=>{
-    try{
-      const def=SEEDS.find(x=>x.id===id&&x.kind===kind);if(!def)throw Error('Invalid seed.');
-      await db.runTransaction(async tx=>{
-        const r=ref(),snap=await tx.get(r),d=snap.data()||{},seeds={...(d.gardenSeeds||{})},plants=[...(d.gardenPlants||[])];
-        if(Number(seeds[id]||0)<1)throw Error('Seed is no longer available.');
-        if(plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).length>=5)throw Error(`Your ${kind} garden is full.`);
-        if(plants.some(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex&&p.plotIndex===index))throw Error('That plot is occupied.');
-        seeds[id]--;
-        plants.push({id:'plant-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seedId:id,kind,roomIndex:gardenRoomIndex,plotIndex:index,plantedAt:Date.now()});
-        tx.update(r,{gardenSeeds:seeds,gardenPlants:plants});
-      });
-      $('garden-plant-picker').style.display='none';selectedGardenPlantId=null;await loadGarden();
-    }catch(e){toast(e.message);}
-  };
+  window.showSeedTab=kind=>{seedTab=kind;const items=SEEDS.filter(x=>x.kind===kind);const pending=(gardenData.orders||[]).filter(o=>!o.opened);$('garden-laptop-content').innerHTML=`<h3>${kind==='land'?'Land Seeds':'Water Seeds'}</h3>${pending.length?`<div class="garden-item"><img src="https://i.ibb.co/h1xDVQfR/closed-box.png"><strong>Pending Delivery</strong><p>${pending.length} package(s) on the way</p><button onclick="openGardenOrderBox()">Open Delivered Box</button></div>`:''}<div class="garden-grid">${items.map(x=>`<div class="garden-item"><img src="${x.seed}" alt="${x.name}"><strong>${x.name}</strong><p>${x.price} Coins</p><p>Owned: ${Number(gardenData.seeds[x.id]||0)}</p><button onclick="buyGardenSeed('${x.id}')">Buy</button></div>`).join('')}</div>`;};
+  window.buyGardenSeed=async id=>{try{const def=SEEDS.find(x=>x.id===id);if(!def)throw Error('Unknown seed.');const orderId='garden-order-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),deliveryDelayMs=120000+Math.floor(Math.random()*60001);await db.runTransaction(async tx=>{const r=ref(),s=await tx.get(r),d=s.data()||{};if(Number(d.coins||0)<def.price)throw Error('Not enough Coins.');const orders=[...(d.gardenOrders||[]),{id:orderId,seedId:id,quantity:1,deliveryDelayMs,createdAt:firebase.firestore.FieldValue.serverTimestamp(),opened:false}];tx.update(r,{coins:Number(d.coins||0)-def.price,gardenOrders:orders});gardenData.orders=orders;});$('garden-order-modal').style.display='flex';$('garden-order-box').src='https://i.ibb.co/h1xDVQfR/closed-box.png';$('garden-order-title').textContent='Your order is on its way';$('garden-order-text').textContent='Your seeds will arrive in 2–3 minutes.';$('garden-order-open-btn').style.display='inline-block';$('garden-order-contents').textContent='';await loadGarden();showSeedTab(seedTab);}catch(e){toast(e.message);}};
+  window.plantInPlot=async(kind)=>{try{const def=SEEDS.find(x=>x.kind===kind&&Number(gardenData.seeds[x.id]||0)>0);if(!def){toast(`You do not have any ${kind} seeds. Buy some from the Laptop.`);return;}const next=[...gardenData.plants];if(next.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).length>=5){toast(`Your ${kind} garden is full.`);return;}const r=ref();await db.runTransaction(async tx=>{const s=await tx.get(r),d=s.data()||{},seeds={...(d.gardenSeeds||{})};if(Number(seeds[def.id]||0)<1)throw Error('Seed is no longer available.');seeds[def.id]--;const plants=[...(d.gardenPlants||[]),{id:'plant-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seedId:def.id,kind,roomIndex:gardenRoomIndex,plantedAt:firebase.firestore.FieldValue.serverTimestamp()}];tx.update(r,{gardenSeeds:seeds,gardenPlants:plants});});await loadGarden();}catch(e){toast(e.message);}};
   window.showSellPlants=async()=>{await refreshGardenServerTime();const mature=gardenData.plants.map((p,i)=>({...p,index:i,age:gardenNow-(p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow)})).filter(p=>p.age>=120000);$('garden-laptop-content').innerHTML=`<h3>Sell Products</h3><p>Only mature plants can be sold. Seeds cannot be sold.</p><div class="garden-grid">${mature.map(p=>{const d=SEEDS.find(x=>x.id===p.seedId);return `<label class="garden-item"><img src="${d.stages[2]}"><strong>${d.name.replace(' Seeds','')}</strong><p>Sell value: 75 Coins</p><input type="checkbox" value="${p.id}" class="garden-sell-check"> Select</label>`;}).join('')||'<p>No mature plants are ready to sell yet.</p>'}</div><button onclick="packGardenSale()">Pack Selected Plants</button>`;};
   window.packGardenSale=()=>{const ids=[...document.querySelectorAll('.garden-sell-check:checked')].map(x=>x.value);if(!ids.length){toast('Select at least one mature plant.');return;}gardenData.sellSelection=ids;$('garden-laptop-content').innerHTML=`<h3>Delivery Box</h3><img src="${OPEN_BOX}" style="width:140px;height:120px;object-fit:contain"><p>Waiting for you to send them through the Water Well</p><button onclick="openWaterWell()">Go to Water Well</button>`;};
-  window.openWaterWell=async()=>{
-    if(!$('garden-modal'))addUI();
-    $('garden-well-modal').style.display='flex';
-    $('garden-well-actions').style.display='none';
-    $('garden-portal-confirm').style.display='none';
-    await refreshPortal();
-  };
+  window.openWaterWell=async()=>{if(!$('garden-modal'))addUI();$('garden-well-modal').style.display='flex';$('garden-send-box-btn').disabled=!(gardenData.sellSelection||[]).length;await refreshPortal();};
   window.closeWaterWell=()=>$('garden-well-modal').style.display='none';
-  async function refreshPortal(){
-    try{
-      const d=(await ref().get()).data()||{};
-      $('garden-well-portal-slot').innerHTML=d.portalOpen?`<img class="garden-portal" src="${PORTAL}" alt="Portal" onclick="enterTrialPortal()">`:'';
-      $('garden-well-status').textContent=d.portalOpen?'A portal is open! Touch it to enter.':d.accessPortal?'You already have access to The Fishing Trial.':'Click the well to use it.';
-      $('garden-well-actions').style.display=d.portalOpen?'none':'none';
-    }catch(e){console.warn(e);}
-  }
-  window.openWellActions=async()=>{
-    try{
-      const d=(await ref().get()).data()||{};
-      if(d.portalOpen){await refreshPortal();return;}
-      if(d.accessPortal){toast('You already have access to The Fishing Trial.');return;}
-      $('garden-well-actions').style.display='flex';
-      $('garden-portal-confirm').style.display='none';
-      $('garden-send-box-btn').style.display=(gardenData.sellSelection||[]).length?'inline-block':'none';
-    }catch(e){toast(e.message);}
-  };
-  window.throwGoldfishIntoWell=async()=>{
-    try{
-      const r=ref();let opened=false;
-      await db.runTransaction(async tx=>{
-        const s=await tx.get(r),d=s.data()||{},fishes=[...(d.fishes||[])];
-        const idx=fishes.findIndex(f=>f.name==='Goldfish');
-        if(idx<0)throw Error('You need a Goldfish in your Backpack.');
-        if(d.portalOpen===true)throw Error('The portal is already open.');
-        if(d.accessPortal===true)throw Error('You already have access to The Fishing Trial.');
-        fishes.splice(idx,1);opened=Math.random()<1/50;
-        const updates={fishes};
-        if(opened){updates.portalOpen=true;updates.portalOpenAt=firebase.firestore.FieldValue.serverTimestamp();}
-        tx.update(r,updates);
-      });
-      $('garden-well-actions').style.display='none';
-      if(opened){toast('A mysterious portal has appeared!');await refreshPortal();}
-      else{toast('Nothing happened this time.');$('garden-well-status').textContent='Nothing happened. The Goldfish disappeared into the well.';}
-    }catch(e){toast(e.message);}
-  };
-  window.enterTrialPortal=()=>{
-    $('garden-well-actions').style.display='none';
-    $('garden-portal-confirm').style.display='flex';
-  };
-  window.confirmEnterTrialPortal=async yes=>{
-    $('garden-portal-confirm').style.display='none';
-    if(!yes)return;
-    try{
-      const r=ref();
-      await db.runTransaction(async tx=>{
-        const s=await tx.get(r),d=s.data()||{};
-        if(d.portalOpen!==true)throw Error('The portal is no longer open.');
-        if(d.accessPortal===true)throw Error('This account already has portal access.');
-        tx.update(r,{portalOpen:false,accessPortal:true,portalAccessGrantedAt:firebase.firestore.FieldValue.serverTimestamp()});
-      });
-      $('garden-well-portal-slot').innerHTML='';
-      window.location.href='https://awakristal.github.io/the-fishing-game/the-fishing-trial/';
-    }catch(e){toast(e.message);await refreshPortal();}
-  };
+  async function refreshPortal(){try{const d=(await ref().get()).data()||{};$('garden-well-portal-slot').innerHTML=d.portalOpen?`<img class="garden-portal" src="${PORTAL}" alt="Portal" onclick="enterTrialPortal()">`:'';$('garden-well-status').textContent=d.portalOpen?'A portal is open! Touch it to enter.':d.accessPortal?'You already have access to The Fishing Trial. Start it before opening another portal.':'A mysterious well. Be careful what you throw in.';}catch(e){console.warn(e);}}
+  window.throwGoldfishIntoWell=async()=>{try{const r=ref();let opened=false;await db.runTransaction(async tx=>{const s=await tx.get(r),d=s.data()||{},fishes=[...(d.fishes||[])];const idx=fishes.findIndex(f=>f.name==='Goldfish');if(idx<0)throw Error('You need a Goldfish in your Backpack.');if(d.portalOpen===true)throw Error('The portal is already open.');if(d.accessPortal===true)throw Error('You already have access to The Fishing Trial.');fishes.splice(idx,1);opened=Math.random()<1/50;const updates={fishes};if(opened){updates.portalOpen=true;updates.portalOpenAt=firebase.firestore.FieldValue.serverTimestamp();}tx.update(r,updates);});if(opened){$('garden-well-status').textContent='The portal has opened!';await refreshPortal();toast('A mysterious portal has appeared!');}else{$('garden-well-status').textContent='Nothing happened. The Goldfish disappeared into the well.';toast('Nothing happened this time.');}}catch(e){toast(e.message);}};
+  window.enterTrialPortal=async()=>{if(!confirm('Do you want to enter the portal?'))return;try{const r=ref();await db.runTransaction(async tx=>{const s=await tx.get(r),d=s.data()||{};if(d.portalOpen!==true)throw Error('The portal is no longer open.');tx.update(r,{portalOpen:false,accessPortal:true,portalAccessGrantedAt:firebase.firestore.FieldValue.serverTimestamp()});});$('garden-well-portal-slot').innerHTML='';window.location.href='https://awakristal.github.io/the-fishing-game/the-fishing-trial/';}catch(e){toast(e.message);}};
   window.sendSelectedBoxToWell=async()=>{try{const ids=gardenData.sellSelection||[];if(!ids.length){toast('Pack plants on the Laptop first.');return;}const r=ref();await db.runTransaction(async tx=>{const s=await tx.get(r),d=s.data()||{},plants=[...(d.gardenPlants||[])];const sold=plants.filter(p=>ids.includes(p.id));if(sold.length!==ids.length)throw Error('Some plants are no longer available.');const total=sold.length*75;tx.update(r,{gardenPlants:plants.filter(p=>!ids.includes(p.id)),coins:Number(d.coins||0)+total,lastGardenSaleAt:firebase.firestore.FieldValue.serverTimestamp()});});gardenData.sellSelection=[];selectedWellBox=null;$('garden-send-box-btn').disabled=true;$('garden-well-status').textContent='Your plants were sold! You received Coins.';toast(`Sale complete! You received ${ids.length*75} Coins.`);await loadGarden();}catch(e){toast(e.message);}};
-  window.openGardenOrderBox=async()=>{try{const orders=[...(gardenData.orders||[])];const order=orders.find(o=>!o.opened);if(!order)throw Error('There is no unopened order.');await refreshGardenServerTime();const created=order.createdAt&&typeof order.createdAt.toDate==='function'?order.createdAt.toDate().getTime():(Number(order.createdAt)||gardenNow);const deliverAt=created+Number(order.deliveryDelayMs||120000);if(gardenNow<deliverAt){const left=Math.ceil((deliverAt-gardenNow)/1000);throw Error(`Your delivery is still on its way. Please wait ${left} seconds.`);}const def=SEEDS.find(x=>x.id===order.seedId);if(!def)throw Error('Seed type not found.');await db.runTransaction(async tx=>{const r=ref(),snap=await tx.get(r),d=snap.data()||{},current=[...(d.gardenOrders||[])],idx=current.findIndex(o=>o.id===order.id&&!o.opened);if(idx<0)throw Error('This box has already been opened.');const seeds={...(d.gardenSeeds||{})};seeds[order.seedId]=(Number(seeds[order.seedId])||0)+Number(order.quantity||1);current.splice(idx,1);tx.update(r,{gardenSeeds:seeds,gardenOrders:current});gardenData.seeds=seeds;gardenData.orders=current;});$('garden-order-box').src='https://i.ibb.co/vC5S5251/open-box.png';$('garden-order-title').textContent='Your package has arrived!';$('garden-order-text').textContent='You received:';$('garden-order-contents').innerHTML=`<p><strong>${def.name} × ${order.quantity||1}</strong></p>`;$('garden-order-open-btn').style.display='none';await loadGarden();showSeedTab(seedTab);}catch(e){toast(e.message);}};
-  window.openPlantsInventory=async()=>{try{await loadGarden();const rows=SEEDS.map(x=>`<p><strong>${x.name}:</strong> ${Number(gardenData.seeds[x.id]||0)}</p>`).join('');const plants=gardenData.plants.map(p=>{const d=SEEDS.find(x=>x.id===p.seedId);return `<p>${d?.name||p.seedId} — ${Math.min(2,Math.floor((Date.now()-(p.plantedAt||Date.now()))/60000))===2?'Mature':'Growing'}</p>`}).join('');$('plants-inventory-content').innerHTML=`<h3>Seeds</h3>${rows}<h3>Plants</h3>${plants||'<p>No plants yet.</p>'}`;$('modal-plants-inventory').style.display='flex';}catch(e){toast(e.message);}};
-  window.openProfileAchievements=async other=>{try{const uid=other?viewingTargetUid:auth.currentUser?.uid;if(!uid)throw Error('Profile unavailable.');const d=(await db.collection('jugadores').doc(uid).get()).data()||{};const achievements=d.achievements||{};const modal=$('profile-achievements-view')||document.createElement('div');modal.id='profile-achievements-view';modal.style.cssText='display:none;position:fixed;inset:0;z-index:16000;background:#0f172acc;align-items:center;justify-content:center;padding:12px';const catalog=[['catchFirst','Catch!','That was easy.','Catch your first fish.'],['gluGluTank','Building imperium','Preparing army.','Buy a Mini Tank.'],['wormBaitAch','Not hungry anymore','That was yummy!','Use a bait to catch a fish.'],['divineAch','Came for iron, and found gold...','Beautiful.','Catch a divine rarity fish.'],['makingBusiness','Making business','A handshake.','Make a trade with someone.'],['kingOfTheHill','King of the hill',"I'm the best of the best.",'Be the Top 1 on any leaderboard.'],['notACommonOne','Not a common one',"Didn't know fishes ate that.",'Give a well cooked turkey to a fish.'],['santaArrived','Santa arrived','Did you bring my present?','Get a Santa Fish with a Candy Cane.'],['startingOff','Starting off','First day.','Open your first day box.'],['moreToCome','More to come','Going for more.','Open 7 daily boxes.'],['almostThere','Almost there','The end is near.','Open 14 daily boxes.'],['seasonEnded','Season ended','Ready for Season 2?','Complete the Advent Calendar.'],['newYear2027','Wait, is that a firework or a starfish?','Or maybe both.','Claim the New Year 2027 reward']];const unlocked=catalog.filter(([key])=>achievements[key]===true||(key==='newYear2027'&&(d.newYear2027TankClaimed===true||Number(d.mini2027TanksCount||0)>0)));modal.innerHTML=`<div class="garden-panel"><button class="garden-close" onclick="document.getElementById('profile-achievements-view').style.display='none'">Close</button><h2>Achievements</h2><div style="display:flex;flex-direction:column;gap:10px">${unlocked.map(([key,name,desc,obj])=>`<div class="christmas-achievement" style="opacity:1;border-color:#2ecc71"><div><h4>${name}</h4><p>${desc}</p><span>${obj}</span></div><strong class="christmas-achievement-status" style="color:#16a34a">Completed</strong></div>`).join('')||'<p>No achievements unlocked yet.</p>'}</div></div>`;if(!modal.parentNode)document.body.appendChild(modal);modal.style.display='flex';}catch(e){toast(e.message);}};
-  window.openProfileGarden=async other=>{try{const uid=other?viewingTargetUid:auth.currentUser?.uid;if(!uid)throw Error('Profile unavailable.');const d=(await db.collection('jugadores').doc(uid).get()).data()||{};const plants=Array.isArray(d.gardenPlants)?d.gardenPlants:[];const modal=$('profile-garden-view')||document.createElement('div');modal.id='profile-garden-view';modal.style.cssText='display:none;position:fixed;inset:0;z-index:16000;background:#0f172acc;align-items:center;justify-content:center;padding:12px';const plot=(kind,i)=>{const p=plants.find(x=>x.kind===kind&&(Number(x.roomIndex)||0)===0&&Number(x.plotIndex)===i);if(!p)return '<div class=\"garden-plot\"></div>';const x=SEEDS.find(a=>a.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||Date.now();const st=Math.min(2,Math.floor(Math.max(0,Date.now()-planted)/60000));const phase=st===0?'Baby':st===1?(kind==='land'?'Seedling':'Almost'):'Mature';return `<div class=\"garden-plot\"><img src=\"${x?.stages[st]||''}\" alt=\"${x?.name||p.seedId} ${phase}\"><small>${(x?.name||p.seedId).replace(' Seeds','')} ${phase}</small></div>`;};modal.innerHTML=`<div class=\"garden-panel\"><button class=\"garden-close\" onclick=\"document.getElementById('profile-garden-view').style.display='none'\">Close</button><h2>Garden</h2><div class=\"garden-scene\" style=\"height:330px;width:min(650px,100%);margin:0 auto;background:url('${GARDEN_BG}') center/100% 100% no-repeat\"><div class=\"garden-land\">${Array.from({length:5},(_,i)=>plot('land',i)).join('')}</div><div class=\"garden-water\">${Array.from({length:5},(_,i)=>plot('water',i)).join('')}</div></div></div>`;if(!modal.parentNode)document.body.appendChild(modal);modal.style.display='flex';}catch(e){toast(e.message);}};
+  window.openGardenOrderBox=async()=>{try{const orders=[...(gardenData.orders||[])];const order=orders.find(o=>!o.opened);if(!order)throw Error('There is no unopened order.');await refreshGardenServerTime();const created=order.createdAt&&typeof order.createdAt.toDate==='function'?order.createdAt.toDate().getTime():gardenNow;const deliverAt=created+Number(order.deliveryDelayMs||120000);if(gardenNow<deliverAt){const left=Math.ceil((deliverAt-gardenNow)/1000);throw Error(`Your delivery is still on its way. Please wait ${left} seconds.`);}const def=SEEDS.find(x=>x.id===order.seedId);if(!def)throw Error('Seed type not found.');await db.runTransaction(async tx=>{const r=ref(),snap=await tx.get(r),d=snap.data()||{},current=[...(d.gardenOrders||[])],idx=current.findIndex(o=>o.id===order.id&&!o.opened);if(idx<0)throw Error('This box has already been opened.');const seeds={...(d.gardenSeeds||{})};seeds[order.seedId]=(Number(seeds[order.seedId])||0)+Number(order.quantity||1);current.splice(idx,1);tx.update(r,{gardenSeeds:seeds,gardenOrders:current});gardenData.seeds=seeds;gardenData.orders=current;});$('garden-order-box').src='https://i.ibb.co/vC5S5251/open-box.png';$('garden-order-title').textContent='Your package has arrived!';$('garden-order-text').textContent='You received:';$('garden-order-contents').innerHTML=`<p><strong>${def.name} × ${order.quantity||1}</strong></p>`;$('garden-order-open-btn').style.display='none';await loadGarden();showSeedTab(seedTab);}catch(e){toast(e.message);}};
+  window.closePlantsInventory=()=>{const m=$('modal-plants-inventory');if(m)m.style.display='none';};
+  window.openPlantsInventory=async()=>{try{addUI();await loadGarden();const seedCards=SEEDS.filter(x=>Number(gardenData.seeds[x.id]||0)>0).map(x=>`<div class="rebuild-item"><img src="${x.seed}" alt="${x.name}"><strong>${x.name}</strong><p>Seeds × ${Number(gardenData.seeds[x.id]||0)}</p></div>`);const plantCards=gardenData.plants.map(p=>{const d=SEEDS.find(x=>x.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow;const stage=Math.min(2,Math.floor(Math.max(0,gardenNow-planted)/60000));const stageName=stage===0?'Baby':stage===1?(p.kind==='land'?'Seedling':'Almost'):'Mature';const base=(d?.name||p.seedId).replace(' Seeds','');return `<div class="rebuild-item"><img src="${d?.stages[stage]||''}" alt="${base} ${stageName}"><strong>${base} ${stageName}</strong><p>${p.kind==='land'?'Land':'Water'} Plant</p></div>`;});$('plants-inventory-content').innerHTML=[...seedCards,...plantCards].join('')||'<p>You do not own any seeds or plants yet.</p>';$('modal-plants-inventory').style.display='flex';}catch(e){toast(e.message);}};
+  window.openProfileAchievements=async other=>{try{const uid=other?viewingTargetUid:auth.currentUser?.uid;if(!uid)throw Error('Profile unavailable.');const d=(await db.collection('jugadores').doc(uid).get()).data()||{};const achievements=d.achievements||{};const modal=$('profile-achievements-view')||document.createElement('div');modal.id='profile-achievements-view';modal.style.cssText='display:none;position:fixed;inset:0;z-index:16000;background:#0f172acc;align-items:center;justify-content:center;padding:12px';modal.innerHTML=`<div class="garden-panel"><button class="garden-close" onclick="document.getElementById('profile-achievements-view').style.display='none'">Close</button><h2>Achievements</h2><div>${Object.entries(achievements).filter(([,v])=>v===true).map(([k])=>`<p>🏆 ${k.replace(/([A-Z])/g,' $1')}</p>`).join('')||'<p>No achievements unlocked yet.</p>'}</div></div>`;if(!modal.parentNode)document.body.appendChild(modal);modal.style.display='flex';}catch(e){toast(e.message);}};
+  window.openProfileGarden=async other=>{try{const uid=other?viewingTargetUid:auth.currentUser?.uid;if(!uid)throw Error('Profile unavailable.');const d=(await db.collection('jugadores').doc(uid).get()).data()||{};const plants=d.gardenPlants||[];const modal=$('profile-garden-view')||document.createElement('div');modal.id='profile-garden-view';modal.style.cssText='display:none;position:fixed;inset:0;z-index:16000;background:#0f172acc;align-items:center;justify-content:center;padding:12px';modal.innerHTML=`<div class="garden-panel"><button class="garden-close" onclick="document.getElementById('profile-garden-view').style.display='none'">Close</button><h2>Garden</h2><div class="garden-grid">${plants.map(p=>{const x=SEEDS.find(a=>a.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||Date.now();const st=Math.min(2,Math.floor((Date.now()-planted)/60000));return `<div class="garden-item"><img src="${x?.stages[st]||''}"><strong>${x?.name||p.seedId}</strong></div>`}).join('')||'<p>This player has not grown any plants yet.</p>'}</div></div>`;if(!modal.parentNode)document.body.appendChild(modal);modal.style.display='flex';}catch(e){toast(e.message);}};
   document.addEventListener('DOMContentLoaded',addUI);if(document.readyState!=='loading')addUI();
   if(auth&&auth.onAuthStateChanged)auth.onAuthStateChanged(()=>{if($('garden-modal')?.style.display==='flex')loadGarden().catch(()=>{});});
-  window.__gardenState={getData:()=>gardenData,getSeeds:()=>SEEDS,getNow:()=>gardenNow,load:loadGarden,stage:plantStage};
 })();
 </script>
 
@@ -12592,5 +12370,6 @@
  auth.onAuthStateChanged(async user=>{if(!user)return;try{const ref=db.collection('jugadores').doc(user.uid),snap=await ref.get(),d=snap.data()||{};if(d.bobTrialSeen)return;await ref.update({bobTrialSeen:true});const overlay=document.createElement('div');overlay.id='trial-bob-overlay';overlay.innerHTML=`<div id="trial-bob-card"><img src="https://i.ibb.co/GZnWhZN/bobonlyboblol.png" alt="Bob"><div><h2 style="margin:0 0 8px;color:#075985">Bob</h2><p id="trial-bob-line"></p><button id="trial-bob-next">Continue</button></div></div>`;document.body.appendChild(overlay);let i=0;const line=overlay.querySelector('#trial-bob-line'),btn=overlay.querySelector('#trial-bob-next');line.textContent=lines[0];btn.onclick=()=>{i++;if(i<lines.length)line.textContent=lines[i];else{overlay.remove();history.replaceState({},'',location.pathname);}};}catch(e){console.warn('Bob dialogue unavailable',e);}});
 })();
 </script>
+
 </body>
 </html>
