@@ -955,7 +955,7 @@
   <header>
     <div class="header-left">
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div class="version-tag">v.1.1.2.8</div>
+        <div class="version-tag">v.1.1.2.8 BETA</div>
         <button type="button" class="img-btn" onclick="openMouseHole()" title="Mouse Hole" aria-label="Open the mouse hole" style="width:42px;height:42px;">
           <img src="https://i.ibb.co/QjDv7jtL/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
         </button>
@@ -12215,7 +12215,17 @@
       #garden-modal .garden-laptop-btn{left:.5%}
       #garden-modal .garden-well-btn{right:.5%}
     }
-  `;document.head.appendChild(style);
+  #toast-confirm-overlay,#toast-prompt-overlay{z-index:20000!important}
+    #toast-container{z-index:20001!important}
+    #garden-modal .garden-land{left:11%;width:78%}
+    #garden-modal .garden-water{left:23%;width:54%}
+    #garden-well-modal .garden-portal{width:70%;height:84%;left:15%;top:8%;filter:drop-shadow(0 0 18px #a855f7);animation-name:portalPurple}
+    @keyframes portalPurple{to{transform:scale(1.05);filter:drop-shadow(0 0 32px #c084fc)}}
+    @media(min-width:700px){
+      #garden-modal .garden-land{left:21.5%;width:57%}
+      #garden-modal .garden-water{left:22%;width:56%}
+    }
+    `;document.head.appendChild(style);
   function addUI(){
     const gardenButton=$('garden-open-btn');if(gardenButton)gardenButton.onclick=openGarden;
     if(!$('modal-plants-inventory')){const inv=document.createElement('div');inv.id='modal-plants-inventory';inv.className='modal-overlay';inv.innerHTML=`<div class="modal-card" style="max-width:760px;max-height:88vh;overflow:auto"><button class="modal-close" onclick="closePlantsInventory()">✖</button><h2>Plants</h2><div id="plants-inventory-content" class="rebuild-grid"></div></div>`;document.body.appendChild(inv);}
@@ -12262,7 +12272,7 @@
   window.changeGardenCartQty=(id,delta)=>{gardenCart[id]=Math.max(0,(Number(gardenCart[id])||0)+delta);if(!gardenCart[id])delete gardenCart[id];updateGardenCartBadge();renderGardenCart();};
   window.checkoutGardenCart=async()=>{try{const entries=Object.entries(gardenCart).filter(([,q])=>Number(q)>0);if(!entries.length)throw Error('Your cart is empty.');const total=entries.reduce((sum,[id,q])=>sum+(SEEDS.find(x=>x.id===id)?.price||0)*Number(q),0);const orders=entries.map(([id,q])=>({id:'garden-order-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),seedId:id,quantity:Number(q),deliveryDelayMs:120000+Math.floor(Math.random()*60001),createdAt:firebase.firestore.FieldValue.serverTimestamp(),opened:false}));await db.runTransaction(async tx=>{const r=ref(),snap=await tx.get(r),d=snap.data()||{};if(Number(d.coins||0)<total)throw Error('Not enough Coins for this purchase.');tx.update(r,{coins:Number(d.coins||0)-total,gardenOrders:[...(d.gardenOrders||[]),...orders]});});gardenCart={};updateGardenCartBadge();$('garden-cart-panel').style.display='none';$('garden-order-modal').style.display='flex';$('garden-order-box').src=CLOSED_BOX;$('garden-order-title').textContent='Your orders are on their way';$('garden-order-text').textContent='Your seeds will arrive in 2–3 minutes.';$('garden-order-open-btn').style.display='inline-block';$('garden-order-contents').textContent=`${orders.length} delivery box(es) are on the way.`;await loadGarden();showSeedTab(seedTab);}catch(e){toast(e.message);}};
   window.openMaturePlantPicker=async()=>{await refreshGardenServerTime();const mature=gardenData.plants.filter(p=>gardenNow-(p.plantedAt?.toDate?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow)>=120000);let m=$('garden-mature-picker');if(!m){m=document.createElement('div');m.id='garden-mature-picker';m.style.cssText='position:fixed;inset:0;z-index:17010;background:#0f172a66;display:none;align-items:center;justify-content:center;padding:18px';m.innerHTML='<div class="garden-panel" style="width:min(520px,calc(100vw - 36px));max-height:70vh;margin:0;animation:gardenPanelIn .24s ease both"><button class="garden-x" type="button" aria-label="Close" onclick="document.getElementById(\'garden-mature-picker\').style.display=\'none\'">✖</button><h2>Select Products</h2><div id="garden-mature-list" class="garden-grid"></div><button onclick="packGardenSale()">Pack Selected Plants</button></div>';document.body.appendChild(m);}const list=$('garden-mature-list');list.innerHTML=mature.map(p=>{const d=SEEDS.find(x=>x.id===p.seedId);return `<label class="garden-item"><img src="${d?.stages[2]||''}"><strong>${d?.name.replace(' Seeds','')||p.seedId}</strong><p>Sell value: 75 Coins</p><input type="checkbox" class="garden-sell-check" value="${p.id}"> Select</label>`}).join('')||'<p>No mature plants are ready yet.</p>';m.style.display='flex';};
-  window.gameConfirm=async message=>{if(typeof window.showConfirmToast==='function')return await window.showConfirmToast(message);return window.confirm(message);};
+  window.gameConfirm=async message=>{if(typeof window.showConfirmToast==='function')return await window.showConfirmToast(message);return await showToastConfirm(message);};window.alert=message=>showToast(String(message));
   // Profile achievements: clone the original Achievements UI and apply the selected player's real unlock data.
   window.openProfileAchievements=async other=>{
     try{
