@@ -406,7 +406,7 @@
     <section id="arena" class="arena" aria-label="The Fishing Trial boss arena">
       <div class="arena-stats">
         <div id="stage-label" class="stat-card">Stage 1 / 4</div>
-        <div id="boss-hp-label" class="stat-card">Goldfish: 750 / 750</div>
+        <div id="boss-hp-label" class="stat-card">Goldfish: 500 / 500</div>
         
         <div id="trial-coins-label" class="stat-card">Trial Coins: 80</div>
       </div>
@@ -467,7 +467,7 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
     const MAIN_URL = "https://awakristal.github.io/the-fishing-game/";
-    const BOSS_MAX_HP = 750;
+    const BOSS_MAX_HP = 500;
     const PLAYER_MAX_HP = 150;
     const SESSION_KEY = "tfTrialState";
     const TRIAL_PLANT_TYPES = [
@@ -874,7 +874,7 @@
         if (resolved || ended) return;
         resolved = true;
         bubble.remove();
-        damagePlayer(isBomb ? 15 : 8, isBomb ? "A black bomb bubble burst! You lost 15 health." : "A bubble burst before you popped it. You lost 8 health.");
+        if (!isBomb) damagePlayer(8, "A bubble burst before you popped it. You lost 8 health.");
       }, stage === 1 ? 2600 : 1900);
 
       bubble.addEventListener("click", () => {
