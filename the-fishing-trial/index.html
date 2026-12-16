@@ -1028,22 +1028,19 @@
           if (data.trialActive !== true) throw new Error("This trial is no longer active.");
 
           const fishes = Array.isArray(data.fishes) ? data.fishes.slice() : [];
-          const alreadyOwned = data.mechaSharkOwned === true || fishes.some(fish => fish && fish.name === "Mecha Shark");
           const updates = {
             trialActive: false,
             trialCompleted: true,
             trialEndedAt: firebase.firestore.FieldValue.serverTimestamp()
           };
-          if (!alreadyOwned) {
-            fishes.push({
-              id: "mecha-shark-trial-reward",
-              name: "Mecha Shark",
-              timestamp: new Date().toISOString()
-            });
-            updates.fishes = fishes;
-            updates.mechaSharkOwned = true;
-            awarded = true;
-          }
+          // Every successful completion grants a Mecha Shark.
+          fishes.push({
+            id: "mecha-shark-trial-reward-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9),
+            name: "Mecha Shark",
+            timestamp: new Date().toISOString()
+          });
+          updates.fishes = fishes;
+          awarded = true;
           transaction.update(ref, updates);
         });
         game.rewardAwarded = awarded;
@@ -1072,10 +1069,8 @@
           $("reward-continue").textContent = "Return to The Fishing Game";
           return;
         }
-        $("reward-text").textContent = game.rewardAwarded
-          ? "You can keep one of the Mecha Sharks!"
-          : "You already claimed your Mecha Shark reward. You still completed the trial again!";
-        $("reward-img").style.display = game.rewardAwarded ? "block" : "none";
+        $("reward-text").textContent = "You earned a Mecha Shark!";
+        $("reward-img").style.display = "block";
         $("reward-continue").textContent = "Return to The Fishing Game";
         return;
       }
