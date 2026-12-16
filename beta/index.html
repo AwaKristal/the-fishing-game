@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Fishing Game BETA</title>
+  <title>The Fishing Game</title>
   <link rel="icon" type="image/png" href="https://i.ibb.co/9kXm4Td4/icon.png">
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -955,7 +955,7 @@
   <header>
     <div class="header-left">
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-        <div class="version-tag">v.1.1.2.8 BETA</div>
+        <div class="version-tag">v.1.0.2.8</div>
         <button type="button" class="img-btn" onclick="openMouseHole()" title="Mouse Hole" aria-label="Open the mouse hole" style="width:42px;height:42px;">
           <img src="https://i.ibb.co/QjDv7jtL/hole.png" alt="Mouse Hole" style="width:42px;height:42px;object-fit:contain;">
         </button>
@@ -12156,43 +12156,38 @@
     body.is-playing #garden-open-btn{display:none!important}
     #garden-modal,#garden-laptop-modal,#garden-well-modal,#garden-order-modal{display:none;position:fixed;inset:0;z-index:15000;background:#0f172acc;align-items:center;justify-content:center;padding:12px}
     .garden-panel{animation:gardenPanelIn .24s cubic-bezier(.2,.8,.2,1) both;width:min(680px,97vw);max-height:92dvh;overflow:auto;background:#fff;border:2px solid #86b87b;border-radius:18px;padding:14px;box-shadow:0 16px 50px #0005;position:relative;color:#1f2937}
-    .garden-scene{position:relative;width:100%;aspect-ratio:16 / 10;max-height:420px;background:url("https://i.ibb.co/twyBBD3Z/garden.png") center/100% 100% no-repeat;border-radius:10px;border:2px solid #cbd5e1;overflow:hidden;margin:0 auto 12px}') center/100% 100% no-repeat;position:relative;border:2px solid #8bbd7a}
-    .garden-land,.garden-water{position:absolute;left:5%;width:90%;height:40%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;align-items:center}
-    .garden-land{top:3%;}.garden-water{bottom:3%;}
-    .garden-plot{border:1px dashed #ffffffaa;background:#ffffff30;border-radius:10px;min-width:0;min-height:75px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+    .garden-scene{position:relative;width:100%;aspect-ratio:16 / 10;max-height:420px;background:url("https://i.ibb.co/twyBBD3Z/garden.png") center/100% 100% no-repeat;border-radius:10px;border:2px solid #cbd5e1;overflow:hidden;margin:0 auto 12px;box-sizing:border-box}
+    .garden-land,.garden-water{position:absolute;left:5%;width:90%;height:30%;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px;align-items:center}
+    .garden-land{top:4%;}.garden-water{bottom:32%;}
+    .garden-plot{border:1px dashed #ffffffaa;background:#ffffff30;border-radius:10px;min-width:0;min-height:62px;height:100%;max-height:82px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;overflow:hidden}
     .garden-plot img{max-width:95%;max-height:95%;object-fit:contain;filter:drop-shadow(0 3px 3px #0004)}
     .garden-plot small{position:absolute;bottom:2px;left:2px;right:2px;color:white;text-shadow:0 1px 3px #000;font-size:10px;text-align:center}
-    .garden-laptop-btn,.garden-well-btn{background:transparent!important;box-shadow:none!important;border:0!important;position:absolute;bottom:12px;width:104px;height:104px;padding:0;z-index:6;cursor:pointer}.garden-laptop-btn{left:18px}.garden-well-btn{right:18px}.garden-laptop-btn img,.garden-well-btn img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
+    .garden-laptop-btn,.garden-well-btn{background:transparent!important;box-shadow:none!important;border:0!important;position:absolute;bottom:14px;width:116px;height:116px;padding:0;z-index:8;cursor:pointer}.garden-laptop-btn{left:30px}.garden-well-btn{right:30px}.garden-laptop-btn img,.garden-well-btn img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0005)}
     @keyframes gardenPanelIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     .garden-modal-enter{animation:gardenPanelIn .24s ease both}
     .garden-cart-badge{position:absolute;top:-3px;right:-5px;min-width:19px;height:19px;border-radius:50%;background:#dc2626;color:white;font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid white}
     .garden-cart-trigger{position:absolute;top:58px;right:16px;width:44px;height:44px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer}
     .garden-cart-trigger img{width:100%;height:100%;object-fit:contain;display:block}
     .garden-laptop-title{display:block!important;width:100%;margin:4px auto 12px!important;text-align:center!important;position:relative;left:0;right:0;transform:none!important;clear:both}
-    .garden-scene .garden-laptop-btn,.garden-scene .garden-well-btn{bottom:12px;width:104px;height:104px;z-index:6}
-    .garden-scene .garden-laptop-btn{left:12px}.garden-scene .garden-well-btn{right:12px}
-    .garden-scene #garden-mature-btn{right:10px;bottom:104px;z-index:7;padding:7px 10px;font-size:.78rem}
     .garden-well-panel{position:relative;overflow:visible!important}
     #garden-well-select-menu{position:absolute;z-index:20;inset:62px 14px 14px;display:none!important;overflow:auto;background:#fff;border:2px solid #86b87b;border-radius:14px;padding:14px;box-shadow:0 12px 35px #0005}
     #garden-well-select-menu[style*="display: block"]{display:block!important}
     #garden-well-select-menu .garden-grid{max-height:100%;overflow:auto}
     .garden-cart-trigger .garden-cart-badge{display:none}
     .garden-cart-trigger.has-items .garden-cart-badge{display:flex}
-    #garden-mature-btn{position:absolute;right:18px;bottom:18px;z-index:15002;background:#2563eb;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:800;box-shadow:0 4px 14px #0004}
     .garden-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.garden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.garden-item{border:1px solid #cbd5e1;border-radius:12px;padding:9px;text-align:center;background:#f8fafc}.garden-item img{width:74px;height:74px;object-fit:contain}.garden-item button,.garden-panel button{border:0;border-radius:8px;background:#2563eb;color:white;font-weight:800;padding:8px 11px;cursor:pointer}.garden-close{position:sticky;top:0;float:right;background:#dc2626!important;z-index:2}
     .garden-well-scene{position:relative;width:min(620px,90vw);margin:auto}.garden-well-scene>img{width:100%;display:block}.garden-portal{position:absolute;width:48%;height:64%;left:26%;top:18%;object-fit:contain;cursor:pointer;filter:drop-shadow(0 0 15px #6ee7ff);animation:portalPulse 1.7s ease-in-out infinite alternate}@keyframes portalPulse{to{transform:scale(1.07);filter:drop-shadow(0 0 25px #a5f3fc)}}
-    @media(max-width:600px){.garden-scene{max-width:100%;max-height:300px}.garden-land,.garden-water{left:2%;width:96%;grid-template-columns:repeat(5,1fr);gap:3px;padding:4px}.garden-plot{min-height:42px}.garden-scene .garden-laptop-btn,.garden-scene .garden-well-btn{bottom:12px;width:104px;height:104px;z-index:6}}
+    @media(max-width:600px){.garden-scene{max-width:100%;max-height:420px}.garden-land,.garden-water{left:2%;width:96%;height:30%;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px}.garden-land{top:4%}.garden-water{bottom:32%}.garden-plot{min-height:42px;max-height:64px}.garden-laptop-btn,.garden-well-btn{bottom:8px;width:94px;height:94px}.garden-laptop-btn{left:16px}.garden-well-btn{right:16px}}
     #toast-container{left:auto!important;right:max(18px,env(safe-area-inset-right))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;transform:none!important;align-items:flex-end;max-width:min(420px,calc(100vw - 28px))!important}
-    #garden-mature-btn{right:18px;bottom:18px}
     .garden-cart-trigger{z-index:5}
-    @media(max-width:600px){.garden-scene{max-height:420px}.garden-laptop-btn,.garden-well-btn{width:88px;height:88px;bottom:10px}.garden-cart-trigger{right:14px;top:56px;width:40px;height:40px}}
+    @media(max-width:600px){.garden-cart-trigger{right:14px;top:56px;width:40px;height:40px}}
   `;document.head.appendChild(style);
   function addUI(){
     const gardenButton=$('garden-open-btn');if(gardenButton)gardenButton.onclick=openGarden;
     if(!$('modal-plants-inventory')){const inv=document.createElement('div');inv.id='modal-plants-inventory';inv.className='modal-overlay';inv.innerHTML=`<div class="modal-card" style="max-width:760px;max-height:88vh;overflow:auto"><button class="modal-close" onclick="closePlantsInventory()">✖</button><h2>Plants</h2><div id="plants-inventory-content" class="rebuild-grid"></div></div>`;document.body.appendChild(inv);}
     if($('garden-modal'))return;
     const wrap=document.createElement('div');wrap.innerHTML=`
-      <div id="garden-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGarden()">Close</button><h2 id="garden-title">My Garden</h2><div class="garden-room-nav" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px"><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:0.8rem" onclick="changeGardenRoom(-1)">◀ Prev Room</button><strong id="garden-room-label" style="font-weight:bold;font-size:.95rem;color:#d97706">Room 1</strong><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:0.8rem" onclick="changeGardenRoom(1)">Next Room ▶</button></div><div class="garden-scene"><div class="garden-land" id="garden-land-plots"></div><div class="garden-water" id="garden-water-plots"></div><button class="garden-laptop-btn" onclick="openGardenLaptop()"><img src="https://i.ibb.co/hFgKvCkL/laptop.png" alt="Laptop"></button><button id="garden-mature-btn" onclick="openMaturePlantPicker()">Select mature plant</button></div></div></div>
+      <div id="garden-modal"><div class="garden-panel"><button class="garden-close" onclick="closeGarden()">Close</button><h2 id="garden-title">My Garden</h2><div class="garden-room-nav" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px"><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:0.8rem" onclick="changeGardenRoom(-1)">◀ Prev Room</button><strong id="garden-room-label" style="font-weight:bold;font-size:.95rem;color:#d97706">Room 1</strong><button class="modal-action-btn" style="width:auto;padding:4px 10px;font-size:0.8rem" onclick="changeGardenRoom(1)">Next Room ▶</button></div><div class="garden-scene"><div class="garden-land" id="garden-land-plots"></div><div class="garden-water" id="garden-water-plots"></div><button class="garden-laptop-btn" type="button" onclick="openGardenLaptop()" aria-label="Open Laptop"><img src="https://i.ibb.co/hFgKvCkL/laptop.png" alt="Laptop"></button><button class="garden-well-btn" type="button" onclick="openWaterWell()" aria-label="Open Water Well"><img src="${WATER_WELL}" alt="Water Well"></button></div></div></div>
       <div id="garden-laptop-modal"><div class="garden-panel garden-laptop-panel"><button class="garden-close" onclick="closeGardenLaptop()">Close</button><h2 class="garden-laptop-title">Laptop</h2><button type="button" class="garden-cart-trigger" onclick="openGardenCart()" aria-label="Open cart"><img src="https://i.ibb.co/dsFgvKdL/cart.png" alt="Shopping Cart"><span id="garden-cart-badge" class="garden-cart-badge">0</span></button><div class="garden-tabs"><button onclick="showSeedTab('land')">Land Seeds</button><button onclick="showSeedTab('water')">Water Seeds</button><button onclick="showSellPlants()">Sell Products</button></div><div id="garden-laptop-content"></div></div></div>
       <div id="garden-well-modal"><div class="garden-panel garden-well-panel"><button class="garden-close" onclick="closeWaterWell()">Close</button><h2>Water Well</h2><div class="garden-well-scene"><img src="${WELL_INSIDE}" alt="Water Well inside"><div id="garden-well-portal-slot"></div></div><div style="display:flex;justify-content:center;margin-top:10px"><button id="garden-well-select-btn" onclick="openWellSelect()">Select</button></div><div id="garden-well-select-menu" style="display:none"><div id="garden-well-inventory" class="garden-grid"></div></div><p id="garden-well-status" style="text-align:center;color:#64748b">A mysterious well. Be careful what you throw in.</p></div></div>
       <div id="garden-order-modal"><div class="garden-panel" style="max-width:420px;text-align:center"><h2 id="garden-order-title">Your order is on its way</h2><img id="garden-order-box" src="${CLOSED_BOX}" style="width:150px;height:130px;object-fit:contain"><p id="garden-order-text">Your seeds will arrive in 2–3 minutes.</p><button id="garden-order-open-btn" onclick="openGardenOrderBox()" style="display:none">Open Box</button><div id="garden-order-contents"></div><button onclick="document.getElementById('garden-order-modal').style.display='none'">Close</button></div></div>`;
