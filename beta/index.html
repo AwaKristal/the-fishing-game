@@ -12199,6 +12199,21 @@
     #garden-modal .garden-laptop-btn{left:1%}
     #garden-modal .garden-well-btn{right:1%}
     #garden-well-select-menu{inset:96px 14px 14px}
+    #garden-modal .garden-land{top:37%;height:16%;align-items:end}
+    #garden-modal .garden-water{top:63%;height:14%;align-items:center}
+    #garden-modal .garden-plot{justify-self:center;width:100%;height:100%;border:0;background:transparent;overflow:visible;align-items:flex-end}
+    #garden-modal .garden-plot.garden-empty{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #111;align-items:center}
+    #garden-modal .garden-empty span{color:#111!important;text-shadow:none!important;font-size:18px;line-height:1}
+    #garden-modal .garden-empty:hover{background:#fde68a}
+    @media(min-width:700px){
+      #garden-modal .garden-panel{max-width:900px}
+      #garden-modal .garden-scene{background-size:70% 100%}
+      #garden-modal .garden-land{left:25.5%;width:49%}
+      #garden-modal .garden-water{left:33%;width:34%}
+      #garden-modal .garden-laptop-btn,#garden-modal .garden-well-btn{width:14%}
+      #garden-modal .garden-laptop-btn{left:.5%}
+      #garden-modal .garden-well-btn{right:.5%}
+    }
   `;document.head.appendChild(style);
   function addUI(){
     const gardenButton=$('garden-open-btn');if(gardenButton)gardenButton.onclick=openGarden;
@@ -12213,7 +12228,7 @@
   }
   async function refreshGardenServerTime(){const r=ref();await r.update({__gardenServerClock:firebase.firestore.FieldValue.serverTimestamp()});const snap=await r.get(),stamp=(snap.data()||{}).__gardenServerClock;if(stamp&&typeof stamp.toDate==='function')gardenNow=stamp.toDate().getTime();await r.update({__gardenServerClock:firebase.firestore.FieldValue.delete()});return gardenNow;}
   async function loadGarden(){await refreshGardenServerTime();const snap=await ref().get();const d=snap.data()||{};gardenData={seeds:d.gardenSeeds||{},plants:d.gardenPlants||[],orders:d.gardenOrders||[],roomsOwned:Math.max(1,Number(d.gardenRoomsOwned)||1),sellSelection:[]};gardenRoomIndex=Math.min(gardenRoomIndex,gardenData.roomsOwned-1);renderGarden();}
-  function renderGarden(){if($('garden-room-label'))$('garden-room-label').textContent=`Room ${gardenRoomIndex+1} / ${Math.max(1,Number(gardenData.roomsOwned)||1)}`;['land','water'].forEach(kind=>{const el=$(`garden-${kind}-plots`);if(!el)return;const items=gardenData.plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).slice(0,5);el.innerHTML=Array.from({length:5},(_,i)=>{const p=items[i];if(!p)return `<div class="garden-plot" onclick="plantInPlot('${kind}',${i})"><span style="color:white;font-weight:800;text-shadow:0 1px 3px #000">+</span></div>`;const def=SEEDS.find(x=>x.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow;const age=Math.max(0,gardenNow-planted);const stage=Math.min(2,Math.floor(age/60000));return `<div class="garden-plot" title="${def?.name||p.seedId}"><img src="${def?.stages[stage]||''}" alt="${def?.name||'Plant'}"><small>${def?.name||'Plant'} · ${['Baby Plant',kind==='land'?'Seedling':'Almost','Mature'][stage]}</small></div>`;}).join('');});}
+  function renderGarden(){if($('garden-room-label'))$('garden-room-label').textContent=`Room ${gardenRoomIndex+1} / ${Math.max(1,Number(gardenData.roomsOwned)||1)}`;['land','water'].forEach(kind=>{const el=$(`garden-${kind}-plots`);if(!el)return;const items=gardenData.plants.filter(p=>p.kind===kind&&(Number(p.roomIndex)||0)===gardenRoomIndex).slice(0,5);el.innerHTML=Array.from({length:5},(_,i)=>{const p=items[i];if(!p)return `<div class="garden-plot garden-empty" onclick="plantInPlot('${kind}',${i})"><span style="color:white;font-weight:800;text-shadow:0 1px 3px #000">+</span></div>`;const def=SEEDS.find(x=>x.id===p.seedId);const planted=p.plantedAt&&typeof p.plantedAt.toDate==='function'?p.plantedAt.toDate().getTime():Number(p.plantedAt)||gardenNow;const age=Math.max(0,gardenNow-planted);const stage=Math.min(2,Math.floor(age/60000));return `<div class="garden-plot" title="${def?.name||p.seedId}"><img src="${def?.stages[stage]||''}" alt="${def?.name||'Plant'}"><small>${def?.name||'Plant'} · ${['Baby Plant',kind==='land'?'Seedling':'Almost','Mature'][stage]}</small></div>`;}).join('');});}
   window.changeGardenRoom=delta=>{const max=Math.max(1,Number(gardenData.roomsOwned)||1);gardenRoomIndex=(gardenRoomIndex+Number(delta||0)+max)%max;renderGarden();};
   window.openGarden=async()=>{addUI();try{if(!auth.currentUser)throw Error('Log in to visit your Garden.');await loadGarden();const title=$('garden-title');if(title){const profile=(await ref().get()).data()||{};title.textContent=`${profile.username||'User'}'s Garden`;}$('garden-modal').style.display='flex';}catch(e){toast(e.message);}};
   window.closeGarden=()=>$('garden-modal').style.display='none';
@@ -12256,7 +12271,7 @@
       const original=$('modal-achievements')?.querySelector('.modal-card');if(!original)throw Error('Achievements interface is unavailable.');
       let modal=$('profile-achievements-view');
       if(!modal){modal=document.createElement('div');modal.id='profile-achievements-view';modal.className='modal-overlay';modal.style.zIndex='16000';modal.innerHTML='<div class="modal-card" style="max-height:90vh;overflow:auto"><button class="modal-close" type="button" aria-label="Close">✖</button><div id="profile-achievements-clone-content"></div></div>';document.body.appendChild(modal);}
-      const source=original.cloneNode(true);source.querySelector('.modal-close')?.remove();
+      const source=original.cloneNode(true);source.querySelector('.modal-close')?.remove();source.className='';source.removeAttribute('style');
       source.querySelector('#achievements-regular-tab')?.removeAttribute('onclick');
       source.querySelector('#achievements-limited-tab')?.removeAttribute('onclick');
       source.querySelector('#achievements-limited-category')?.removeAttribute('onchange');
@@ -12290,7 +12305,7 @@
       const renderPage=()=>{
         const cards=getActiveAchievementCards();const pages=Math.max(1,Math.ceil(cards.length/5));
         page=Math.max(0,Math.min(pages-1,page));
-        cards.forEach((card,i)=>{card.style.display=(i>=page*5&&i<(page+1)*5)?'flex':'none';});
+        cards.forEach((card,i)=>{const show=i>=page*5&&i<(page+1)*5;card.hidden=!show;card.style.display=show?'flex':'none';});
         const label=source.querySelector('#achievements-page');if(label)label.textContent=`${page+1} / ${pages}`;
         const prev=source.querySelector('#achievements-previous'),next=source.querySelector('#achievements-next');
         if(prev)prev.disabled=page===0;if(next)next.disabled=page>=pages-1;
