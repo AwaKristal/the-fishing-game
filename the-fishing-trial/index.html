@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Fishing Trial</title>
+  <link rel="icon" href="https://i.ibb.co/9kXm4Td4/icon.png">
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --navy: #1e3a8a;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --border: #cbd5e1;
+      --text: #1f2937;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f1f5f9;
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    button, input { font: inherit; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--blue); transform: translateY(-1px); }
+    button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+    .hidden { display: none !important; }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .panel {
+      width: min(620px, 96vw);
+      padding: 24px;
+      border: 2px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: 0 12px 32px #0f172a18;
+      text-align: center;
+    }
+    .panel h1, .panel h2 { color: var(--navy); }
+    .panel h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    .panel p { line-height: 1.5; }
+    .panel-subtitle { color: var(--muted); margin: 0 0 18px; }
+    .access-status {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .button-row, .auth-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 12px 0;
+    }
+    .auth-row input {
+      min-width: 190px;
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--soft);
+      color: var(--text);
+    }
+    .secondary-button { background: #64748b; }
+    .secondary-button:hover:not(:disabled) { background: #475569; }
+    .small-note { margin-top: 18px; color: var(--muted); font-size: .82rem; }
+
+    .trial-header {
+      width: min(1180px, 98vw);
+      margin: 18px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .trial-brand { display: flex; align-items: center; gap: 10px; color: var(--navy); }
+    .trial-brand img { width: 42px; height: 42px; object-fit: contain; }
+    .trial-brand h1 { margin: 0; font-size: 1.25rem; }
+    .trial-tag { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .arena-wrap { width: min(1180px, 98vw); margin: 0 auto 20px; }
+    .arena {
+      position: relative;
+      width: 100%;
+      height: min(760px, calc(100dvh - 110px));
+      min-height: 590px;
+      overflow: hidden;
+      border: 2px solid #93c5fd;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 43%, #bfdbfe 44%, #7dd3fc 100%);
+      box-shadow: 0 12px 34px #0f172a20;
+    }
+    .arena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 100%, #ffffff55, transparent 58%);
+      z-index: 1;
+    }
+    .arena-stats {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      z-index: 10;
+    }
+    .stat-card {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffffed;
+      color: var(--navy);
+      font-size: .88rem;
+      font-weight: 900;
+      box-shadow: 0 2px 6px #0f172a12;
+    }
+    .player-health {
+      position: absolute;
+      top: 62px;
+      left: 14px;
+      z-index: 8;
+      width: 180px;
+      height: 15px;
+      overflow: hidden;
+      border: 1px solid #64748b;
+      border-radius: 20px;
+      background: #e2e8f0;
+    }
+    .player-health-fill { width: 100%; height: 100%; background: #22c55e; transition: width .2s; }
+    .boss-image {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      z-index: 3;
+      width: min(38%, 340px);
+      height: 230px;
+      object-fit: contain;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 7px 9px #0f172a35);
+    }
+    .boss-health {
+      position: absolute;
+      top: calc(15% + 218px);
+      left: 24%;
+      z-index: 4;
+      width: 52%;
+      height: 19px;
+      overflow: hidden;
+      border: 1px solid #64748b;
+      border-radius: 20px;
+      background: #e2e8f0;
+    }
+    .boss-health-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); transition: width .25s; }
+    .battle-hint {
+      position: absolute;
+      top: 91px;
+      left: 50%;
+      z-index: 7;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 8px 12px;
+      transform: translateX(-50%);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffffed;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 900;
+      text-align: center;
+    }
+    .plant-status {
+      position: absolute;
+      top: 135px;
+      left: 13px;
+      z-index: 7;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffffeb;
+      color: var(--navy);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .bubble {
+      position: absolute;
+      z-index: 6;
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff, #60c8ee 62%, #1686b5);
+      box-shadow: 0 0 13px #2563eb55;
+      animation: bubble-float 1s ease-in-out infinite alternate;
+    }
+    .bubble.bomb {
+      border-color: #64748b;
+      background: radial-gradient(circle at 30% 25%, #cbd5e1, #475569 68%, #0f172a);
+      box-shadow: 0 0 12px #0f172a55;
+    }
+    @keyframes bubble-float { to { margin-top: -8px; } }
+    .approach, .shark {
+      position: absolute;
+      z-index: 8;
+      object-fit: contain;
+      cursor: pointer;
+      filter: drop-shadow(0 5px 7px #0f172a40);
+    }
+    .approach { width: 165px; height: 125px; }
+    .shark { width: 150px; height: 105px; }
+    .battle-log {
+      position: absolute;
+      right: 12px;
+      bottom: 86px;
+      left: 12px;
+      z-index: 9;
+      max-height: 76px;
+      overflow: auto;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffffed;
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+      pointer-events: none;
+    }
+    .battle-controls {
+      position: absolute;
+      right: 10px;
+      bottom: 12px;
+      left: 10px;
+      z-index: 11;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .battle-controls button { border: 1px solid #1e40af; }
+    #quit-btn { background: #64748b; border-color: #64748b; }
+    .catch-popup {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      z-index: 12;
+      min-width: 150px;
+      padding: 10px 16px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      background: var(--soft);
+      box-shadow: 0 8px 24px #0f172a40;
+      text-align: center;
+    }
+    .catch-popup img { width: 100px; height: 76px; object-fit: contain; }
+    .catch-popup strong { display: block; color: var(--navy); }
+    .reward-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #0f172aaf;
+    }
+    .reward-card {
+      width: min(520px, 96%);
+      padding: 24px;
+      border: 2px solid var(--border);
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 15px 40px #0005;
+      text-align: center;
+    }
+    .reward-card h2 { margin-top: 0; color: var(--navy); }
+    .reward-card img { width: 190px; height: 140px; object-fit: contain; }
+    .reward-text { min-height: 58px; margin: 12px 0; color: var(--navy); font-size: 1.12rem; font-weight: 900; }
+
+    @media (max-width: 650px) {
+      .page-shell { padding: 10px; }
+      .panel { padding: 18px; }
+      .trial-header { margin-top: 9px; padding: 0 5px; }
+      .trial-brand h1 { font-size: 1.05rem; }
+      .trial-tag { font-size: .72rem; }
+      .arena-wrap { width: 100%; }
+      .arena { height: 95dvh; min-height: 570px; border-radius: 12px; }
+      .arena-stats { top: 8px; left: 8px; right: 8px; gap: 5px; }
+      .stat-card { padding: 6px 7px; font-size: .72rem; }
+      .player-health { top: 52px; left: 9px; width: 125px; }
+      .battle-hint { top: 76px; font-size: .75rem; }
+      .plant-status { top: 113px; left: 8px; max-width: calc(100% - 16px); font-size: .72rem; }
+      .boss-image { top: 21%; width: 55%; height: 165px; }
+      .boss-health { top: calc(21% + 153px); left: 14%; width: 72%; }
+      .approach { width: 125px; height: 95px; }
+      .shark { width: 110px; height: 80px; }
+      .battle-log { bottom: 118px; right: 8px; left: 8px; font-size: .8rem; }
+      .battle-controls { bottom: 8px; gap: 5px; }
+      .battle-controls button { padding: 8px 9px; font-size: .74rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="access-screen" class="page-shell">
+    <section class="panel">
+      <h1>The Fishing Trial</h1>
+      <p class="panel-subtitle">A challenge hidden beneath the Water Well.</p>
+      <p id="access-message" class="access-status">Checking your portal access…</p>
+      <div id="access-actions" class="button-row hidden">
+        <button id="start-fight-btn" type="button">Start Boss Fight</button>
+      </div>
+      <div id="no-access-actions" class="button-row hidden">
+        <button id="return-main-btn" type="button">Return to The Fishing Game</button>
+      </div>
+      <div class="button-row">
+        <button id="switch-account-btn" class="secondary-button hidden" type="button">Change Account</button>
+      </div>
+      <div id="login-area" class="hidden">
+        <p>Sign in with the account that opened the portal.</p>
+        <div class="auth-row">
+          <input id="email" type="email" placeholder="Email" autocomplete="username">
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        </div>
+        <button id="login-btn" type="button">Sign In</button>
+        <p id="login-error" role="alert" style="color:#b91c1c"></p>
+      </div>
+      <p class="small-note">Your trial garden, plants, Trial Coins, and fish catches are temporary. They will never be added to your main inventory.</p>
+    </section>
+  </main>
+
+  <header id="trial-header" class="trial-header hidden">
+    <div class="trial-brand">
+      <img src="https://i.ibb.co/9kXm4Td4/icon.png" alt="The Fishing Game">
+      <div><h1>The Fishing Trial</h1><span class="trial-tag">The Water Well challenge</span></div>
+    </div>
+    <span class="trial-tag">Everything in this fight is temporary</span>
+  </header>
+
+  <main id="fight-screen" class="arena-wrap hidden">
+    <section id="arena" class="arena" aria-label="The Fishing Trial boss arena">
+      <div class="arena-stats">
+        <div id="stage-label" class="stat-card">Stage 1 / 4</div>
+        <div id="boss-hp-label" class="stat-card">Goldfish: 1500 / 1500</div>
+        <div id="timer-label" class="stat-card">15:00</div>
+        <div id="trial-coins-label" class="stat-card">Trial Coins: 80</div>
+      </div>
+      <div class="player-health"><div id="player-fill" class="player-health-fill"></div></div>
+      <div id="battle-hint" class="battle-hint">Pop the bubbles before they burst!</div>
+      <div id="plant-status" class="plant-status">Temporary garden: 0 plants</div>
+      <img id="boss-image" class="boss-image" src="https://i.ibb.co/mVvd9R3Y/goldfish.png" alt="Old Goldfish boss">
+      <div class="boss-health"><div id="boss-fill" class="boss-health-fill"></div></div>
+      <div id="battle-log" class="battle-log" aria-live="polite">The old Goldfish emerges from the deep…</div>
+
+      <div id="fish-catch-popup" class="catch-popup hidden">
+        <img id="fish-catch-image" alt="Fish caught during the trial">
+        <strong id="fish-catch-name"></strong>
+      </div>
+
+      <div class="battle-controls">
+        <button id="fish-btn" type="button">Fish</button>
+        <button id="plant-btn" type="button">Buy Plant · 40 Trial Coins</button>
+        <button id="heal-btn" type="button">Use Plant</button>
+        <button id="quit-btn" type="button">Abandon Trial</button>
+      </div>
+
+      <div id="reward-layer" class="reward-layer hidden">
+        <div class="reward-card">
+          <h2>The Fishing Trial</h2>
+          <img id="reward-img" src="https://i.ibb.co/Ng4XZ27M/mechashark.png" alt="Mecha Shark reward">
+          <div id="reward-text" class="reward-text"></div>
+          <button id="reward-continue" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAqd4GXj6YKm_7c5TF5mIGPPbo1pk4mKig",
+      authDomain: "the-fishing-game-digitalized.firebaseapp.com",
+      projectId: "the-fishing-game-digitalized",
+      storageBucket: "the-fishing-game-digitalized.firebasestorage.app",
+      messagingSenderId: "543997573488",
+      appId: "1:543997573488:web:5f40d69af320e6d1f977b5",
+      measurementId: "G-54GSL312X2"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const MAIN_URL = "https://awakristal.github.io/the-fishing-game/";
+    const BOSS_MAX_HP = 1500;
+    const PLAYER_MAX_HP = 150;
+    const TRIAL_LENGTH_SECONDS = 15 * 60;
+    const SESSION_KEY = "tfTrialState";
+    const $ = id => document.getElementById(id);
+
+    let accessUid = null;
+    let game = null;
+    let hazardTimers = [];
+    let gameClock = null;
+    let ended = false;
+    let lastFishAction = 0;
+    let musicContext = null;
+    let musicTimer = null;
+    let musicStep = 0;
+    let rewardStep = 0;
+    let trialWasWon = false;
+    let accessCheckSequence = 0;
+
+    const playerRef = uid => db.collection("jugadores").doc(uid);
+
+    function clearGameTimers() {
+      hazardTimers.forEach(timer => {
+        clearTimeout(timer);
+        clearInterval(timer);
+      });
+      hazardTimers = [];
+      if (gameClock) clearInterval(gameClock);
+      gameClock = null;
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+    }
+
+    function showAccess(message, hasAccess) {
+      $("access-message").textContent = message;
+      $("access-actions").classList.toggle("hidden", !hasAccess);
+      $("no-access-actions").classList.toggle("hidden", hasAccess);
+      $("switch-account-btn").classList.remove("hidden");
+      $("login-area").classList.add("hidden");
+    }
+
+    function showLogin(message) {
+      accessUid = null;
+      $("access-message").textContent = message;
+      $("access-actions").classList.add("hidden");
+      $("no-access-actions").classList.add("hidden");
+      $("switch-account-btn").classList.add("hidden");
+      $("login-area").classList.remove("hidden");
+    }
+
+    async function refreshAccess() {
+      const sequence = ++accessCheckSequence;
+      const user = auth.currentUser;
+
+      if (!user) {
+        showLogin("Sign in to check your portal access.");
+        return;
+      }
+
+      const uid = user.uid;
+      accessUid = uid;
+
+      if (!user.emailVerified) {
+        showAccess("Please verify your email before entering The Fishing Trial.", false);
+        return;
+      }
+
+      try {
+        const snapshot = await playerRef(uid).get();
+        if (sequence !== accessCheckSequence || !auth.currentUser || auth.currentUser.uid !== uid) return;
+        const data = snapshot.data() || {};
+
+        if (data.accessPortal === true && data.trialActive !== true) {
+          showAccess("Portal access confirmed. You may begin the boss fight.", true);
+        } else if (data.trialActive === true) {
+          showAccess("A trial is already active for this account in another session. Return to the tab where it was started.", false);
+        } else {
+          showAccess("You don't have access here. Return to the main game and find the portal.", false);
+        }
+      } catch (error) {
+        if (sequence !== accessCheckSequence || !auth.currentUser || auth.currentUser.uid !== uid) return;
+        showAccess("Could not verify your access. Please try again. " + error.message, false);
+      }
+    }
+
+    $("return-main-btn").addEventListener("click", () => {
+      window.location.href = MAIN_URL;
+    });
+
+    $("login-btn").addEventListener("click", async () => {
+      try {
+        await auth.signInWithEmailAndPassword($("email").value.trim(), $("password").value);
+        $("login-error").textContent = "";
+      } catch (error) {
+        $("login-error").textContent = error.message;
+      }
+    });
+
+    $("switch-account-btn").addEventListener("click", async () => {
+      if (game && !ended) await loseTrial("You changed accounts during the trial.");
+      clearGameTimers();
+      sessionStorage.removeItem(SESSION_KEY);
+      await auth.signOut();
+      $("email").value = "";
+      $("password").value = "";
+      showLogin("Signed out. Sign in with the account that opened the portal.");
+    });
+
+    auth.onAuthStateChanged(async user => {
+      if (game && !ended && (!user || user.uid !== accessUid)) {
+        await loseTrial("Your account changed during the trial.");
+        return;
+      }
+
+      if (!user) {
+        await refreshAccess();
+        return;
+      }
+      if (game && ended && user.uid !== accessUid) {
+        await refreshAccess();
+        return;
+      }
+
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        if (saved && saved.uid === user.uid) {
+          const snapshot = await playerRef(user.uid).get();
+          if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+          if (snapshot.exists && snapshot.data().trialActive === true) {
+            accessUid = user.uid;
+            startFight(saved);
+            return;
+          }
+          sessionStorage.removeItem(SESSION_KEY);
+        } else if (saved && saved.uid !== user.uid) {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      } catch (error) {
+        sessionStorage.removeItem(SESSION_KEY);
+      }
+
+      await refreshAccess();
+    });
+
+    $("start-fight-btn").addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+      const uid = user.uid;
+      const ref = playerRef(uid);
+      const button = $("start-fight-btn");
+      button.disabled = true;
+
+      try {
+        await db.runTransaction(async transaction => {
+          const snapshot = await transaction.get(ref);
+          if (!snapshot.exists) throw new Error("Player profile not found.");
+          const data = snapshot.data() || {};
+          if (!auth.currentUser || auth.currentUser.uid !== uid) throw new Error("Account changed.");
+          if (data.accessPortal !== true) throw new Error("This account has no portal access.");
+          if (data.trialActive === true) throw new Error("A trial is already active for this account.");
+
+          transaction.update(ref, {
+            accessPortal: false,
+            portalOpen: false,
+            portalAccessConsumedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            trialActive: true,
+            trialStartedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        });
+
+        if (!auth.currentUser || auth.currentUser.uid !== uid) throw new Error("Account changed.");
+        accessUid = uid;
+        const initialState = {
+          uid,
+          startedAt: Date.now(),
+          hp: BOSS_MAX_HP,
+          playerHp: PLAYER_MAX_HP,
+          coins: 80,
+          plants: 0,
+          fish: 0
+        };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(initialState));
+        startFight(initialState);
+      } catch (error) {
+        $("access-message").textContent = error.message;
+        await refreshAccess();
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function stageNow() {
+      if (game.hp > BOSS_MAX_HP * 0.75) return 1;
+      if (game.hp > BOSS_MAX_HP * 0.50) return 2;
+      if (game.hp > BOSS_MAX_HP * 0.25) return 3;
+      return 4;
+    }
+
+    function stageHint(stage) {
+      const hints = {
+        1: "Stage 1 · Pop the blue bubbles before they burst!",
+        2: "Stage 2 · More bubbles are coming. Avoid the black bomb bubbles!",
+        3: "Stage 3 · The Goldfish is approaching. Click it quickly to repel it!",
+        4: "Stage 4 · Redirect open-mouth Mecha Sharks into the Goldfish!"
+      };
+      return hints[stage];
+    }
+
+    function updateBars() {
+      if (!game) return;
+      const stage = stageNow();
+      $("boss-fill").style.width = Math.max(0, game.hp / BOSS_MAX_HP * 100) + "%";
+      $("boss-hp-label").textContent = `Goldfish: ${Math.ceil(game.hp)} / ${BOSS_MAX_HP}`;
+      $("player-fill").style.width = Math.max(0, game.playerHp / PLAYER_MAX_HP * 100) + "%";
+      $("plant-status").textContent = `Temporary plants: ${game.plants} · Trial Coins: ${game.coins}`;
+      $("trial-coins-label").textContent = `Trial Coins: ${game.coins}`;
+      $("stage-label").textContent = `Stage ${stage} / 4`;
+      $("battle-hint").textContent = stageHint(stage);
+    }
+
+    function setLog(message) {
+      $("battle-log").textContent = message;
+    }
+
+    function saveTemporaryState() {
+      if (!game || !auth.currentUser || auth.currentUser.uid !== accessUid) return;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ ...game, uid: accessUid }));
+    }
+
+    function startBossMusic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!musicContext) musicContext = new AudioContextClass();
+        if (musicContext.state === "suspended") musicContext.resume();
+        if (musicTimer) clearInterval(musicTimer);
+
+        const notes = [73.42, 87.31, 110, 98, 73.42, 130.81, 110, 98, 65.41, 82.41, 98, 87.31];
+        musicStep = 0;
+        musicTimer = setInterval(() => {
+          if (ended || !musicContext) return;
+          const now = musicContext.currentTime;
+          const oscillator = musicContext.createOscillator();
+          const gain = musicContext.createGain();
+          oscillator.type = "triangle";
+          oscillator.frequency.value = notes[musicStep % notes.length];
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+          oscillator.connect(gain).connect(musicContext.destination);
+          oscillator.start(now);
+          oscillator.stop(now + 0.52);
+
+          if (musicStep % 4 === 0) {
+            const bass = musicContext.createOscillator();
+            const bassGain = musicContext.createGain();
+            bass.type = "sine";
+            bass.frequency.value = notes[musicStep % notes.length] / 2;
+            bassGain.gain.setValueAtTime(0.0001, now);
+            bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
+            bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+            bass.connect(bassGain).connect(musicContext.destination);
+            bass.start(now);
+            bass.stop(now + 0.4);
+          }
+          musicStep++;
+        }, 480);
+      } catch (error) {
+        console.warn("Boss music could not start:", error);
+      }
+    }
+
+    function startFight(savedState) {
+      const state = savedState || JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      if (!auth.currentUser || !state || state.uid !== auth.currentUser.uid || state.uid !== accessUid) {
+        sessionStorage.removeItem(SESSION_KEY);
+        refreshAccess();
+        return;
+      }
+
+      ended = false;
+      clearGameTimers();
+      startBossMusic();
+      game = {
+        uid: state.uid,
+        startedAt: Number(state.startedAt) || Date.now(),
+        hp: Math.min(BOSS_MAX_HP, Math.max(1, Number(state.hp) || BOSS_MAX_HP)),
+        playerHp: Math.min(PLAYER_MAX_HP, Math.max(1, Number(state.playerHp) || PLAYER_MAX_HP)),
+        coins: Math.max(0, Number(state.coins) || 0),
+        plants: Math.max(0, Number(state.plants) || 0),
+        fish: Math.max(0, Number(state.fish) || 0)
+      };
+
+      $("access-screen").classList.add("hidden");
+      $("trial-header").classList.remove("hidden");
+      $("fight-screen").classList.remove("hidden");
+      $("reward-layer").classList.add("hidden");
+      $("boss-image").style.display = "block";
+      updateBars();
+      setLog("The old Goldfish emerges from the deep…");
+      scheduleHazards();
+
+      gameClock = setInterval(() => {
+        if (ended || !game) return;
+        const elapsed = Math.floor((Date.now() - game.startedAt) / 1000);
+        const remaining = Math.max(0, TRIAL_LENGTH_SECONDS - elapsed);
+        const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const seconds = String(remaining % 60).padStart(2, "0");
+        $("timer-label").textContent = `${minutes}:${seconds}`;
+
+        if (remaining <= 0) {
+          loseTrial("Time is up. The Goldfish escaped.");
+          return;
+        }
+
+        // Every 15 seconds, one temporary plant is used to restore a little health.
+        if (elapsed > 0 && elapsed % 15 === 0 && game.plants > 0 && game.playerHp < PLAYER_MAX_HP) {
+          game.plants--;
+          game.playerHp = Math.min(PLAYER_MAX_HP, game.playerHp + 18);
+          setLog("A temporary garden plant restored 18 health.");
+          updateBars();
+        }
+        saveTemporaryState();
+      }, 1000);
+    }
+
+    function scheduleHazards() {
+      if (ended || !game) return;
+      const stage = stageNow();
+
+      if (stage === 1) {
+        spawnBubble(1);
+        hazardTimers.push(setTimeout(scheduleHazards, 1450));
+      } else if (stage === 2) {
+        spawnBubble(2);
+        hazardTimers.push(setTimeout(scheduleHazards, 900));
+      } else if (stage === 3) {
+        spawnBubble(2);
+        if (Math.random() < 0.38) spawnApproachingGoldfish();
+        hazardTimers.push(setTimeout(scheduleHazards, 1150));
+      } else {
+        spawnMechaShark();
+        hazardTimers.push(setTimeout(scheduleHazards, 3300));
+      }
+    }
+
+    function spawnBubble(stage) {
+      if (ended) return;
+      const bubble = document.createElement("button");
+      const isBomb = stage >= 2 && Math.random() < (stage === 2 ? 0.24 : 0.30);
+      bubble.type = "button";
+      bubble.className = "bubble" + (isBomb ? " bomb" : "");
+      bubble.setAttribute("aria-label", isBomb ? "Black bomb bubble" : "Blue bubble");
+      bubble.style.left = (5 + Math.random() * 88) + "%";
+      bubble.style.top = (27 + Math.random() * 47) + "%";
+      $("arena").appendChild(bubble);
+
+      let resolved = false;
+      const fuse = setTimeout(() => {
+        if (resolved || ended) return;
+        resolved = true;
+        bubble.remove();
+        damagePlayer(isBomb ? 15 : 8, isBomb ? "A black bomb bubble burst! You lost 15 health." : "A bubble burst before you popped it. You lost 8 health.");
+      }, stage === 1 ? 2600 : 1900);
+
+      bubble.addEventListener("click", () => {
+        if (resolved || ended) return;
+        resolved = true;
+        clearTimeout(fuse);
+        bubble.remove();
+        if (isBomb) {
+          damagePlayer(12, "You clicked a black bomb bubble! You lost 12 health.");
+        } else {
+          game.coins += 2;
+          setLog("Bubble popped! +2 temporary Trial Coins.");
+          updateBars();
+          saveTemporaryState();
+        }
+      });
+      hazardTimers.push(fuse);
+    }
+
+    function spawnApproachingGoldfish() {
+      if (ended) return;
+      const arena = $("arena");
+      const fish = document.createElement("img");
+      fish.className = "approach";
+      fish.src = "https://i.ibb.co/mVvd9R3Y/goldfish.png";
+      fish.alt = "Approaching Goldfish";
+      fish.style.left = "-175px";
+      fish.style.top = (30 + Math.random() * 23) + "%";
+      arena.appendChild(fish);
+
+      let resolved = false;
+      let x = -175;
+      const move = setInterval(() => {
+        if (ended || resolved) { clearInterval(move); return; }
+        x += 4.5;
+        fish.style.left = x + "px";
+        if (x > arena.clientWidth + 20) {
+          resolved = true;
+          clearInterval(move);
+          clearTimeout(deadline);
+          fish.remove();
+          damagePlayer(100, "The Goldfish reached you! You lost 100 health.");
+        }
+      }, 30);
+      const deadline = setTimeout(() => {
+        if (resolved || ended) return;
+        resolved = true;
+        clearInterval(move);
+        fish.remove();
+        damagePlayer(100, "You did not repel the Goldfish in time. You lost 100 health.");
+      }, 3600);
+
+      fish.addEventListener("click", () => {
+        if (resolved || ended) return;
+        resolved = true;
+        clearInterval(move);
+        clearTimeout(deadline);
+        fish.remove();
+        damageBoss(8, "You repelled the approaching Goldfish! Boss took 8 damage.");
+      });
+      hazardTimers.push(move, deadline);
+    }
+
+    function spawnMechaShark() {
+      if (ended) return;
+      const arena = $("arena");
+      const fromRight = Math.random() < 0.5;
+      const mouthOpen = Math.random() < 0.48;
+      const shark = document.createElement("img");
+      shark.className = "shark";
+      shark.src = mouthOpen
+        ? "https://i.ibb.co/0pS0g2tD/mechasharkmouthopen.png"
+        : "https://i.ibb.co/Ng4XZ27M/mechashark.png";
+      shark.alt = mouthOpen ? "Open-mouth Mecha Shark" : "Closed-mouth Mecha Shark";
+      shark.style.top = (29 + Math.random() * 38) + "%";
+
+      const startX = fromRight ? arena.clientWidth + 20 : -165;
+      shark.style.left = startX + "px";
+      if (fromRight) shark.style.transform = "scaleX(-1)";
+      arena.appendChild(shark);
+
+      let x = startX;
+      let resolved = false;
+      const speed = fromRight ? -5.8 : 5.8;
+      const move = setInterval(() => {
+        if (ended || resolved) { clearInterval(move); return; }
+        x += speed;
+        shark.style.left = x + "px";
+        const offscreen = fromRight ? x < -180 : x > arena.clientWidth + 25;
+        if (offscreen) {
+          resolved = true;
+          clearInterval(move);
+          shark.remove();
+          if (mouthOpen) damagePlayer(30, "An open-mouth Mecha Shark escaped and hit you! You lost 30 health.");
+        }
+      }, 30);
+
+      shark.addEventListener("click", () => {
+        if (resolved || ended) return;
+        resolved = true;
+        clearInterval(move);
+        shark.remove();
+        if (!mouthOpen) {
+          setLog("That Mecha Shark had its mouth closed. It could not attack.");
+          return;
+        }
+        damageBoss(16, "You redirected the open-mouth Mecha Shark into the Goldfish! Boss took 16 damage.");
+      });
+      hazardTimers.push(move);
+    }
+
+    function damagePlayer(amount, message) {
+      if (ended || !game) return;
+      game.playerHp = Math.max(0, game.playerHp - amount);
+      setLog(message);
+      updateBars();
+      saveTemporaryState();
+      if (game.playerHp <= 0) loseTrial("Your health reached zero. The trial is over.");
+    }
+
+    function damageBoss(amount, message) {
+      if (ended || !game) return;
+      game.hp = Math.max(0, game.hp - amount);
+      setLog(message);
+      updateBars();
+      saveTemporaryState();
+      if (game.hp <= 0) winTrial();
+    }
+
+    $("fish-btn").addEventListener("click", () => {
+      if (ended || !game) return;
+      const now = Date.now();
+      if (now - lastFishAction < 4500) {
+        setLog("Your fishing line needs a moment. Try again shortly.");
+        return;
+      }
+      lastFishAction = now;
+
+      const isSnack = Math.random() < 0.015;
+      const fishName = isSnack ? "Goldfish Snack" : "Goldfish";
+      const image = isSnack
+        ? "https://i.ibb.co/zhCjSWgc/goldfishsnack.png"
+        : "https://i.ibb.co/ZpmhTRjJ/goldfish2.png";
+
+      game.fish++;
+      $("fish-catch-image").src = image;
+      $("fish-catch-name").textContent = fishName;
+      $("fish-catch-popup").classList.remove("hidden");
+      setTimeout(() => $("fish-catch-popup").classList.add("hidden"), 1350);
+
+      const stage = stageNow();
+      if (stage === 4) {
+        setLog(`${fishName} caught! Fishing cannot damage the boss during Stage 4.`);
+      } else {
+        const damage = isSnack ? 30 : 4;
+        damageBoss(damage, isSnack
+          ? "A very rare Goldfish Snack! The boss took 30 damage."
+          : "You caught a Goldfish! The boss took 4 damage.");
+      }
+      saveTemporaryState();
+    });
+
+    $("plant-btn").addEventListener("click", () => {
+      if (ended || !game) return;
+      const price = 40;
+      if (game.coins < price) {
+        setLog("You need 40 Trial Coins to buy a temporary plant.");
+        return;
+      }
+      game.coins -= price;
+      game.plants++;
+      setLog("A temporary trial plant was added to your garden. It will restore health slowly.");
+      updateBars();
+      saveTemporaryState();
+    });
+
+    $("heal-btn").addEventListener("click", () => {
+      if (ended || !game) return;
+      if (game.plants <= 0) {
+        setLog("You do not have any temporary trial plants.");
+        return;
+      }
+      if (game.playerHp >= PLAYER_MAX_HP) {
+        setLog("Your health is already full.");
+        return;
+      }
+      game.plants--;
+      game.playerHp = Math.min(PLAYER_MAX_HP, game.playerHp + 25);
+      setLog("You used a temporary plant and restored 25 health.");
+      updateBars();
+      saveTemporaryState();
+    });
+
+    $("quit-btn").addEventListener("click", () => {
+      if (ended) return;
+      if (confirm("Abandon the trial? Your portal access has already been consumed.")) {
+        loseTrial("You abandoned the trial.");
+      }
+    });
+
+    async function closeTrialRun(uid) {
+      if (!uid) return;
+      try {
+        await playerRef(uid).update({
+          trialActive: false,
+          trialEndedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (error) {
+        console.warn("Could not close trial state:", error);
+      }
+    }
+
+    async function winTrial() {
+      if (ended) return;
+      ended = true;
+      const uid = accessUid;
+      clearGameTimers();
+      sessionStorage.removeItem(SESSION_KEY);
+      document.querySelectorAll(".bubble, .approach, .shark").forEach(element => element.remove());
+      $("boss-image").style.display = "none";
+      $("reward-layer").classList.remove("hidden");
+      $("reward-img").style.display = "block";
+      $("reward-text").textContent = "Congrats! You completed The Fishing Trial.";
+      $("reward-continue").disabled = true;
+      $("reward-continue").textContent = "Saving Reward…";
+      rewardStep = 0;
+      trialWasWon = true;
+
+      try {
+        const ref = playerRef(uid);
+        let awarded = false;
+        await db.runTransaction(async transaction => {
+          const snapshot = await transaction.get(ref);
+          if (!snapshot.exists) throw new Error("Player profile not found.");
+          const data = snapshot.data() || {};
+          if (data.trialActive !== true) throw new Error("This trial is no longer active.");
+
+          const fishes = Array.isArray(data.fishes) ? data.fishes.slice() : [];
+          const alreadyOwned = data.mechaSharkOwned === true || fishes.some(fish => fish && fish.name === "Mecha Shark");
+          const updates = {
+            trialActive: false,
+            trialCompleted: true,
+            trialEndedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          if (!alreadyOwned) {
+            fishes.push({
+              id: "mecha-shark-trial-reward",
+              name: "Mecha Shark",
+              timestamp: new Date().toISOString()
+            });
+            updates.fishes = fishes;
+            updates.mechaSharkOwned = true;
+            awarded = true;
+          }
+          transaction.update(ref, updates);
+        });
+        game.rewardAwarded = awarded;
+      } catch (error) {
+        game.rewardError = error.message;
+      } finally {
+        $("reward-continue").disabled = false;
+        $("reward-continue").textContent = "Continue";
+      }
+    }
+
+    function continueReward() {
+      if (!trialWasWon) {
+        window.location.href = MAIN_URL;
+        return;
+      }
+      if (rewardStep === 0) {
+        rewardStep = 1;
+        $("reward-text").textContent = "As a reward…";
+        return;
+      }
+      if (rewardStep === 1) {
+        rewardStep = 2;
+        if (game.rewardError) {
+          $("reward-text").textContent = "You won, but the reward could not be saved: " + game.rewardError;
+          $("reward-continue").textContent = "Return to The Fishing Game";
+          return;
+        }
+        $("reward-text").textContent = game.rewardAwarded
+          ? "You can keep one of the Mecha Sharks!"
+          : "You already claimed your Mecha Shark reward. You still completed the trial again!";
+        $("reward-img").style.display = game.rewardAwarded ? "block" : "none";
+        $("reward-continue").textContent = "Return to The Fishing Game";
+        return;
+      }
+      window.location.href = MAIN_URL + "?trialWon=1";
+    }
+
+    $("reward-continue").addEventListener("click", continueReward);
+
+    async function loseTrial(message) {
+      if (ended) return;
+      ended = true;
+      const uid = accessUid;
+      clearGameTimers();
+      sessionStorage.removeItem(SESSION_KEY);
+      document.querySelectorAll(".bubble, .approach, .shark").forEach(element => element.remove());
+      await closeTrialRun(uid);
+      $("reward-layer").classList.remove("hidden");
+      $("reward-img").style.display = "none";
+      $("reward-text").textContent = message + " Your temporary garden, Trial Coins, and fish catches have been discarded.";
+      $("reward-continue").textContent = "Return to The Fishing Game";
+      rewardStep = 2;
+      trialWasWon = false;
+    }
+  </script>
+</body>
+</html>
